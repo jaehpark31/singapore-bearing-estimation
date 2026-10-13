@@ -165,12 +165,27 @@
     },
     "plot_png_pdf": "summary and first-input-frame outputs passed"
   },
-  "remote_ci": "pending",
+  "remote_ci": {
+    "status": "passed",
+    "tested_commit": "6c27edb3376b4c368afd4f83bff3ad03b48ea3de",
+    "run_url": "https://github.com/jaehpark31/singapore-bearing-estimation/actions/runs/38402110742",
+    "jobs": {
+      "ubuntu-latest": "success",
+      "macos-latest": "success"
+    },
+    "scope": "lint, format, document links, 11 unit tests, fixture hashes, 12-record paired smoke, frame PNG/PDF"
+  },
   "tracked_artifacts_audit": {
     "files": 301,
     "native_fixture_files": 24,
     "numeric_archive_artifacts": 160,
     "code_secret_and_private_path_scan": "passed",
     "local_environments_and_generated_outputs": "excluded"
+  },
+  "remote_clone": {
+    "status": "passed",
+    "commit": "6c27edb3376b4c368afd4f83bff3ad03b48ea3de",
+    "snapshot_sha256_matches": 160,
+    "fixture_sha256_matches": 24
   }
 }
