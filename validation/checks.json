@@ -157,7 +157,20 @@
     "pip_check": "No broken requirements found",
     "quickstart_records": 12,
     "clone_source_commit": "69fb09d",
-    "full_mel_reproduction": "running"
+    "full_mel_reproduction": {
+      "status": "passed",
+      "records": 4608,
+      "baseline_peaks_checked": 1536,
+      "maximum_absolute_difference": 0.0
+    },
+    "plot_png_pdf": "summary and first-input-frame outputs passed"
   },
-  "remote_ci": "pending"
+  "remote_ci": "pending",
+  "tracked_artifacts_audit": {
+    "files": 301,
+    "native_fixture_files": 24,
+    "numeric_archive_artifacts": 160,
+    "code_secret_and_private_path_scan": "passed",
+    "local_environments_and_generated_outputs": "excluded"
+  }
 }
