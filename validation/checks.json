@@ -147,6 +147,17 @@
   },
   "code_style": "ruff check and format passed",
   "documentation_link_check": "22 current documents passed",
-  "clean_checkout": "pending",
+  "clean_checkout": {
+    "status": "passed",
+    "installation": "python -m venv; python -m pip install -c requirements.lock -e .[dev,video]",
+    "unit_tests": 11,
+    "fixture": "24 utterances / 8 speakers, all pinned SHA256 checks passed",
+    "lint_and_format": "passed",
+    "document_links": "22 current documents passed",
+    "pip_check": "No broken requirements found",
+    "quickstart_records": 12,
+    "clone_source_commit": "69fb09d",
+    "full_mel_reproduction": "running"
+  },
   "remote_ci": "pending"
 }

@@ -1,0 +1,7 @@
+# Preserve the byte identities of research evidence and native audio on every platform.
+snapshots/** -text whitespace=cr-at-eol
+data/fixtures/** -text
+validation/source_inventory.tsv text eol=lf whitespace=cr-at-eol
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
