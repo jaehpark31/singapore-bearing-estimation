@@ -151,6 +151,12 @@ def frame_diagnostic(directory):
         axes[0].axvline(float(data["truth_deg"]), ls="--", color="black", label="True")
         axes[0].set(xlabel="Local azimuth (°)", ylabel="Per-map normalized score", xlim=(0, 360))
         axes[1].set(xlabel="Original FFT-bin frequency (Hz)", ylabel="Post-PHAT weight")
+        weighted = [data[m + "_weights"] for m in methods if m != "pra"]
+        if weighted:
+            used = np.any(np.asarray(weighted) != 0, axis=0)
+            if used.any():
+                upper = min(data["frequencies_hz"][-1], data["frequencies_hz"][used][-1] * 1.125)
+                axes[1].set_xlim(0, upper)
         for ax in axes:
             ax.legend()
             ax.grid(alpha=0.15)

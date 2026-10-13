@@ -141,7 +141,7 @@
     "io/tables.py": "22b2a098f0f48256303d52d90b72f9e733989a9decddfa6d681a8cba3e5b9408",
     "visualization/__init__.py": "f1e53b812fc3b5edc7592bb1c749cac63fa65049ee4c3f877f84ca833d3207cd",
     "visualization/export.py": "e381fbea734bb7e08892b7155972397f869cc9281a27dc1e30ff354f0b3b454c",
-    "visualization/plots.py": "86334bb32fd39f7461b92bc0d425b3f2c39592da3a849f6dc5612141fbef79f1",
+    "visualization/plots.py": "9341773c404565513d31fb903e6243eabe2ca009698b2ddf6f0502aa3ec5ba26",
     "visualization/scene.py": "a439721f6074a2ad6feb2e5c435d233ff337512aace0e44bf4aac39fb7834556",
     "visualization/style.py": "54764ef75e515f810e7ca0ffd766848e694a22445eb39c4b23616e3c3b0e1367"
   },
@@ -187,5 +187,6 @@
     "commit": "6c27edb3376b4c368afd4f83bff3ad03b48ea3de",
     "snapshot_sha256_matches": 160,
     "fixture_sha256_matches": 24
-  }
+  },
+  "final_display_adjustment": "Frequency diagnostic limits derive from nonzero observed FFT-bin weights; numerical estimators unchanged."
 }
