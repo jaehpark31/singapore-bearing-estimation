@@ -1,0 +1,1069 @@
+{
+  "status": "passed",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "versions": {
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pyroomacoustics": "0.10.1",
+    "soundfile": "0.14.0"
+  },
+  "python": "3.12.14",
+  "checks": [
+    {
+      "name": "static",
+      "expected": "snapshots/v2/libri_pilot_24utt/frames.csv",
+      "actual": "outputs/validated/static/frames.csv",
+      "expected_sha256": "6903443f02ada6c6ad52673eba9192ed5c442924b6f8067690ae88bb4b06d312",
+      "actual_sha256": "15fee9b9e95bf33ffb75719a7ac1597034441bbe6d1539a139c5451f9179d991",
+      "status": "passed",
+      "compared_records": 15360,
+      "keys": [
+        "case_id",
+        "condition",
+        "snr_db",
+        "speaker_id",
+        "speech_file",
+        "geometry",
+        "frame_index",
+        "frame_start_s"
+      ],
+      "fields": [
+        "estimated_deg",
+        "error_deg",
+        "confidence"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "error_deg": 0.0,
+        "confidence": 0.0
+      },
+      "expected_records": 15360,
+      "subset": false
+    },
+    {
+      "name": "geometry-sensitivity",
+      "expected": "snapshots/v2/geometry_sensitivity_24utt/frames.csv",
+      "actual": "outputs/validated/geometry-sensitivity/frames.csv",
+      "expected_sha256": "10c1e88f540287a657698dd9e9b8810b794d0ed33a8312e2131ae5efd10ac208",
+      "actual_sha256": "cad4d094cc9a81e66fe1ef858a3474da3c0ac76b95cecfa7d40596f251af503b",
+      "status": "passed",
+      "compared_records": 9600,
+      "keys": [
+        "case_id",
+        "condition",
+        "snr_db",
+        "speaker_id",
+        "speech_file",
+        "geometry",
+        "frame_index",
+        "frame_start_s"
+      ],
+      "fields": [
+        "estimated_deg",
+        "error_deg",
+        "confidence"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "error_deg": 0.0,
+        "confidence": 0.0
+      },
+      "expected_records": 9600,
+      "subset": false
+    },
+    {
+      "name": "geometry-mismatch",
+      "expected": "snapshots/v2/geometry_mismatch_24utt/frames.csv",
+      "actual": "outputs/validated/geometry-mismatch/frames.csv",
+      "expected_sha256": "32ddcbf2199926202d427b955c8913e3c67fb90e5258cff74cf298114417491b",
+      "actual_sha256": "d19873fe84adf8b7338fd0ffac08a1b4f3251c6ab769d71bd15f7188d555b2aa",
+      "status": "passed",
+      "compared_records": 9600,
+      "keys": [
+        "case_id",
+        "condition",
+        "snr_db",
+        "speaker_id",
+        "speech_file",
+        "geometry",
+        "frame_index",
+        "frame_start_s"
+      ],
+      "fields": [
+        "estimated_deg",
+        "error_deg",
+        "confidence"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "error_deg": 0.0,
+        "confidence": 0.0
+      },
+      "expected_records": 9600,
+      "subset": false
+    },
+    {
+      "name": "dynamic",
+      "expected": "snapshots/v2/dynamic_pilot/frames.csv",
+      "actual": "outputs/validated/dynamic/frames.csv",
+      "expected_sha256": "b683a5d0fb130eddd72aaf8192fe642ccc95b1f438c04439867010d7c38a90fd",
+      "actual_sha256": "c75cdcfd0d75f5f586f97879f8ee39a32535d77ab8d7bec4dc258a11983f4cb8",
+      "status": "passed",
+      "compared_records": 11920,
+      "keys": [
+        "scene_id",
+        "condition",
+        "snr_db",
+        "speaker_id",
+        "speech_file",
+        "geometry",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg",
+        "confidence"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0,
+        "confidence": 0.0
+      },
+      "expected_records": 11920,
+      "subset": false
+    },
+    {
+      "name": "dynamic-diversity",
+      "expected": "snapshots/v2/dynamic_diversity_8sp/frames.csv",
+      "actual": "outputs/validated/dynamic-diversity/frames.csv",
+      "expected_sha256": "eda48e28bc193312b9139c79808a275982cb4211cd516ae9d77aace1274dc260",
+      "actual_sha256": "af735305c4ab5a3f45c71867b936d616810c16bf444815b1c6be72d889d830e9",
+      "status": "passed",
+      "compared_records": 38144,
+      "keys": [
+        "scene_id",
+        "condition",
+        "snr_db",
+        "speaker_id",
+        "speech_file",
+        "geometry",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg",
+        "confidence"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0,
+        "confidence": 0.0
+      },
+      "expected_records": 38144,
+      "subset": false
+    },
+    {
+      "name": "room-shape",
+      "expected": "snapshots/v2/room_shape_probe/frames.csv",
+      "actual": "outputs/validated/room-shape/frames.csv",
+      "expected_sha256": "3867fd4fae8e84284ae2db2b2fde2c1da1d7face82f61a3da6aa6dfcb1cd8a0b",
+      "actual_sha256": "3867fd4fae8e84284ae2db2b2fde2c1da1d7face82f61a3da6aa6dfcb1cd8a0b",
+      "status": "passed",
+      "compared_records": 480,
+      "keys": [
+        "room_shape",
+        "speaker_id",
+        "geometry",
+        "frame_start_s"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 480,
+      "subset": false
+    },
+    {
+      "name": "paired-meeting",
+      "expected": "snapshots/meeting/static_paired/frames.csv",
+      "actual": "outputs/validated/paired-meeting/frames.csv",
+      "expected_sha256": "b247f955e1d9ae02c19ca9ad6563c6d1104730c8c8302ae6f4e9a6e774844e76",
+      "actual_sha256": "a9892400ec9864b8c8eaa56a77455d287c47f3cd3423a5e70716677ed0e76e2a",
+      "status": "passed",
+      "compared_records": 3072,
+      "keys": [
+        "room",
+        "pose",
+        "snr_db",
+        "speaker_id",
+        "speech_file",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 3072,
+      "subset": false
+    },
+    {
+      "name": "paired-mel",
+      "expected": "snapshots/mel/static_paired/frames.csv",
+      "actual": "outputs/validated/paired-mel/frames.csv",
+      "expected_sha256": "9d0f305f2a54ddbe883ee4abeffad3d0b47a52f6984cba076ce063a3a9ea860d",
+      "actual_sha256": "f2a92be2fd74f17e227e46b2b3e0ff37799c751b5093e9e4c6bfda2b70497e47",
+      "status": "passed",
+      "compared_records": 4608,
+      "keys": [
+        "room",
+        "pose",
+        "snr_db",
+        "speaker_id",
+        "speech_file",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 4608,
+      "subset": false
+    },
+    {
+      "name": "interferer",
+      "expected": "snapshots/v2/interferer_pilot/frames.csv",
+      "actual": "outputs/validated/interferer/frames.csv",
+      "expected_sha256": "a1245daebdd6275cd3c76bd64291cd2474b1062c6a3ad1e84dd27da6615492f9",
+      "actual_sha256": "a1245daebdd6275cd3c76bd64291cd2474b1062c6a3ad1e84dd27da6615492f9",
+      "status": "passed",
+      "compared_records": 640,
+      "keys": [
+        "case_id",
+        "room",
+        "pair_id",
+        "geometry",
+        "frame_index",
+        "frame_start_s"
+      ],
+      "fields": [
+        "clean_estimate_deg",
+        "mixed_estimate_deg",
+        "clean_target_error_deg",
+        "mixed_target_error_deg",
+        "mixed_interferer_error_deg",
+        "mixed_srp_confidence"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "clean_estimate_deg": 0.0,
+        "mixed_estimate_deg": 0.0,
+        "clean_target_error_deg": 0.0,
+        "mixed_target_error_deg": 0.0,
+        "mixed_interferer_error_deg": 0.0,
+        "mixed_srp_confidence": 0.0
+      },
+      "expected_records": 640,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/16mic_L_fixed_30dB",
+      "expected": "snapshots/mel/scene_paired/16mic_L_fixed_30dB/frames.csv",
+      "actual": "outputs/validated/scenes-mel/16mic_L_fixed_30dB/frames.csv",
+      "expected_sha256": "4823530c901dde99aedf8a5e98c3217747ac72dc097b5ca6dd32b4535a92b64d",
+      "actual_sha256": "6db4b20feb68c6e4821bc105e0d5e68e7523209ad657e3019e277cf16d9cd3be",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/16mic_L_fixed_5dB",
+      "expected": "snapshots/mel/scene_paired/16mic_L_fixed_5dB/frames.csv",
+      "actual": "outputs/validated/scenes-mel/16mic_L_fixed_5dB/frames.csv",
+      "expected_sha256": "f7b37febba08b9a05bd1fdcd294e451e01470ae3d25562433f8176d669153587",
+      "actual_sha256": "889d86ba2ce5424ea6956dc5e22934867dd6a74c69015e7db2bd3155d7c68597",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/16mic_rect_fixed_30dB",
+      "expected": "snapshots/mel/scene_paired/16mic_rect_fixed_30dB/frames.csv",
+      "actual": "outputs/validated/scenes-mel/16mic_rect_fixed_30dB/frames.csv",
+      "expected_sha256": "c110c0f39f73dfeb9b65be45d91b6ba64a873177483decc2d66420edf97d0a11",
+      "actual_sha256": "1f92d2ae65cdac1dc2147a8f2ab12e6d9fa4d4adc1d68bc0629bec994dd53dd5",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/16mic_rect_fixed_5dB",
+      "expected": "snapshots/mel/scene_paired/16mic_rect_fixed_5dB/frames.csv",
+      "actual": "outputs/validated/scenes-mel/16mic_rect_fixed_5dB/frames.csv",
+      "expected_sha256": "4afad6c301a877d55d541cd83dc6df3ddc5787645e13eea715a63f60ec33d4b0",
+      "actual_sha256": "745f4e8cc0e9e61caadc87dbf5019ad9caa5dac2a3d45d756459b295d1470037",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/7mic_L_fixed_30dB",
+      "expected": "snapshots/mel/scene_paired/7mic_L_fixed_30dB/frames.csv",
+      "actual": "outputs/validated/scenes-mel/7mic_L_fixed_30dB/frames.csv",
+      "expected_sha256": "ef57283eb40538029695c5d06fa44d5b6c6c9732b6646fafab71864e9220269c",
+      "actual_sha256": "29876fcbe649b266a4fcc62520ff6e336dee6c94e5aa93eb86346c8f3d95e6dd",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/7mic_L_fixed_5dB",
+      "expected": "snapshots/mel/scene_paired/7mic_L_fixed_5dB/frames.csv",
+      "actual": "outputs/validated/scenes-mel/7mic_L_fixed_5dB/frames.csv",
+      "expected_sha256": "d9c304abfeb84e99a475575101930db1076d9bbdb2f1eeda43436eee516d2a2f",
+      "actual_sha256": "e5bab6581ad4b12f14d4df90eded70dd286c391abe3871d661cec41ffa989a73",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/7mic_T_room_corner_turn",
+      "expected": "snapshots/mel/scene_paired/7mic_T_room_corner_turn/frames.csv",
+      "actual": "outputs/validated/scenes-mel/7mic_T_room_corner_turn/frames.csv",
+      "expected_sha256": "dd4f2a2d9c2e0240770f5001f567dcd918fcb57599fcfb407fc68d39b4102fc2",
+      "actual_sha256": "1eb7aa2ccf8f414568a4e98e6760feb718c8b2eefd30f65f3c6c61d2b273a3bb",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/7mic_corridor_opposing_motion",
+      "expected": "snapshots/mel/scene_paired/7mic_corridor_opposing_motion/frames.csv",
+      "actual": "outputs/validated/scenes-mel/7mic_corridor_opposing_motion/frames.csv",
+      "expected_sha256": "dac8b9fd6e06a74194b64c78c9c0ea0536af3e539d83e0d2e2e9d653e7376c22",
+      "actual_sha256": "90bfad9bbf65f24fa931886b5ea1bb53be0dc5bd11aab3313b9b5bf1eb99a8c4",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/7mic_rect_fixed_30dB",
+      "expected": "snapshots/mel/scene_paired/7mic_rect_fixed_30dB/frames.csv",
+      "actual": "outputs/validated/scenes-mel/7mic_rect_fixed_30dB/frames.csv",
+      "expected_sha256": "6a5af7fdf0aaa88cf6bcec00d91c609327dc620c207551fa0aa1fe2799692214",
+      "actual_sha256": "5d888b1e08177ed99d529def74b79fcbd8a2866f1a1058bb1e32485f7e061a12",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/7mic_rect_fixed_5dB",
+      "expected": "snapshots/mel/scene_paired/7mic_rect_fixed_5dB/frames.csv",
+      "actual": "outputs/validated/scenes-mel/7mic_rect_fixed_5dB/frames.csv",
+      "expected_sha256": "48c8bcb0af49c7ff96675d56eb31e37f3992c8c072cd93368e281947166a7177",
+      "actual_sha256": "ab0412614f7e3b8e13e6d6fc4dd0111be20e608f69ec541e5aaf20e19a7244e2",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "mel-scene/7mic_trapezoid_orbit_height",
+      "expected": "snapshots/mel/scene_paired/7mic_trapezoid_orbit_height/frames.csv",
+      "actual": "outputs/validated/scenes-mel/7mic_trapezoid_orbit_height/frames.csv",
+      "expected_sha256": "189b8643c8bd53163736d09d5dae624d12e10c5e5a42506d7013f9f8471b5381",
+      "actual_sha256": "bdefa081d8bedb689ef9894f216a80bdf4884314ce40732111f1c849093c79ad",
+      "status": "passed",
+      "compared_records": 447,
+      "keys": [
+        "scene",
+        "geometry",
+        "method",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 447,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/16mic_L_fixed_30dB",
+      "expected": "snapshots/meeting/fixed_source_uma16/uma16_L_fixed_30dB/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/16mic_L_fixed_30dB/frames.csv",
+      "expected_sha256": "454f196cc22a133c494a93d81a2e9fec8e2a7c6de89d77c75432f6e309ff16fc",
+      "actual_sha256": "76ea39c870cfbe5ddff1a774c3bac50e29b51be1f9bcad87c32cae48dac66a67",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/16mic_L_fixed_5dB",
+      "expected": "snapshots/meeting/fixed_source_uma16/uma16_L_fixed_5dB/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/16mic_L_fixed_5dB/frames.csv",
+      "expected_sha256": "ff893db38c2b5f7832613565c135d67d50cf5d6ab118e5656f09554c0dab439c",
+      "actual_sha256": "e65783844616a63ce3498d19e1d89b3d08fea18e70050cac3efe68d08826f301",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/16mic_rect_fixed_30dB",
+      "expected": "snapshots/meeting/fixed_source_uma16/uma16_rect_fixed_30dB/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/16mic_rect_fixed_30dB/frames.csv",
+      "expected_sha256": "99d1c4ecb724374d54db998b7eab42c95985e9c6671bea02f90b16aa66cccaa5",
+      "actual_sha256": "ee7d349557c926c6db29dd67d09658222f5645000fb448dbd591d69ba9ffcc08",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/16mic_rect_fixed_5dB",
+      "expected": "snapshots/meeting/fixed_source_uma16/uma16_rect_fixed_5dB/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/16mic_rect_fixed_5dB/frames.csv",
+      "expected_sha256": "a5891977fb770dc95c53ec6321c0d967cdb98a4289bc5d5bd850133fb9f99ebd",
+      "actual_sha256": "36c24c164532c8ca3fe029e37c65b02ac19bae847ba97d210b185a0df0123419",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/7mic_L_fixed_30dB",
+      "expected": "snapshots/meeting/fixed_source_suite/L_fixed_30dB/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/7mic_L_fixed_30dB/frames.csv",
+      "expected_sha256": "07afd98ae52c988ade05a8ef4236c4b57f066a10a8700d85582de5aad5f408be",
+      "actual_sha256": "adaae542d2c80ce53bc782487e8ade89102c9be0c4bfdc872fd7af3d4eab5b06",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/7mic_L_fixed_5dB",
+      "expected": "snapshots/meeting/fixed_source_suite/L_fixed_5dB/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/7mic_L_fixed_5dB/frames.csv",
+      "expected_sha256": "ac6e4c74d657c87f0ea7f49df63ca39aea0a8a8d2275a0cd32a934854e681255",
+      "actual_sha256": "dc5bafb746203760121d3742c291b93f3c7d44d2eea09328f9b7d06e5131eab1",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/7mic_L_room",
+      "expected": "snapshots/meeting/L_dynamic/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/7mic_L_room/frames.csv",
+      "expected_sha256": "e92de7eb9036ebe3da7252a56f0520ae779cea440e3649ebcabb262f310bed17",
+      "actual_sha256": "3f77c67f5916549c16fe29022b379c94a6b41278d7cc08c87a5e87a093c9beb5",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/7mic_T_room_corner_turn",
+      "expected": "snapshots/meeting/scene_suite/T_room_corner_turn/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/7mic_T_room_corner_turn/frames.csv",
+      "expected_sha256": "f7e08c96d1a6272451adf69cdb39b810493df64bf2f71d5367179bf78c8049d1",
+      "actual_sha256": "59a32f75e96e65380b290c426011313640cd8dd5c1ee9b3dcaef3b8e335829c8",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/7mic_corridor_opposing_motion",
+      "expected": "snapshots/meeting/scene_suite/corridor_opposing_motion/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/7mic_corridor_opposing_motion/frames.csv",
+      "expected_sha256": "d5e24c1aed1865a10889bea5c68ddc435634db35983f960bec3afa4a6caf4309",
+      "actual_sha256": "0f889e74e8bb82b798c9c28428598d4b6d0c1d06a7685de4cef63f911a4d6fd1",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/7mic_rect_fixed_30dB",
+      "expected": "snapshots/meeting/fixed_source_suite/rect_fixed_30dB/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/7mic_rect_fixed_30dB/frames.csv",
+      "expected_sha256": "a950f3b3eafdd6b2045ab5a14bb6ac1534ca0197e87f63fdfc345aa07ef10152",
+      "actual_sha256": "710b152adb751d1078e21e4c273f05d7089919aebc44877873b0f7ec3923cd02",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/7mic_rect_fixed_5dB",
+      "expected": "snapshots/meeting/fixed_source_suite/rect_fixed_5dB/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/7mic_rect_fixed_5dB/frames.csv",
+      "expected_sha256": "9109e1cc2124be141218e920f08918fa1f13ac83f28563fe213e6dbaca1af1ba",
+      "actual_sha256": "1c5b4f2df5d7a32ce6b8bf079fd561a85ea6346b72204aab7fdd46919332bebc",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "pra-scene/7mic_trapezoid_orbit_height",
+      "expected": "snapshots/meeting/scene_suite/trapezoid_orbit_height/frames.csv",
+      "actual": "outputs/validated/scenes-meeting/7mic_trapezoid_orbit_height/frames.csv",
+      "expected_sha256": "efd9aead41d76247b28fa844e707b410d2598c4506aa943ed31016b9fa71caab",
+      "actual_sha256": "38cd8f7ab69e062ff9b62f771ca0a318c60855615524f632c07c6884084ee5ce",
+      "status": "passed",
+      "compared_records": 149,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0
+      },
+      "expected_records": 149,
+      "subset": false
+    },
+    {
+      "name": "convergence-100ms",
+      "expected": "snapshots/v2/dynamic_convergence_100ms/frames.csv",
+      "actual": "outputs/validated/convergence-100ms/frames.csv",
+      "expected_sha256": "b82c1e0ee574d7517281c3639fd535c70222607795e1f89dc2233f89d0501bc6",
+      "actual_sha256": "4585d3e561cc58e92fd24f3dccb68b3bad23401b10659ad1beb8891ad373a150",
+      "status": "passed",
+      "compared_records": 1192,
+      "keys": [
+        "scene_id",
+        "condition",
+        "snr_db",
+        "speaker_id",
+        "speech_file",
+        "geometry",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg",
+        "confidence"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0,
+        "confidence": 0.0
+      },
+      "expected_records": 1192,
+      "subset": false
+    },
+    {
+      "name": "convergence-50ms",
+      "expected": "snapshots/v2/dynamic_convergence_50ms/frames.csv",
+      "actual": "outputs/validated/convergence-50ms/frames.csv",
+      "expected_sha256": "575e2255da0cc36fbcf2a0cb835e581fd01115fe5c493a82290ee576218c3817",
+      "actual_sha256": "07e0b8fc52f1deeb4d0f6d35dd1071f9ff27ff8a87e1672d7fae349f401141be",
+      "status": "passed",
+      "compared_records": 1192,
+      "keys": [
+        "scene_id",
+        "condition",
+        "snr_db",
+        "speaker_id",
+        "speech_file",
+        "geometry",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg",
+        "confidence"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0,
+        "confidence": 0.0
+      },
+      "expected_records": 1192,
+      "subset": false
+    },
+    {
+      "name": "convergence-25ms",
+      "expected": "snapshots/v2/dynamic_convergence_25ms/frames.csv",
+      "actual": "outputs/validated/convergence-25ms/frames.csv",
+      "expected_sha256": "2fe7419feeb9c873935aff9f7c53dfb062cca99ead67a58e661a91143a2370cc",
+      "actual_sha256": "bae3dfed727244a3d756e06f14c58f8fe5677b7942044210406f7409d8d31f9c",
+      "status": "passed",
+      "compared_records": 1192,
+      "keys": [
+        "scene_id",
+        "condition",
+        "snr_db",
+        "speaker_id",
+        "speech_file",
+        "geometry",
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg",
+        "confidence"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0,
+        "confidence": 0.0
+      },
+      "expected_records": 1192,
+      "subset": false
+    },
+    {
+      "name": "temporal",
+      "expected": "snapshots/meeting/temporal_map_probe/frames.csv",
+      "actual": "outputs/validated/temporal/frames.csv",
+      "expected_sha256": "7ee3f0ee3441d4053c2477ae9126f672511a94abdf8389ede333b33cd15fa602",
+      "actual_sha256": "721fdf6b1048bb1e1053a277098e8a3b00f9751d8e1aa5a9d451e0152e61de05",
+      "status": "passed",
+      "compared_records": 1788,
+      "keys": [
+        "scene",
+        "frame_index",
+        "history_maps"
+      ],
+      "fields": [
+        "estimated_deg",
+        "truth_deg",
+        "error_deg"
+      ],
+      "atol": 1e-10,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "truth_deg": 0.0,
+        "error_deg": 0.0
+      },
+      "expected_records": 1788,
+      "subset": false
+    }
+  ],
+  "compared_frame_records": 105493,
+  "numerical_tolerance": 1e-10,
+  "timing_comparison": false,
+  "note": "These are correlated frame records from controlled studies, not independent trial counts.",
+  "migrated_code_sha256": {
+    "__init__.py": "f957eb9328205c00aac5bffb8b81776c8ed980ce2069101e20dae2b3ef2938d0",
+    "__main__.py": "8cb34ce633f0a99a487c71ebe956b14e754f6a07382c8056666ab91b31b837b2",
+    "acoustics/__init__.py": "9a0d3e05b2997095c28ca6ec6aaef11651cc8db9bef4bc75f85dfc2f24c30791",
+    "acoustics/irregular.py": "a7a5c64faf1b57280453a816683e996f74e5e19a33a516f501eafc2079535a55",
+    "acoustics/moving.py": "9a5109d7f2f81ca4cec08157cbc7e8375041b0ad96bc24e01973a72777898dc1",
+    "acoustics/paths.py": "ea6eaae4da651cfac5580538326cb647bc04a0c226231971e4f91b1d9dda69ba",
+    "acoustics/shoebox.py": "9d9602438d74ab864c48de3244d950d265b4c985525b23238c11f03a74fe737b",
+    "audio/__init__.py": "2f94b783fa924bf3b83c4c94042f9622e825c6142d6c58e5954a1fb20f0a398c",
+    "audio/waveforms.py": "0dfc60f9d482e51e30538d380c0895e3f77f19ac07ec2fa66980cb745e7f554f",
+    "cli/__init__.py": "16cd35c9cf9ac88d2cc130d57c058695a9b8a00818ecbbc6b4ab60a461136e04",
+    "cli/main.py": "2068da66775b3aa9521ddb2120a55528cc05ef8fa49cda37924886b7c9a09b50",
+    "estimators/__init__.py": "403aecbfed94617e4f1a4134c3456d2b960c221cedeacc9d3fe6a884d30d35f2",
+    "estimators/api.py": "32e503e2a3c746a61ddc8dff1e16a46a2d61a7586e79171ce39fe470861fc30a",
+    "estimators/mel.py": "d5819f3414bf69ad003b696ad44d75ad46b4dc7b63f48514f276136edefeb82d",
+    "estimators/pra.py": "36e076205c2bf2921c37cbf9de3f9019b449eec3240577fd1a2c7726308f72fd",
+    "estimators/srp.py": "dc706a08a2850546df1f37a269e5c3809e0309b709b4344e5174a06d428eff29",
+    "evaluation/__init__.py": "7448a6cdeed6bd870bc14d374487b9743639d97d0cfcbdde0c99b34ac51c0350",
+    "evaluation/activity.py": "1c2a60b1cf85413ee6652c31dc5e9f7eaa5c8230be9d09f680ebb3c7143e9b7b",
+    "evaluation/aggregation.py": "197777ce7ff0c46662b74980fe145f253ce0f380ab08c2918132aacd96a20ef1",
+    "evaluation/compare.py": "b25dd4f38b92db0f7da44ab1c875e26bf2e6574f2123731059833f8ac7755fb0",
+    "evaluation/latency.py": "0831f82c85e584d4d15021b8eb470d65355271ca30439f2c43b5c0b812e463c4",
+    "evaluation/maps.py": "358473294ffe52855645d94349a36680a563f37e6c8a1dd1644d6bedec8a5eb0",
+    "evaluation/metrics.py": "9609fa02d026a7cdbc477d1979b99b81a6d93e255f05a7cd86292beee39d8cc6",
+    "evaluation/sampling.py": "1ad548052b590439a33d3bf0c1b57f4e2376c8145228b7c96345a70a1d71e6c8",
+    "evaluation/static_aggregation.py": "e609f7dcdc6126bb6cee9981c4e906179f7b64b50321a1ccacee1a1d727b8fef",
+    "evaluation/temporal.py": "83e05273d90972e4d77396b320fb11badbed7972b23d03dd15303df6ccb54305",
+    "experiments/__init__.py": "98a1c17ec7dc27eda486756543dd725f0d6a17b58f7825b507cb0301c37a5448",
+    "experiments/dynamic.py": "9cbe5dd097b1516035e644c0f8bc413980fe247b1569c58c79545d9a7260991b",
+    "experiments/interferer.py": "9a93a432a272e553b145449797809c574f768ea589bdc1cb69adb4e3ceb05c35",
+    "experiments/paired_static.py": "272547b70550d9a4abf70af414f568a84bbb87177661053a721ddaf3d0420ae7",
+    "experiments/room_shape.py": "72c63df5248fcf59828423405621c803f9ec069d73cb6cdb7bdb7dfe746b53d9",
+    "experiments/scenes.py": "3314318ea36da08cc4f8b79a5da3ba2641d9adc50b011964b2bcf01ad696475e",
+    "experiments/static.py": "461f2ca0103c45f7fa968507121371cebb478dd715ff6d04146d56271cb26d4f",
+    "geometry/__init__.py": "bc9c04d99bdcb7291bd9bfa80af889fa00fdf1116f35aa3878139f176bafa8b2",
+    "geometry/arrays.py": "0db354d060fba882ad3bf896d0422ad122351842d75f1acb5cd3726d66fc979f",
+    "geometry/motion.py": "7ed09ec204b7f99ca77b972fb7aea00f051b153edbda27052a7f6ae3506e7772",
+    "geometry/scenes.py": "11b39c6d37f43d07d990efb8fdbdfd47312f1176c4a26bd7376213ad89be2cfc",
+    "io/__init__.py": "ff4e1bd55c420f7b6279ef1cab0ecac5367c56a83e05cfbf1e34630bd505bdd0",
+    "io/dataset.py": "c8b44cd014204a65d965cf808d1572c25ea66b0947706f08b8f3207eb9d7ed24",
+    "io/dynamic_config.py": "9500db7f561296b1e2a1955a07412fe11c912bea2b56a8e7caf526b13d3ebdf9",
+    "io/files.py": "714176fc699de1e25181fc0d77a09565e1b467a51b1b0997b2d2e8b07e3011af",
+    "io/provenance.py": "0ffd61c72c8682f8e7556a8830e97a0c27d9c72bb5f5b0c30ad807946fe15103",
+    "io/results.py": "e41392c4f76c857d2a157c74f8f04c5c44f07c992966bb814a55216956b53205",
+    "io/tables.py": "22b2a098f0f48256303d52d90b72f9e733989a9decddfa6d681a8cba3e5b9408",
+    "visualization/__init__.py": "f1e53b812fc3b5edc7592bb1c749cac63fa65049ee4c3f877f84ca833d3207cd",
+    "visualization/export.py": "e381fbea734bb7e08892b7155972397f869cc9281a27dc1e30ff354f0b3b454c",
+    "visualization/plots.py": "86334bb32fd39f7461b92bc0d425b3f2c39592da3a849f6dc5612141fbef79f1",
+    "visualization/scene.py": "a439721f6074a2ad6feb2e5c435d233ff337512aace0e44bf4aac39fb7834556",
+    "visualization/style.py": "54764ef75e515f810e7ca0ffd766848e694a22445eb39c4b23616e3c3b0e1367"
+  },
+  "validation_date": "2026-10-13"
+}

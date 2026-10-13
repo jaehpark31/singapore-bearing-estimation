@@ -1,0 +1,19 @@
+{
+  "scene": "B2_7mic",
+  "source_condition": "B2_stationary_Go1_white5_height_proxy",
+  "source_speech": "work/Task23_Simulation_v2/data/librispeech_dev_clean_subset/audio/1272/1272-128104-0000.flac",
+  "source_sha256": "4e25e22555cd16e90edb0a3b49fdcf1fe652b2a1250ab643634db33895c75b41",
+  "source_pilot_manifest": "work/Task23_Simulation_v2/results/dynamic_pilot/manifest.json",
+  "matched_archived_peaks": 149,
+  "geometry": "uma8_proxy_r36mm_rot0deg_jit0deg_s23",
+  "geometry_evidence": "assumed geometry; exact UMA-8 v2 mic coordinates unverified",
+  "snr_db": 5,
+  "noise": "white",
+  "seed": 3050,
+  "rir_update_ms": 25,
+  "rir_snapshots": 121,
+  "estimator": "custom GCC-PHAT delay-domain SRP",
+  "active_frames": 110,
+  "active_mae_deg": 21.388070707112234,
+  "note": "Exact recreation of one speaker's archived B1/B2 pilot, with all SRP map scores now retained"
+}

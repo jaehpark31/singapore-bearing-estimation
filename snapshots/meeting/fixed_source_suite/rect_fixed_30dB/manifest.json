@@ -1,0 +1,48 @@
+{
+  "scene": "rect_fixed_30dB",
+  "room_outline_m": [
+    [
+      0,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      0,
+      5
+    ]
+  ],
+  "height_m": 3.0,
+  "absorption": 0.55,
+  "max_order": 2,
+  "snr_db": 30,
+  "motion": "fixed source",
+  "robot": "stationary",
+  "rir_update_ms": null,
+  "fixed_source": true,
+  "rir_snapshots": 1,
+  "rir_compute_wall_s": 0.043775999918580055,
+  "speaker_file": "work/Task23_Simulation_v2/data/librispeech_dev_clean_subset/audio/1272/1272-128104-0000.flac",
+  "speaker_sha256": "4e25e22555cd16e90edb0a3b49fdcf1fe652b2a1250ab643634db33895c75b41",
+  "active_frames": 109,
+  "mae_deg": 2.14805332174133,
+  "p90_error_deg": 4.427562413960999,
+  "estimate_p95_ms": 11.012333538383242,
+  "valid_ray_occurrences_30_video_frames": {
+    "ceiling": 30,
+    "direct": 30,
+    "floor": 30,
+    "wall 2": 30,
+    "wall 3": 30
+  },
+  "ray_policy": "direct, floor, ceiling, and up to two visible specular sidewall first-order rays; geometrically valid subset of image-source RIR, no ray amplitudes",
+  "geometry": "uma8_proxy_r36mm_rot0deg_jit0deg_s17",
+  "geometry_evidence": "assumed geometry; exact UMA-8 v2 mic coordinates unverified",
+  "scope": "single scripted scene and one utterance; illustrative, no performance generalization"
+}

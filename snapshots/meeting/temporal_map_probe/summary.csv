@@ -1,0 +1,13 @@
+scene,model,history_ms,n_active,active_mae_deg,active_p90_deg,inactive_frames_in_history
+L_room,raw map maximum,0,109,7.572738654988516,17.574803403639965,"included, no VAD"
+L_room,causal 5-map mean,80,109,5.018943694685685,7.179347320629814,"included, no VAD"
+L_room,causal 15-map mean,280,109,8.150482158055473,12.515376558543768,"included, no VAD"
+T_room_corner_turn,raw map maximum,0,92,4.052237932187777,9.232091873542945,"included, no VAD"
+T_room_corner_turn,causal 5-map mean,80,92,3.8173201319501286,8.037313543970761,"included, no VAD"
+T_room_corner_turn,causal 15-map mean,280,92,7.445742686509136,17.436345707011572,"included, no VAD"
+trapezoid_orbit_height,raw map maximum,0,96,1.787201863753469,3.8543062796443763,"included, no VAD"
+trapezoid_orbit_height,causal 5-map mean,80,96,4.2969813575902345,5.991736284631173,"included, no VAD"
+trapezoid_orbit_height,causal 15-map mean,280,96,12.942814690923568,16.893582581962505,"included, no VAD"
+corridor_opposing_motion,raw map maximum,0,65,28.69337607495235,77.0211331227695,"included, no VAD"
+corridor_opposing_motion,causal 5-map mean,80,65,18.216280805272156,43.70082306357176,"included, no VAD"
+corridor_opposing_motion,causal 15-map mean,280,65,23.516231284624883,48.08007629149769,"included, no VAD"

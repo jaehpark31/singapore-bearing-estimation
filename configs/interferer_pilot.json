@@ -1,0 +1,43 @@
+{
+  "seed": 2309,
+  "sample_rate_hz": 48000,
+  "window_ms": 40,
+  "hop_ms": 20,
+  "grid_deg": 2,
+  "speech_seconds": 3,
+  "max_frames_per_scene": 10,
+  "uma8_proxy_radius_mm": 36,
+  "uma8_proxy_rotation_deg": 0,
+  "uma8_proxy_angular_jitter_deg": 0,
+  "tir_db": [5, -5],
+  "rooms": [
+    {
+      "name": "dry_6x5x3",
+      "room_m": [6, 5, 3],
+      "absorption": 0.7,
+      "max_order": 1,
+      "array_height_m": 1.2,
+      "target": {"azimuth_deg": 30, "elevation_deg": 0, "distance_m": 1.5},
+      "interferer": {"azimuth_deg": 150, "elevation_deg": 10, "distance_m": 2}
+    },
+    {
+      "name": "reverberant_8x7x3p5",
+      "room_m": [8, 7, 3.5],
+      "absorption": 0.15,
+      "max_order": 3,
+      "array_height_m": 1.2,
+      "target": {"azimuth_deg": 30, "elevation_deg": 0, "distance_m": 1.5},
+      "interferer": {"azimuth_deg": 150, "elevation_deg": 10, "distance_m": 2}
+    }
+  ],
+  "pairs": [
+    {"id": "pair01", "target": "84-121123-0008", "interferer": "174-50561-0006"},
+    {"id": "pair02", "target": "1673-143396-0015", "interferer": "1272-128104-0006"},
+    {"id": "pair03", "target": "1988-147956-0007", "interferer": "2086-149214-0000"},
+    {"id": "pair04", "target": "2277-149896-0005", "interferer": "2803-161169-0006"},
+    {"id": "pair05", "target": "174-50561-0005", "interferer": "84-121123-0010"},
+    {"id": "pair06", "target": "1272-128104-0000", "interferer": "1673-143396-0017"},
+    {"id": "pair07", "target": "2086-149214-0001", "interferer": "1988-147956-0004"},
+    {"id": "pair08", "target": "2803-161169-0016", "interferer": "2277-149896-0007"}
+  ]
+}

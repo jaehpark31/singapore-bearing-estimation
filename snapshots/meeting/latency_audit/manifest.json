@@ -1,0 +1,12 @@
+{
+  "pyroomacoustics": "0.10.1",
+  "numpy": "2.5.3",
+  "python": "3.12.14",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "scope": "single process, warmed objects; random frame for compute only",
+  "formulas": {
+    "custom": "one rFFT per channel, PHAT pair spectra, one irFFT per pair, vectorized lag interpolation and pair sum",
+    "pra": "per-bin channel covariance; Python loop over 180 azimuths constructing F×M×M steering outer products and summing; peak search"
+  },
+  "note": "random input isolates runtime; bearing accuracy results use actual LibriSpeech RIR frames; precomputed ModeVector stage mutates a private implementation detail for diagnosis only"
+}

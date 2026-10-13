@@ -1,0 +1,19 @@
+{
+  "scene": "B1_uma16",
+  "source_condition": "B1_cart_white5_scripted_motion",
+  "source_speech": "work/Task23_Simulation_v2/data/librispeech_dev_clean_subset/audio/1272/1272-128104-0000.flac",
+  "source_sha256": "4e25e22555cd16e90edb0a3b49fdcf1fe652b2a1250ab643634db33895c75b41",
+  "source_pilot_manifest": "work/Task23_Simulation_v2/results/dynamic_pilot/manifest.json",
+  "matched_archived_peaks": 149,
+  "geometry": "uma16_v2_42mm_grid",
+  "geometry_evidence": "manufacturer-documented geometry",
+  "snr_db": 5,
+  "noise": "white",
+  "seed": 1032,
+  "rir_update_ms": 25,
+  "rir_snapshots": 121,
+  "estimator": "custom GCC-PHAT delay-domain SRP",
+  "active_frames": 108,
+  "active_mae_deg": 6.388766623361293,
+  "note": "Exact recreation of one speaker's archived B1/B2 pilot, with all SRP map scores now retained"
+}

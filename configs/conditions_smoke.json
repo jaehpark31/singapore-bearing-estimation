@@ -1,0 +1,28 @@
+[
+  {
+    "name": "smoke_dry_30deg_clean",
+    "scenario_label": "A_static_proxy",
+    "room_m": [6.0, 5.0, 3.0],
+    "absorption": 0.7,
+    "max_order": 1,
+    "azimuth_deg": 30,
+    "elevation_deg": 0,
+    "distance_m": 1.0,
+    "array_height_m": 1.2,
+    "noise_type": "none",
+    "snr_db": null
+  },
+  {
+    "name": "smoke_reverb_150deg_white5",
+    "scenario_label": "A_static_proxy",
+    "room_m": [8.0, 7.0, 3.5],
+    "absorption": 0.15,
+    "max_order": 3,
+    "azimuth_deg": 150,
+    "elevation_deg": 20,
+    "distance_m": 3.0,
+    "array_height_m": 1.2,
+    "noise_type": "white",
+    "snr_db": 5
+  }
+]
