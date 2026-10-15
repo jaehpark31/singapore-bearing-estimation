@@ -1,27 +1,24 @@
 # Experiment catalog
 
-Each study has its own conditions and comparison evidence. Do not pool dates, implementations,
-proxy assumptions or frame counts into one performance claim.
+Complete [setup](onboarding.md), then follow the guide for the result you want to reproduce.
+Each guide lists inputs/settings, commands, output files and how to view or compare results.
 
-| Study | Public command | Historical evidence | Guide |
+| Experiment | Inputs / settings | Full output | Guide |
 |---|---|---|---|
-| Static 24 utterances | `bearing static` | `snapshots/v2/libri_pilot_24utt` | [Static](guides/static_geometry.md) |
-| Radius/jitter sensitivity | `bearing static` | `snapshots/v2/geometry_sensitivity_24utt` | [Geometry](guides/static_geometry.md) |
-| Nominal geometry mismatch | `bearing static --estimator-use-nominal-ring` | `snapshots/v2/geometry_mismatch_24utt` | [Geometry](guides/static_geometry.md) |
-| B1/B2 motion | `bearing dynamic` | `snapshots/v2/dynamic_pilot` | [Dynamic](guides/dynamic.md) |
-| Room/path expansion | `bearing dynamic` | `snapshots/v2/dynamic_diversity_8sp` | [Dynamic](guides/dynamic.md) |
-| RIR interval diagnosis | `bearing dynamic --rir-update-ms-override` | `snapshots/v2/dynamic_convergence_*ms` | [Dynamic](guides/dynamic.md) |
-| Spatial second speaker | `bearing interferer` | `snapshots/v2/interferer_pilot` | [Interference](guides/interference_rooms.md) |
-| Equal-volume box/L room | `bearing room-shape` | `snapshots/v2/room_shape_probe` | [Rooms](guides/interference_rooms.md) |
-| Custom versus PRA | `bearing paired-static --profile meeting` | `snapshots/meeting/static_paired` | [Paired](guides/paired_estimators.md) |
-| Mel hard/soft | `bearing paired-static --profile mel` | `snapshots/mel/static_paired` | [Paired](guides/paired_estimators.md) |
-| Fixed/moving polygon scenes | `bearing scenes` | `snapshots/meeting`, `snapshots/mel/scene_paired` | [Scenes](guides/scenes.md) |
-| Causal temporal map means | `bearing temporal` | `snapshots/meeting/temporal_map_probe` | [Temporal](guides/temporal_latency.md) |
-| Estimator implementation timing | `bearing latency` | `snapshots/meeting/latency_audit` | [Latency](guides/temporal_latency.md) |
+| Static speech/noise | 24 utterances, 16 conditions, array radii 30/36/42 mm | 15,360 rows | [Static](guides/static_geometry.md) |
+| Array radius/jitter | `conditions_geometry_sensitivity.json`, known perturbed coordinates | 9,600 rows | [Geometry](guides/static_geometry.md#array-geometry) |
+| Geometry mismatch | Same inputs, estimator uses nominal ring coordinates | 9,600 rows | [Geometry](guides/static_geometry.md#array-geometry) |
+| Moving source/receiver | `conditions_dynamic.json`, 8 speakers, 25 ms RIR updates | 11,920 rows | [Dynamic](guides/dynamic.md) |
+| Expanded rooms/paths | `conditions_dynamic_diversity.json`, 8 speakers | 38,144 rows | [Dynamic](guides/dynamic.md#expanded-rooms-and-paths) |
+| RIR update intervals | Two clean motion conditions, 2 speakers, 100/50/25 ms | 1,192 rows per run | [Dynamic](guides/dynamic.md#rir-update-intervals) |
+| Spatial second speaker | Target/interferer pairs and TIRs from `interferer_pilot.json` | 640 rows | [Interference](guides/interference_rooms.md) |
+| Box versus L-shaped room | Same 90 m³ volume, 8 speakers, 2 arrays | 480 rows | [Rooms](guides/interference_rooms.md#box-versus-l-shaped-room) |
+| Custom versus PRA SRP | `paired_static.json`, profile `meeting` | 3,072 rows | [Paired estimators](guides/paired_estimators.md) |
+| Mel hard/soft | Same paired inputs, profile `mel` | 4,608 rows | [Paired estimators](guides/paired_estimators.md#mel-hardsoft-comparison) |
+| Fixed/moving room scenes | `scenes.json`; Mel or PRA methods | 11 Mel / 12 PRA cases | [Scenes](guides/scenes.md) |
+| Causal temporal means | Saved PRA maps, history widths 1/5/15 | Frame and summary CSVs | [Temporal](guides/temporal_latency.md) |
+| Estimator compute time | Seeded frames, 6 stages, 2 arrays | 12 timing rows | [Latency](guides/temporal_latency.md#estimator-compute-time) |
 
-The earlier eight-utterance static run was superseded by the 24-utterance study and is not a
-primary baseline here. Clean sign QA and smoke inputs are functional validation, not robustness
-evidence. Dated [readouts](migration.md) retain the original research interpretation.
-
-The migrated numerical checks are in [the validation report](../validation/reproduction_report.json).
-Times are host-dependent; adjacent windows are correlated; source-energy activity is an oracle.
+Rows count frame/method records. Shared or overlapping frames are correlated.
+The [reproduction guide](reproduction.md) runs the full set; the
+[visualization guide](visualization.md) lists supported plots and exports.

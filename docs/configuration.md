@@ -1,8 +1,8 @@
 # Configuration reference
 
 Run commands from the repository root. Copy a configuration to a new named file before changing
-an experiment; keep its hash and the command with the resulting run. Historical reproduction
-uses the tracked settings unchanged.
+an experiment; keep its hash and the command with the resulting run.
+Reproduction uses the tracked settings unchanged.
 
 | File | Purpose |
 |---|---|
@@ -31,14 +31,16 @@ angular jitter are parameters of an assumed seven-microphone ring. In a normal s
 run the estimator knows the perturbed coordinates. `--estimator-use-nominal-ring` deliberately
 uses nominal coordinates for estimation while retaining perturbed rendering geometry.
 
+[Product briefs and user manuals](hardware/README.md) are bundled for reference.
+
 ## Temporal motion
 
 Dynamic endpoints/yaw interpolate in world coordinates. `rir_update_ms` is the acoustic snapshot
-interval; it differs from the analysis hop. Use `--rir-update-ms-override 25` for the historical
-dynamic study. The original JSON contains 100 ms; the effective override is recorded.
+interval; it differs from the analysis hop. Use `--rir-update-ms-override 25` for the full
+dynamic run. The original JSON contains 100 ms; the effective override is recorded.
 
 Scene trajectories are JSON models: constant point, waypoints, linear path, linear plus sine,
-orbit, and constant/sinusoidal yaw. The configuration retains historical speaker index and seed.
+orbit, and constant/sinusoidal yaw. The configuration specifies speaker index and seed.
 Fixed scene/source/array cases compute one RIR, rather than redundant identical snapshots.
 
 ## Reproducible selection

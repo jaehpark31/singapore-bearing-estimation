@@ -1,9 +1,15 @@
-# Fixed and moving polygonal scenes
+# Fixed and moving room scenes
 
-Purpose: inspect how location, motion, room shape, array and frequency weighting affect the
-actual SRP maps. Follow [onboarding](../onboarding.md). These illustrative scenes use one utterance each.
+Reproduce score maps, tracks and animations in rectangular, L-shaped, T-shaped, trapezoid and
+corridor rooms. Complete [setup](../onboarding.md); run from the repository root.
 
-## Run one moving comparison
+## Inputs and settings
+
+`scenes.json` defines room corners, height, source/receiver paths, noise and selected speech.
+Suite `mel` compares baseline/Mel hard/Mel soft. Suite `meeting` uses PRA SRP.
+The cases use one utterance each and 40 ms windows with a 20 ms hop.
+
+## One moving scene
 
 ```sh
 bearing scenes --suite mel --scene corridor_opposing_motion --geometry 7 --output outputs/scenes/corridor-001
@@ -11,10 +17,13 @@ bearing plot --run outputs/scenes/corridor-001/7mic_corridor_opposing_motion --k
 bearing animate --run outputs/scenes/corridor-001/7mic_corridor_opposing_motion --method mel_soft --animate --output outputs/scenes/animation-001
 ```
 
-The case contains 447 records (149 frames × 3 methods). The simulation writes frames, method maps,
-summary, declarative scene/geometry metadata and visibility-checked geometric ray examples.
-The visualization command only reads those records. The default GIF is 1120×640, about 3 s at 10 fps.
-It labels the actual selected analysis time; it does not invent additional audio-frame estimates.
+Expect 447 rows: 149 frames × 3 methods. Open:
+
+- `outputs/scenes/map-001/time-map.png`: score map over time, truth, peak and active-frame error.
+- `outputs/scenes/animation-001/scene.png`: room, trajectory and selected frame.
+- `outputs/scenes/animation-001/scene.gif`: about 3 seconds at 10 fps, 1120×640.
+
+Add `--video` to `animate` for MP4 after installing the video extra from [setup](../onboarding.md).
 
 ## Full scene suites
 
@@ -23,15 +32,20 @@ bearing scenes --suite mel --output outputs/scenes/mel-001
 bearing scenes --suite meeting --output outputs/scenes/meeting-001
 ```
 
-Mel recreates 11 paired cases: four fixed cases × two arrays and three moving cases × seven-mic
-proxy. Meeting uses PRA and also includes the original L-room motion check. Per-case folders have
-`<channels>mic_<scene>` names. Compare each Mel case to its same-named folder in
-`snapshots/mel/scene_paired`. The [reproduction script](../reproduction.md) maps meeting names to
-their original fixed/UMA-16/scene-suite/L-dynamic evidence.
+Mel produces 11 cases: four fixed scenes × two arrays plus three moving seven-microphone cases.
+PRA produces 12 cases, including L-room motion. Case folders are named `<channels>mic_<scene>`.
 
-Use `--methods baseline pra mel_soft` to create a new same-input study; do not label it as an
-unchanged historical suite. `--geometry 7`, `16` or `both` overrides the suite's array selection.
-Edit a copied `scenes.json` for new paths, SNRs or room shapes. Source/microphone containment is checked.
+## Output and comparison
 
-The rendered rays show a valid geometric first-order subset. They do not draw RIR intensity,
-all higher-order paths, body scattering or diffraction. Next: [causal map analysis](temporal_latency.md).
+Each case contains `frames.csv`, `srp_maps.npz`, `summary.csv` and `manifest.json`;
+the suite root contains a combined `summary.csv`. Maps include a separate array for each method.
+
+To compare the Mel corridor result:
+
+```sh
+bearing compare --expected snapshots/mel/scene_paired/7mic_corridor_opposing_motion/frames.csv --actual outputs/scenes/corridor-001/7mic_corridor_opposing_motion/frames.csv
+```
+
+The [full reproduction command](../reproduction.md) compares all cases against their reference tables.
+Change `--methods`, `--geometry` or a copied scene config for a new experiment.
+Drawn reflection rays are geometric examples; the plot does not encode path energy.

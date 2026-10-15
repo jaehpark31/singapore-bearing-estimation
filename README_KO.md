@@ -1,11 +1,12 @@
-# 한국어 빠른 시작
+# singapore-bearing-estimation
 
-이 저장소는 실제 음성과 pyroomacoustics RIR을 사용한 방위각 추정 실험을 재현하고
-팀원이 함께 수정하기 위한 코드베이스입니다. v2 이후 작업을 포함합니다.
+LibriSpeech 음성과 pyroomacoustics 방 음향 시뮬레이션으로 마이크 배열의 수평 방위각을
+추정하는 코드베이스입니다. 정적·이동 실험, custom/PRA SRP와 Mel 가중치 비교 결과를
+계산하고 표·지도·그림·영상으로 재현할 수 있습니다.
 
-## 1. 저장소와 환경 준비
+## 빠른 실행
 
-GitHub 접근 권한을 받은 뒤 저장소를 받고 폴더로 이동합니다.
+Git과 Python **3.12**, macOS 또는 Linux를 사용합니다. 저장소를 받은 뒤 실행하세요.
 
 ```sh
 git clone https://github.com/jaehpark31/singapore-bearing-estimation.git
@@ -13,50 +14,37 @@ cd singapore-bearing-estimation
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -c requirements.lock -e '.[dev]'
-```
-
-Python 3.12를 사용합니다. 이후 명령은 이 폴더와 활성화한 환경에서 실행하세요.
-
-## 2. 입력과 테스트 확인
-
-```sh
 bearing verify-data
-python -m unittest discover -s tests -v
-```
-
-첫 명령은 음원 24개·화자 8명의 파일 해시와 형식을 확인합니다. 두 번째 명령은
-배열·각도·SNR·이동·RIR·추정기·결과 비교의 기본 검증입니다.
-
-## 3. 작은 실험 실행과 결과 보기
-
-```sh
 bearing paired-static --profile mel --max-speakers 1 --limit-conditions 1 --snr-db 20 --frames-per-case 2 --output outputs/quickstart/run-001
 bearing plot --run outputs/quickstart/run-001 --kind summary --output outputs/quickstart/figures-001
 ```
 
-12개 방법/프레임 기록이 만들어집니다. `frames.csv`는 수치, `manifest.json`은 조건과
-입력 출처, `run.json`은 실행 환경과 코드·산출물 해시입니다.
-`outputs/quickstart/figures-001/summary.png`를 열어 그림을 확인합니다.
-다시 실행할 때는 `run-002`처럼 새 출력 폴더를 사용하세요.
+음원 24개·화자 8명의 입력 검사가 통과하고, 12개 결과 행과
+`outputs/quickstart/figures-001/summary.png`가 생성됩니다. 필요한 음원은 저장소에 포함됩니다.
+재실행할 때는 `run-002`, `figures-002`처럼 새 출력 폴더를 사용하세요.
+자세한 설치·출력 파일 안내는 [환경 설정](docs/onboarding.md)에 있습니다.
 
-## 4. 기존 Mel 결과 전체 재현
+## 실험별 재현
 
-```sh
-bearing paired-static --profile mel --baseline snapshots/meeting/static_paired/frames.csv --output outputs/paired-mel/run-001
-bearing compare --expected snapshots/mel/static_paired/frames.csv --actual outputs/paired-mel/run-001/frames.csv
-```
+| 재현할 내용 | 안내 |
+|---|---|
+| 정적 음성·잡음, 배열 크기·배치 오차 | [정적·배열 실험](docs/guides/static_geometry.md) |
+| 음원·수신기 이동, 방·경로, RIR 갱신 간격 | [이동 실험](docs/guides/dynamic.md) |
+| Custom/PRA SRP와 Mel hard/soft 비교 | [추정기 비교](docs/guides/paired_estimators.md) |
+| 방해 화자, 같은 체적의 직사각형·L자 방 | [간섭·방 형상](docs/guides/interference_rooms.md) |
+| 고정·이동 장면과 애니메이션 | [장면 실험](docs/guides/scenes.md) |
+| 시간별 지도 평균과 추정기 계산시간 | [시간 처리·계산시간](docs/guides/temporal_latency.md) |
 
-기준선 1,536개를 확인하며 세 방법의 기록 4,608개를 생성합니다.
-비교 결과가 `passed`인지 확인합니다. 계산시간은 컴퓨터마다 달라 수치 동등성 비교에서
-제외합니다. 결과가 다르면 먼저 환경·입력·설정·seed를 확인합니다.
+[실험 목록](docs/experiment_catalog.md)에서 설정과 예상 결과를 확인할 수 있습니다.
+[전체 재현](docs/reproduction.md)과 [PNG·PDF·GIF·MP4 생성](docs/visualization.md) 명령도 제공합니다.
 
-## 5. 목적에 맞는 안내로 이동
+## 코드와 자료
 
-- [전체 문서와 실험별 안내](README.md#find-your-next-task)
-- [환경 설치와 문제 확인](docs/onboarding.md)
-- [기존 결과 재현](docs/reproduction.md)
-- [그림·GIF·MP4 생성](docs/visualization.md)
-- [팀 공동 작업](CONTRIBUTING.md)
+- `src/bearing_estimation/`: 음성·배열·음향·추정·실험·평가·시각화 모듈
+- `configs/`: 실험 설정, `data/fixtures/`: 입력 음성
+- `snapshots/`: 비교용 결과, `outputs/`: 실행 후 생성되는 결과
+- [코드 구조](docs/architecture.md), [설정 항목](docs/configuration.md)
+- [UMA-8 v2·UMA-16 v2 공식 제품 브리프와 매뉴얼](docs/hardware/README.md)
 
-7마이크 결과는 가정한 배열의 시뮬레이션입니다. 음성 활동 정답은 평가용 oracle이며,
-추정기 계산시간은 실제 장치 전체 지연이 아닙니다. 자세한 가정은 [한계 문서](docs/limitations.md)에 있습니다.
+7마이크 링의 좌표는 UMA-8 가정 모델입니다. 결과 해석에 필요한 조건은
+[모델 가정](docs/limitations.md)에 정리되어 있습니다.
