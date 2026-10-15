@@ -1,58 +1,56 @@
-# Reproduce and compare historical evidence
+# Reproduce results
 
-Complete [onboarding](onboarding.md). Run from the repository root. Use a new run ID every time.
-All input utterances, seeds, settings and proxy evidence must match the selected study.
+Complete [setup](onboarding.md) and run commands from the repository root.
+Use the bundled inputs and tracked settings, and choose a new output directory for each run.
 
-## One study
+## One complete experiment
 
-Choose the command from the [catalog](experiment_catalog.md) or a purpose-specific guide.
-For the full Mel comparison:
+This example reproduces the Mel comparison and generates its condition heatmap:
 
 ```sh
 bearing paired-static --profile mel --baseline snapshots/meeting/static_paired/frames.csv --output outputs/reproduction/mel-001
 bearing compare --expected snapshots/mel/static_paired/frames.csv --actual outputs/reproduction/mel-001/frames.csv
+bearing plot --run outputs/reproduction/mel-001 --kind conditions --method mel_soft --output outputs/reproduction/mel-figures-001
 ```
 
-Expect 4,608 matched method/frame records, 1,536 checked custom baseline peaks and `status: passed`.
-The comparison reports keys, fields, tolerance and maximum numeric differences. Historical method
-labels/estimate column names and speech basenames are normalized; rows are never silently dropped.
+Expect 4,608 result rows, 1,536 checked baseline peaks and comparison `status: passed`.
+Open `outputs/reproduction/mel-figures-001/conditions.png`.
+The output also includes `conditions.pdf` and the values in `condition_comparison.csv`.
 
-## Every supported historical numerical suite
+Choose other individual experiments from the [catalog](experiment_catalog.md).
+
+## All experiments
 
 ```sh
 python scripts/reproduce.py --output outputs/reproduce/run-001
 ```
 
-This runs static, geometric sensitivity/mismatch, B1/B2 and expanded motion, spatial interference,
-box/L room, custom/PRA paired static, Mel paired static, meeting/Mel polygonal scenes, three RIR
-interval checks and the four-scene causal map analysis. It then compares each result against its
-own snapshot and writes `outputs/reproduce/run-001/comparison_report.json`.
+This runs static/geometry, motion, interference, room shape, custom/PRA, Mel, room scenes,
+RIR interval comparisons and temporal map averaging. The numerical comparison covers
+36 result sets / 105,493 frame/method records. Allow several minutes or more, depending on CPU.
 
-Allow several minutes or more depending on CPU and RIR cost. It is a full scientific regression,
-not the quickstart and not a per-PR requirement. It does not compare computation timings.
-You can recheck already completed suite outputs without recomputing:
+Read `outputs/reproduce/run-001/comparison_report.json` for the compared fields and differences.
+To compare the same completed runs again:
 
 ```sh
 python scripts/reproduce.py --output outputs/reproduce/run-001 --compare-only
 ```
 
-The repository's [validation report](../validation/reproduction_report.json) records the actual
-checked suites and environment after migration. Do not infer a successful check from a historical
-`verification.json` alone.
+For compute-time measurements, run the [latency experiment](guides/temporal_latency.md#estimator-compute-time)
+separately after other jobs finish.
 
-## Numeric equality and failures
+## Check a result
 
-Default absolute tolerance is `1e-10` for selected numeric CSV fields; discrete estimated angles
-must agree. Timing and private paths are excluded. Duplicate or missing identity keys fail.
-`--allow-subset` is only for an explicitly declared small check, never a complete reproduction.
+MAE is the mean circular angle error in degrees; lower values indicate smaller errors.
 
-If a result differs, retain both runs and examine the first differing case. Verify Python/library
-versions, native fixture hashes, conditions, selected utterances/windows, noise seed and RIR override.
-Compiled-library/platform changes can need investigation; do not hide an angular peak change by
-loosening tolerance or overwrite the snapshot without review.
+- `frames.csv`: estimates, truth and per-frame errors.
+- Summary CSVs: speaker/condition or scene averages and percentiles.
+- `manifest.json`, `run.json`: settings, source hashes and environment.
+- [Plots and animations](visualization.md): maps, trajectories, conditions and room views.
 
-## Inspect and share
+The comparison checks selected numeric fields against the reference CSVs with absolute tolerance
+`1e-10`. Missing/duplicate records fail. Timings vary with the host and are excluded.
+Use `--allow-subset` only for an intentionally reduced example.
 
-Keep CSV/NPZ/manifest/run identity together. Use [visualization](visualization.md) to regenerate
-figures from the saved data. Share selected evidence with the PR; new exploratory work belongs in
-a new configuration/run, not in the old study's folder. See [CONTRIBUTING](../CONTRIBUTING.md).
+If a comparison fails, check versions, input hashes, settings, seed and frame selection first.
+The motion study requires the documented RIR interval override. See [troubleshooting](troubleshooting.md).

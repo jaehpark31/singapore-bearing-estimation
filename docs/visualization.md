@@ -1,62 +1,61 @@
-# Visualize saved evidence
+# Plot results and export animations
 
-Prerequisite: an installed environment and a completed run. Commands are run from the repository
-root and write to new `outputs/` directories. No visualization command reruns audio simulation.
+Use a completed run and the installed environment. Plotting reads saved results, so you can
+change figures without rerunning the simulation. Write each figure set to a new output folder.
 
-## 1. Select your purpose
+## Choose a plot
 
-| Output | Command option | Input |
+| View | Option | Required run files |
 |---|---|---|
-| Descriptive run summary | `plot --kind summary` | Frame CSV |
-| Paired condition improvement heatmap | `plot --kind conditions` | Paired run/condition summary |
-| True versus estimated trajectory | `plot --kind track` | One complete temporal series |
-| SRP azimuth × time and active error | `plot --kind time-map` | CSV plus aligned raw maps |
-| Same-frame scores and Mel weights | `plot --kind frame` | Paired first-input-frame NPZ |
-| Median/p95 compute stages | `plot --kind latency` | `stages.csv` |
-| Room/top-view/map/track panels | `animate` | Saved positions, room/array metadata and maps |
-| GIF or MP4 | `animate --animate`, optionally `--video` | Same saved room series |
+| Mean speaker error | `plot --kind summary` | `frames.csv` |
+| Baseline-minus-method error by condition | `plot --kind conditions` | Paired frames/condition summary |
+| True and estimated angle over time | `plot --kind track` | One temporal series |
+| Azimuth × time score map | `plot --kind time-map` | CSV and raw maps |
+| First-frame SRP maps and Mel weights | `plot --kind frame` | `example_frame.npz` |
+| Median/p95 compute times | `plot --kind latency` | `stages.csv` |
+| Room, top view, map and track | `animate` | Saved room/pose metadata and maps |
+| GIF / MP4 | `animate --animate` / add `--video` | Same scene files |
 
-## 2. Make a numeric-comparison figure
+## Paired condition comparison
+
+Generate the full Mel run from [paired estimators](guides/paired_estimators.md), then:
 
 ```sh
 bearing plot --run outputs/paired/mel-001 --kind conditions --method mel_soft --output outputs/visualization/conditions-001
 ```
 
-Open `conditions.png`; `conditions.pdf` is suitable for export. `condition_comparison.csv` records
-the actual values. Positive baseline-minus-method MAE means lower observed error, with equal
-speaker weights within a condition. The figure does not hide degraded conditions.
+Open `conditions.png` or `conditions.pdf`. `condition_comparison.csv` stores the values.
+Positive values mean lower MAE than baseline, with equal speaker weight within each condition.
 
-## 3. Inspect a temporal map
+![Condition comparison example](../assets/condition-comparison.png)
+
+## Time map
+
+Generate the corridor run from [scenes](guides/scenes.md), then:
 
 ```sh
 bearing plot --run outputs/scenes/corridor-001/7mic_corridor_opposing_motion --method mel_soft --kind time-map --output outputs/visualization/map-001
 ```
 
-Maps are **per-frame normalized scores**, not confidence probabilities. Grey is oracle-inactive,
-truth and saved map peaks are overlaid, and 359→0 angular wrap is broken to avoid false jumps.
-The loader rejects nonfinite maps, misaligned dimensions and CSV/map peak disagreement.
-For a run containing several series, `--condition`, `--geometry`, `--speaker` select one; by
-default the first complete matching series is chosen and its identifiers are recorded.
+Open `time-map.png`. The plot overlays truth and saved map peaks. Grey marks oracle-inactive
+intervals; the lower panel shows active-frame error. Scores are normalized within each frame.
+For multi-series runs, select `--condition`, `--geometry` or `--speaker`; the chosen identifiers
+are recorded with the plot. CSV peaks and map dimensions are checked before plotting.
 
-## 4. Make the scene and animation
+## Room view, GIF and MP4
+
+Install `.[dev,video]` as shown in [setup](onboarding.md) for MP4, then:
 
 ```sh
 bearing animate --run outputs/scenes/corridor-001/7mic_corridor_opposing_motion --method mel_soft --animate --video --output outputs/visualization/corridor-001
 ```
 
-For MP4 first install `python -m pip install -c requirements.lock -e '.[dev,video]'`.
-Omit `--video` for the base GIF path. Expect scene PNG/PDF, GIF, optional MP4 and animation metadata
-with dimensions, source frame indices/times and encoded duration. GIF uses one palette sampled
-across the full scene and validates the saved timing/size. MP4 is decoded after encoding.
+Open `scene.png`/`scene.pdf`, `scene.gif` or `scene.mp4`.
+`animation.json` records source frame indices/times, size and duration.
+Omit `--video` for GIF only, or omit `--animate` for a still. `--frame` selects a saved frame;
+`--fps` changes playback sampling. Playback uses the nearest available saved analysis frame.
 
-Use `--frame` to choose a stored scene frame, `--fps` to change playback sampling and omit
-`--animate` for a still only. Playback uses nearest available saved frames; it never estimates
-new acoustic states. Historical CSV-only dynamic runs can show tracks without a raw-map panel.
+![Scene example](../assets/scene.png)
 
-## Implementation choice and QA
-
-Matplotlib is used for static scientific figures and room/trajectory panels, Pillow for palette-
-stable GIF, and optional FFmpeg for portable MP4. Shared loaders, labels, style, wrap/activity and
-normalization replace the competing older scripts. Numerical checks and opening representative
-PNG outputs are both required. Geometric rays are an illustrative visibility-checked subset,
-without intensity or high-order completeness. Read [limitations](limitations.md).
+Figures use Matplotlib, GIF uses Pillow, and MP4 uses FFmpeg. The exporter verifies GIF timing/size
+and decodes MP4 after encoding. Room rays illustrate selected reflection paths.

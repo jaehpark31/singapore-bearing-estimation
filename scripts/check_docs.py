@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import re
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 errors = []
@@ -13,7 +14,7 @@ for document in documents:
         target = target.split("#", 1)[0]
         if not target or "://" in target or target.startswith("mailto:"):
             continue
-        if not (document.parent / target).exists():
+        if not (document.parent / unquote(target)).exists():
             errors.append(f"{document.relative_to(ROOT)} -> {target}")
 if errors:
     raise SystemExit("Broken current-document links:\n" + "\n".join(errors))

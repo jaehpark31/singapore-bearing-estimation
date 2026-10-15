@@ -22,7 +22,7 @@ flowchart LR
 | `audio` | Waveform loading, rational resampling, excerpt/tile and independent-channel noise |
 | `geometry` | Immutable array coordinates, world pose/yaw, local truth and JSON trajectories |
 | `acoustics` | Shared shoebox fields, polygonal rooms, moving RIR overlap-add and geometric paths |
-| `estimators` | Preserved custom/PRA/Mel numerical kernels and common `FrameEstimator` contract |
+| `estimators` | Custom/PRA/Mel numerical kernels and common `FrameEstimator` contract |
 | `evaluation` | Circular errors, speaker aggregation, keyed comparison, causal maps and stage timings |
 | `io` | Validated configuration/data/result loading, UTF-8 tables, hashes and run provenance |
 | `experiments` | Configured orchestration; no plotting or global mutable array selection |
@@ -40,7 +40,7 @@ is shared independently of Matplotlib. Headless plots use the Agg backend.
 - World azimuth is `atan2(source_y-receiver_y, source_x-receiver_x)`. Local truth subtracts receiver
   yaw and wraps to `[0,360)`. Dynamic ground truth uses the **analysis-window centre**.
 - Circular error is `abs((estimate-truth+180) % 360-180)` degrees.
-- The standard post-v2 window is 1,920 samples (40 ms) at 48 kHz; hop 960 samples (20 ms),
+- The standard analysis window is 1,920 samples (40 ms) at 48 kHz; hop 960 samples (20 ms),
   horizontal grid 2°, and band 300–4,000 Hz. Settings are explicit, not device guarantees.
 - Dynamic audio uses one dry waveform and triangular weights that sum to one, then sums
   convolutions with quasi-static RIR snapshots. Doppler/retarded-time motion is not included.
@@ -54,7 +54,7 @@ local azimuth, candidate grid, **raw** score map, optional uncalibrated peak mar
 FFT-bin weights and geometry evidence. Supported methods: `baseline`, `pra`, `mel_hard`, `mel_soft`.
 
 Lower-level `SRPPhat`, `PraSRP` and `MelWeightedSRP` are available for stage diagnosis and the
-preserved experiment kernels. Their compatibility tuples are documented in their methods.
+experiment runners. Their compatibility tuples are documented in their methods.
 Custom SRP interpolates delay-domain GCC values; PRA uses its frequency-domain map. They are
 distinct implementations. Mel weights multiply complex pair spectra **after** PHAT normalization;
 the original phase is retained. The weights use observed audio, not truth/activity labels.

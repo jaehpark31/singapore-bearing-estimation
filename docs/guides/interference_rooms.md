@@ -1,8 +1,16 @@
-# Spatial interference and irregular-room checks
+# Spatial interference and room shape
 
-Prerequisite: [onboarding](../onboarding.md). These are two separate studies.
+Reproduce a second-speaker experiment and a volume-matched box/L-room comparison.
+Complete [setup](../onboarding.md); run from the repository root.
 
-## Second spatial speaker
+## Inputs and settings
+
+Use the bundled speech. `interferer_pilot.json` pins target/interferer utterances, positions and
+target-to-interferer ratios (TIR). Each source has its own room response.
+The room-shape experiment uses box and L-shaped rooms of 90 m³, with matching source/receiver
+pose and absorption.
+
+## Spatial second speaker
 
 ```sh
 bearing interferer --config configs/interferer_pilot.json --subset-manifest data/fixtures/librispeech_dev_clean_subset/manifest.json --output outputs/interferer/run-001
@@ -10,19 +18,19 @@ bearing compare --expected snapshots/v2/interferer_pilot/frames.csv --actual out
 bearing plot --run outputs/interferer/run-001 --kind summary --output outputs/interferer/figures-001
 ```
 
-Expect 640 records and 64 per-scene rows. The target and other speaker have separate utterances
-and separate source RIRs; TIR is target-active global power. This differs physically from additive
-independent-channel sensor noise. Check source IDs/hashes, pair offsets/seeds and achieved TIR.
-There is no deployed source-selection/VAD guarantee from these few scripted pairs.
+Expect 640 frame rows and 64 scene summaries. Read `frames.csv`, `scene_summary.csv` and
+`condition_summary.csv`. Open `outputs/interferer/figures-001/summary.png`.
+TIR is calibrated over target-active samples; it differs from independent-channel sensor noise.
 
-## Volume-matched box versus L-shaped room
+## Box versus L-shaped room
 
 ```sh
 bearing room-shape --data data/fixtures/librispeech_dev_clean_subset --output outputs/room-shape/run-001
 bearing compare --expected snapshots/v2/room_shape_probe/frames.csv --actual outputs/room-shape/run-001/frames.csv
 ```
 
-Expect 480 records: two rooms × eight speakers × two arrays × 15 selected windows. Both rooms have
-90 m³ volume with the same receiver/source pose and absorption. This is a functional shape check,
-not general evidence about all nonrectangular rooms. `--frames-per-file 3` makes a separate small
-96-record check. Next: [polygonal fixed/moving scenes](scenes.md).
+Expect 480 rows: 2 rooms × 8 speakers × 2 arrays × 15 windows.
+Read `summary.csv` for each room/array's mean speaker error, `per_speaker.csv` for speaker results,
+and `frames.csv` for individual estimates.
+For a reduced run, `--frames-per-file 3` creates 96 rows; compare complete runs to the reference.
+Use the [scene guide](scenes.md) for room layouts and moving-source views.
