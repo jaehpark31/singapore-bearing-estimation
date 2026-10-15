@@ -8,12 +8,12 @@ Use the bundled inputs and tracked settings, and choose a new output directory f
 This example reproduces the Mel comparison and generates its condition heatmap:
 
 ```sh
-bearing paired-static --profile mel --baseline snapshots/meeting/static_paired/frames.csv --output outputs/reproduction/mel-001
-bearing compare --expected snapshots/mel/static_paired/frames.csv --actual outputs/reproduction/mel-001/frames.csv
+bearing paired-static --profile mel --output outputs/reproduction/mel-001
+bearing compare --expected reference_results/mel_static/frames.csv --actual outputs/reproduction/mel-001/frames.csv
 bearing plot --run outputs/reproduction/mel-001 --kind conditions --method mel_soft --output outputs/reproduction/mel-figures-001
 ```
 
-Expect 4,608 result rows, 1,536 checked baseline peaks and comparison `status: passed`.
+Expect 4,608 result rows and comparison `status: passed`.
 Open `outputs/reproduction/mel-figures-001/conditions.png`.
 The output also includes `conditions.pdf` and the values in `condition_comparison.csv`.
 

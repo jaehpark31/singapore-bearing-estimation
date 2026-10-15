@@ -13,7 +13,7 @@ Each guide lists inputs/settings, commands, output files and how to view or comp
 | RIR update intervals | Two clean motion conditions, 2 speakers, 100/50/25 ms | 1,192 rows per run | [Dynamic](guides/dynamic.md#rir-update-intervals) |
 | Spatial second speaker | Target/interferer pairs and TIRs from `interferer_pilot.json` | 640 rows | [Interference](guides/interference_rooms.md) |
 | Box versus L-shaped room | Same 90 m³ volume, 8 speakers, 2 arrays | 480 rows | [Rooms](guides/interference_rooms.md#box-versus-l-shaped-room) |
-| Custom versus PRA SRP | `paired_static.json`, profile `meeting` | 3,072 rows | [Paired estimators](guides/paired_estimators.md) |
+| Custom versus PRA SRP | `paired_static.json`, profile `srp` | 3,072 rows | [Paired estimators](guides/paired_estimators.md) |
 | Mel hard/soft | Same paired inputs, profile `mel` | 4,608 rows | [Paired estimators](guides/paired_estimators.md#mel-hardsoft-comparison) |
 | Fixed/moving room scenes | `scenes.json`; Mel or PRA methods | 11 Mel / 12 PRA cases | [Scenes](guides/scenes.md) |
 | Causal temporal means | Saved PRA maps, history widths 1/5/15 | Frame and summary CSVs | [Temporal](guides/temporal_latency.md) |

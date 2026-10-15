@@ -1,4 +1,4 @@
-"""Explicit JSON trajectory models for the archived room-scene suite."""
+"""Explicit JSON trajectory models for the room-scene suite."""
 
 from __future__ import annotations
 

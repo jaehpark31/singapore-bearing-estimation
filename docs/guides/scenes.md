@@ -6,7 +6,7 @@ corridor rooms. Complete [setup](../onboarding.md); run from the repository root
 ## Inputs and settings
 
 `scenes.json` defines room corners, height, source/receiver paths, noise and selected speech.
-Suite `mel` compares baseline/Mel hard/Mel soft. Suite `meeting` uses PRA SRP.
+Suite `mel` compares baseline/Mel hard/Mel soft. Suite `pra` uses PRA SRP.
 The cases use one utterance each and 40 ms windows with a 20 ms hop.
 
 ## One moving scene
@@ -29,7 +29,7 @@ Add `--video` to `animate` for MP4 after installing the video extra from [setup]
 
 ```sh
 bearing scenes --suite mel --output outputs/scenes/mel-001
-bearing scenes --suite meeting --output outputs/scenes/meeting-001
+bearing scenes --suite pra --output outputs/scenes/pra-001
 ```
 
 Mel produces 11 cases: four fixed scenes × two arrays plus three moving seven-microphone cases.
@@ -43,7 +43,7 @@ the suite root contains a combined `summary.csv`. Maps include a separate array 
 To compare the Mel corridor result:
 
 ```sh
-bearing compare --expected snapshots/mel/scene_paired/7mic_corridor_opposing_motion/frames.csv --actual outputs/scenes/corridor-001/7mic_corridor_opposing_motion/frames.csv
+bearing compare --expected reference_results/mel_scenes/7mic_corridor_opposing_motion/frames.csv --actual outputs/scenes/corridor-001/7mic_corridor_opposing_motion/frames.csv
 ```
 
 The [full reproduction command](../reproduction.md) compares all cases against their reference tables.

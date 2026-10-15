@@ -54,7 +54,7 @@ local azimuth, candidate grid, **raw** score map, optional uncalibrated peak mar
 FFT-bin weights and geometry evidence. Supported methods: `baseline`, `pra`, `mel_hard`, `mel_soft`.
 
 Lower-level `SRPPhat`, `PraSRP` and `MelWeightedSRP` are available for stage diagnosis and the
-experiment runners. Their compatibility tuples are documented in their methods.
+experiment runners. Their return values are documented in their methods.
 Custom SRP interpolates delay-domain GCC values; PRA uses its frequency-domain map. They are
 distinct implementations. Mel weights multiply complex pair spectra **after** PHAT normalization;
 the original phase is retained. The weights use observed audio, not truth/activity labels.
@@ -67,5 +67,4 @@ CSV/map peak consistency before drawing or averaging.
 
 To add a method, implement its frame/map output in `estimators`, register its label and numerical
 checks, add a paired experiment configuration, then compare identical inputs. To add a trajectory,
-extend the declarative geometry model and validate containment/pose/time. See [configuration](configuration.md)
-and [CONTRIBUTING](../CONTRIBUTING.md).
+extend the declarative geometry model and validate containment/pose/time. See [configuration](configuration.md).

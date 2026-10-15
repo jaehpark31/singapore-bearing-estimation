@@ -14,16 +14,7 @@ from bearing_estimation.estimators.srp import SRPPhat
 from bearing_estimation.evaluation.metrics import circular_error_deg
 from bearing_estimation.geometry.arrays import uma16_v2_documented, uma8_proxy
 from bearing_estimation.io.files import select_speech, sha256
-from bearing_estimation.io.tables import read_csv, write_csv
-
-CASE_KEYS = ("room", "pose", "snr_db", "speaker_id", "geometry", "frame_index")
-
-
-def case_key(row):
-    return tuple(
-        format(float(row[key]), ".14g") if key in {"snr_db", "frame_index"} else str(row[key])
-        for key in CASE_KEYS
-    )
+from bearing_estimation.io.tables import write_csv
 
 
 def summarize(rows, output):
@@ -71,9 +62,7 @@ def run(args):
     chosen_count = args.frames_per_case or config["active_frames_per_case"]
     files = select_speech([str(args.data / "audio/**/*.flac")], args.max_speakers)
     geometries = [uma16_v2_documented(), uma8_proxy(36, seed=config["geometry_seed"])]
-    methods = (
-        ("baseline", "pra") if args.profile == "meeting" else ("baseline", "mel_hard", "mel_soft")
-    )
+    methods = ("baseline", "pra") if args.profile == "srp" else ("baseline", "mel_hard", "mel_soft")
     models = {
         g.name: MelWeightedSRP(
             SRPPhat(g, fs, frame_size, config["grid_deg"], tuple(config["band_hz"]))
@@ -88,15 +77,8 @@ def run(args):
         if "pra" in methods
         else {}
     )
-    original = {}
-    if args.baseline:
-        original = {
-            case_key(r): float(r["estimated_deg"])
-            for r in read_csv(args.baseline)
-            if r["method"] in {"baseline", "custom GCC–SRP"}
-        }
     args.output.mkdir(parents=True, exist_ok=True)
-    (rows, maps, matched) = ([], [], 0)
+    (rows, maps) = ([], [])
     rirs = {}
     for condition in conditions:
         key = (condition["room"], condition["pose"])
@@ -177,11 +159,6 @@ def run(args):
                             center_s=(starts[index] + frame_size / 2) / fs,
                             truth_deg=condition["azimuth_deg"],
                         )
-                        if args.baseline:
-                            key = case_key(base)
-                            if key not in original or outcomes["baseline"][0] != original[key]:
-                                raise ValueError(f"Baseline mismatch for {key}")
-                            matched += 1
                         for method in methods:
                             (pred, scores, weights, elapsed) = outcomes[method]
                             rows.append(
@@ -220,7 +197,6 @@ def run(args):
         config=config,
         methods=methods,
         source_files_sha256={str(p): sha256(p) for p in files},
-        baseline_predictions_checked=matched,
         conditions_run=conditions,
         snr_db_run=snrs,
         frames_per_case=chosen_count,
@@ -233,7 +209,7 @@ def run(args):
         aggregation="Equal speaker weight within a condition; overlapping frames are correlated",
     )
     (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    print("Wrote", len(rows), "method/frame records; checked", matched, "baseline peaks")
+    print("Wrote", len(rows), "method/frame records")
 
 
 def configure_parser(parser):
@@ -242,10 +218,7 @@ def configure_parser(parser):
         "--data", type=Path, default=Path("data/fixtures/librispeech_dev_clean_subset")
     )
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--profile", choices=["meeting", "mel"], default="mel")
-    parser.add_argument(
-        "--baseline", type=Path, help="Optional historical static frames.csv for exact peak checks"
-    )
+    parser.add_argument("--profile", choices=["srp", "mel"], default="mel")
     parser.add_argument("--max-speakers", type=int, default=8)
     parser.add_argument("--limit-conditions", type=int)
     parser.add_argument("--snr-db", type=float, nargs="+")

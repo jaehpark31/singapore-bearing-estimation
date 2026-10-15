@@ -1,0 +1,10 @@
+{
+  "scene": "T_room_corner_turn",
+  "geometry": "uma8_proxy_r36mm_rot0deg_jit0deg_s17",
+  "fixed_source": false,
+  "snr_db": 20,
+  "rir_snapshots": 61,
+  "speech_file": "data/fixtures/librispeech_dev_clean_subset/audio/1673/1673-143396-0005.flac",
+  "baseline": "custom SRP-PHAT at 300-4000 Hz",
+  "speech_oracle_role": "used for active-frame scoring and SNR calibration only"
+}

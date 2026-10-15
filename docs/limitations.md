@@ -1,4 +1,4 @@
-# What the evidence establishes
+# Model assumptions
 
 The code supports controlled simulation and implementation comparisons. It does not establish
 complete device or robot performance.
@@ -22,5 +22,3 @@ complete device or robot performance.
   The custom peak margin is an uncalibrated heuristic and is not comparable across arbitrary arrays.
 - Estimator timings exclude acquisition, resampling, rendering, VAD, USB, OS scheduling,
   communications and robot actuation. A compute time below a hop is not end-to-end real-time proof.
-
-The existing [research roadmap](../ROADMAP.md) distinguishes pending work from implemented studies.

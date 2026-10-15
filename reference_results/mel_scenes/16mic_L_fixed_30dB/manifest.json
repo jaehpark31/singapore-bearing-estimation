@@ -1,0 +1,10 @@
+{
+  "scene": "L_fixed_30dB",
+  "geometry": "uma16_v2_42mm_grid",
+  "fixed_source": true,
+  "snr_db": 30,
+  "rir_snapshots": 1,
+  "speech_file": "data/fixtures/librispeech_dev_clean_subset/audio/1272/1272-128104-0000.flac",
+  "baseline": "custom SRP-PHAT at 300-4000 Hz",
+  "speech_oracle_role": "used for active-frame scoring and SNR calibration only"
+}

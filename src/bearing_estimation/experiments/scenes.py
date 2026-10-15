@@ -194,8 +194,7 @@ def run(args):
     elif args.suite == "mel":
         scenes = [scene for scene in scenes if scene["name"] != "L_room"]
     methods = tuple(
-        args.methods
-        or (["pra"] if args.suite == "meeting" else ["baseline", "mel_hard", "mel_soft"])
+        args.methods or (["pra"] if args.suite == "pra" else ["baseline", "mel_hard", "mel_soft"])
     )
     files = select_speech([str(args.data / "audio/**/*.flac")], 8)
     seven = uma8_proxy(36, seed=config["geometry_seed"])
@@ -220,7 +219,7 @@ def configure_parser(parser):
         "--data", type=Path, default=Path("data/fixtures/librispeech_dev_clean_subset")
     )
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--suite", choices=["mel", "meeting"], default="mel")
+    parser.add_argument("--suite", choices=["mel", "pra"], default="mel")
     parser.add_argument("--scene", action="append")
     parser.add_argument("--geometry", choices=["suite", "7", "16", "both"], default="suite")
     parser.add_argument("--methods", choices=["baseline", "pra", "mel_hard", "mel_soft"], nargs="+")

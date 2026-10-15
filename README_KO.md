@@ -42,7 +42,7 @@ bearing plot --run outputs/quickstart/run-001 --kind summary --output outputs/qu
 
 - `src/bearing_estimation/`: 음성·배열·음향·추정·실험·평가·시각화 모듈
 - `configs/`: 실험 설정, `data/fixtures/`: 입력 음성
-- `snapshots/`: 비교용 결과, `outputs/`: 실행 후 생성되는 결과
+- `reference_results/`: 비교용 결과, `outputs/`: 실행 후 생성되는 결과
 - [코드 구조](docs/architecture.md), [설정 항목](docs/configuration.md)
 - [UMA-8 v2·UMA-16 v2 공식 제품 브리프와 매뉴얼](docs/hardware/README.md)
 

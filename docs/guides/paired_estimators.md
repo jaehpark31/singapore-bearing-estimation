@@ -9,7 +9,7 @@ the repository root.
 two arrays, and 8 selected active frames per condition. Analysis is 48 kHz, 40 ms windows,
 20 ms hop, 2° grid and 300–4,000 Hz.
 
-- Profile `meeting`: custom SRP-PHAT (`baseline`) and pyroomacoustics SRP (`pra`).
+- Profile `srp`: custom SRP-PHAT (`baseline`) and pyroomacoustics SRP (`pra`).
 - Profile `mel`: baseline, Mel band selection (`mel_hard`) and frequency weighting (`mel_soft`).
 
 ## Quick example
@@ -24,9 +24,9 @@ Expect 12 rows. Open `outputs/paired/frame-001/frame.png` for the first saved fr
 ## Custom versus PRA
 
 ```sh
-bearing paired-static --profile meeting --output outputs/paired/meeting-001
-bearing compare --expected snapshots/meeting/static_paired/frames.csv --actual outputs/paired/meeting-001/frames.csv
-bearing plot --run outputs/paired/meeting-001 --kind conditions --method pra --output outputs/paired/pra-figures-001
+bearing paired-static --profile srp --output outputs/paired/srp-001
+bearing compare --expected reference_results/srp_static/frames.csv --actual outputs/paired/srp-001/frames.csv
+bearing plot --run outputs/paired/srp-001 --kind conditions --method pra --output outputs/paired/pra-figures-001
 ```
 
 Expect 3,072 rows. Comparison accepts the reference method labels `custom GCC–SRP` and
@@ -35,12 +35,12 @@ Expect 3,072 rows. Comparison accepts the reference method labels `custom GCC–
 ## Mel hard/soft comparison
 
 ```sh
-bearing paired-static --profile mel --baseline snapshots/meeting/static_paired/frames.csv --output outputs/paired/mel-001
-bearing compare --expected snapshots/mel/static_paired/frames.csv --actual outputs/paired/mel-001/frames.csv
+bearing paired-static --profile mel --output outputs/paired/mel-001
+bearing compare --expected reference_results/mel_static/frames.csv --actual outputs/paired/mel-001/frames.csv
 bearing plot --run outputs/paired/mel-001 --kind conditions --method mel_soft --output outputs/paired/conditions-001
 ```
 
-Expect 4,608 rows and 1,536 checked baseline peaks. Open `outputs/paired/conditions-001/conditions.png`.
+Expect 4,608 rows. Open `outputs/paired/conditions-001/conditions.png`.
 Positive heatmap values indicate lower MAE than the baseline; speakers have equal weight per condition.
 
 ## Output and viewing

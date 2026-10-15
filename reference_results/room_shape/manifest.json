@@ -1,0 +1,284 @@
+{
+  "purpose": "functional 3D irregular-room shape probe, not final robustness evaluation",
+  "data_source": "OpenSLR LibriSpeech dev-clean verified local subset",
+  "speech_files_sha256": {
+    "data/fixtures/librispeech_dev_clean_subset/audio/84/84-121123-0003.flac": "dec25161df1b6a2e7016f5a80c3dd3e172ce55123b771b9d00be19875bcaad46",
+    "data/fixtures/librispeech_dev_clean_subset/audio/174/174-50561-0005.flac": "25c81fd3af839dad7f0185dba4c836479d4f3fdc828d9c0ae605960ed542ff5c",
+    "data/fixtures/librispeech_dev_clean_subset/audio/1272/1272-128104-0000.flac": "4e25e22555cd16e90edb0a3b49fdcf1fe652b2a1250ab643634db33895c75b41",
+    "data/fixtures/librispeech_dev_clean_subset/audio/1673/1673-143396-0005.flac": "798b941f303bf8c1c32ce3a1b93c48a147913c1c9caefa5193f620ea1558f378",
+    "data/fixtures/librispeech_dev_clean_subset/audio/1988/1988-147956-0004.flac": "017cf047f94136dd69e4c764530bf1fa6cec306621fb70546468722db501f45d",
+    "data/fixtures/librispeech_dev_clean_subset/audio/2086/2086-149214-0000.flac": "eea381d7cfb33707d92d56bacb9222accd15a59c5b5ffa6a3bd22dfe5956b332",
+    "data/fixtures/librispeech_dev_clean_subset/audio/2277/2277-149896-0005.flac": "05013da97856ccce8ef62b3408643f144ae6b88d581731675fd1a70b03288849",
+    "data/fixtures/librispeech_dev_clean_subset/audio/2803/2803-161169-0006.flac": "21825c34d6ce40fcc42165c4c9e19ed59dd0e961d196569ab23e24cd63002a1d"
+  },
+  "room_metadata": {
+    "box": {
+      "floor_outline_xy_m": [
+        [
+          0,
+          0
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          0,
+          5
+        ]
+      ],
+      "height_m": 3.0,
+      "volume_m3": 90.0,
+      "rir_lengths_samples_by_array": {
+        "uma16_v2_42mm_grid": [
+          1982,
+          1976,
+          1971,
+          1965,
+          1983,
+          1977,
+          1971,
+          1965,
+          1983,
+          1977,
+          1971,
+          1965,
+          1983,
+          1977,
+          1971,
+          1965
+        ],
+        "uma8_proxy_r36mm_rot0deg_jit0deg_s23": [
+          1969,
+          1971,
+          1975,
+          1978,
+          1978,
+          1975,
+          1971
+        ]
+      }
+    },
+    "L": {
+      "floor_outline_xy_m": [
+        [
+          0,
+          0
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5.25
+        ],
+        [
+          0,
+          5.25
+        ]
+      ],
+      "height_m": 3.0,
+      "volume_m3": 90.0,
+      "rir_lengths_samples_by_array": {
+        "uma16_v2_42mm_grid": [
+          2262,
+          2256,
+          2250,
+          2244,
+          2262,
+          2256,
+          2250,
+          2245,
+          2262,
+          2256,
+          2251,
+          2245,
+          2263,
+          2257,
+          2251,
+          2245
+        ],
+        "uma8_proxy_r36mm_rot0deg_jit0deg_s23": [
+          2248,
+          2250,
+          2255,
+          2258,
+          2258,
+          2254,
+          2250
+        ]
+      }
+    }
+  },
+  "absorption": 0.35,
+  "max_order": 2,
+  "receiver_center_xyz_m": [
+    3.0,
+    2.0,
+    1.2
+  ],
+  "source_xyz_m": [
+    4.5,
+    1.5,
+    1.6
+  ],
+  "truth_azimuth_deg": 341.565051177078,
+  "sample_rate_hz": 48000,
+  "frame_ms": 40,
+  "hop_ms": 20,
+  "frames_per_file": 15,
+  "frame_selection": "uniformly spaced across oracle-active windows in first 2 seconds",
+  "geometries": [
+    {
+      "name": "uma16_v2_42mm_grid",
+      "evidence": "manufacturer-documented geometry",
+      "xyz_m": [
+        [
+          -0.063,
+          -0.063,
+          0.0
+        ],
+        [
+          -0.021,
+          -0.063,
+          0.0
+        ],
+        [
+          0.021,
+          -0.063,
+          0.0
+        ],
+        [
+          0.063,
+          -0.063,
+          0.0
+        ],
+        [
+          -0.063,
+          -0.021,
+          0.0
+        ],
+        [
+          -0.021,
+          -0.021,
+          0.0
+        ],
+        [
+          0.021,
+          -0.021,
+          0.0
+        ],
+        [
+          0.063,
+          -0.021,
+          0.0
+        ],
+        [
+          -0.063,
+          0.021,
+          0.0
+        ],
+        [
+          -0.021,
+          0.021,
+          0.0
+        ],
+        [
+          0.021,
+          0.021,
+          0.0
+        ],
+        [
+          0.063,
+          0.021,
+          0.0
+        ],
+        [
+          -0.063,
+          0.063,
+          0.0
+        ],
+        [
+          -0.021,
+          0.063,
+          0.0
+        ],
+        [
+          0.021,
+          0.063,
+          0.0
+        ],
+        [
+          0.063,
+          0.063,
+          0.0
+        ]
+      ]
+    },
+    {
+      "name": "uma8_proxy_r36mm_rot0deg_jit0deg_s23",
+      "evidence": "assumed geometry; exact UMA-8 v2 mic coordinates unverified",
+      "xyz_m": [
+        [
+          0.03599999999999999,
+          -1.982541115402065e-18,
+          0.0
+        ],
+        [
+          0.022445632866914405,
+          0.028145933368849067,
+          0.0
+        ],
+        [
+          -0.008010753622427319,
+          0.03509740483854565,
+          0.0
+        ],
+        [
+          -0.03243487924448708,
+          0.015619814608232094,
+          0.0
+        ],
+        [
+          -0.0324348792444871,
+          -0.015619814608232089,
+          0.0
+        ],
+        [
+          -0.008010753622427296,
+          -0.03509740483854565,
+          0.0
+        ],
+        [
+          0.022445632866914395,
+          -0.028145933368849078,
+          0.0
+        ]
+      ]
+    }
+  ],
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.5.3",
+    "pyroomacoustics": "0.10.1"
+  },
+  "limitations": [
+    "Uniform wall absorption and order-limited image-source simulation; no measured RT60.",
+    "One receiver/source pose, no additive noise or occlusion, eight selected utterances.",
+    "Ideal omnidirectional microphones; UMA-8 geometry is an assumed seven-mic ring.",
+    "Frame quantiles are descriptive; neighboring windows are correlated."
+  ]
+}

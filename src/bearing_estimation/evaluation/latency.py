@@ -67,7 +67,6 @@ def run(args):
                 warmups=args.warm,
                 scope="Warmed sequential estimator stages; random computation input. No RIR/input/VAD/USB/ROS.",
                 note="Host-specific timings; run without concurrent jobs. Not device end-to-end latency.",
-                archived_private_modevector_diagnostic="Historical evidence; not a public API dependency",
             ),
             indent=2,
         )

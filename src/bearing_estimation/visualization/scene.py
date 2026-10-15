@@ -142,7 +142,7 @@ def render(view, index, context):
         score_ax.text(
             0.1,
             0.5,
-            "No SRP map stored in this historical run.\nTrack values remain available.",
+            "No SRP map stored in this run.\nTrack values remain available.",
             transform=score_ax.transAxes,
         )
     score_ax.set_title("Actual saved analysis-frame map")

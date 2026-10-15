@@ -1,4 +1,4 @@
-"""Frequency-domain pyroomacoustics SRP, with the historical paired settings."""
+"""Frequency-domain pyroomacoustics SRP, with the configured paired settings."""
 
 from __future__ import annotations
 import numpy as np

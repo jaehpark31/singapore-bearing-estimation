@@ -1,0 +1,67 @@
+{
+  "scene": "T_room_corner_turn",
+  "room_outline_m": [
+    [
+      0,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      4.5,
+      2
+    ],
+    [
+      4.5,
+      5
+    ],
+    [
+      2.5,
+      5
+    ],
+    [
+      2.5,
+      2
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "height_m": 3.0,
+  "absorption": 0.35,
+  "max_order": 2,
+  "snr_db": 20,
+  "motion": "two-leg turn",
+  "robot": "stationary",
+  "rir_update_ms": 50,
+  "rir_snapshots": 61,
+  "rir_compute_wall_s": 1.8545417501591146,
+  "speaker_file": "data/fixtures/librispeech_dev_clean_subset/audio/1673/1673-143396-0005.flac",
+  "speaker_sha256": "798b941f303bf8c1c32ce3a1b93c48a147913c1c9caefa5193f620ea1558f378",
+  "active_frames": 92,
+  "mae_deg": 4.052237932187777,
+  "p90_error_deg": 9.232091873542945,
+  "estimate_p95_ms": 6.865125056356192,
+  "valid_ray_occurrences_30_video_frames": {
+    "ceiling": 30,
+    "direct": 30,
+    "floor": 30,
+    "wall 1": 23,
+    "wall 2": 11,
+    "wall 3": 7,
+    "wall 4": 7,
+    "wall 5": 5,
+    "wall 6": 7
+  },
+  "ray_policy": "direct, floor, ceiling, and up to two visible specular sidewall first-order rays; geometrically valid subset of image-source RIR, no ray amplitudes",
+  "geometry": "uma8_proxy_r36mm_rot0deg_jit0deg_s17",
+  "geometry_evidence": "assumed geometry; exact UMA-8 v2 mic coordinates unverified",
+  "scope": "single scripted scene and one utterance; illustrative, no performance generalization"
+}

@@ -110,7 +110,7 @@ def main(argv=None):
             project = Path.cwd().resolve()
             if not output.is_relative_to(project / "outputs"):
                 raise ValueError(
-                    "Use a new outputs/<experiment>/<run> directory; source/data/snapshots are protected"
+                    "Use a new outputs/<experiment>/<run> directory; source/data/reference_results are protected"
                 )
             if output.exists() and any(output.iterdir()):
                 raise ValueError("Output directory is not empty; choose a new run ID")

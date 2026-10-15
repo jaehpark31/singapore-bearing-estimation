@@ -1,4 +1,4 @@
-"""Validation for the historical B1/B2 condition schema."""
+"""Validation for the B1/B2 condition schema."""
 
 from __future__ import annotations
 import json

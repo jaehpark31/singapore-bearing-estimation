@@ -1,4 +1,4 @@
-"""A common frame/result contract over the preserved numerical kernels."""
+"""A common frame/result contract over the numerical kernels."""
 
 from __future__ import annotations
 

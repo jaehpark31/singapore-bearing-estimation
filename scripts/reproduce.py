@@ -1,4 +1,4 @@
-"""Execute the historical numerical suites and write a keyed comparison report."""
+"""Run configured experiments and compare with reference result tables."""
 
 from __future__ import annotations
 
@@ -41,20 +41,20 @@ def validate_existing(output):
         )
 
     pairs = [
-        ("static", "v2/libri_pilot_24utt"),
-        ("geometry-sensitivity", "v2/geometry_sensitivity_24utt"),
-        ("geometry-mismatch", "v2/geometry_mismatch_24utt"),
-        ("dynamic", "v2/dynamic_pilot"),
-        ("dynamic-diversity", "v2/dynamic_diversity_8sp"),
-        ("room-shape", "v2/room_shape_probe"),
-        ("paired-meeting", "meeting/static_paired"),
-        ("paired-mel", "mel/static_paired"),
+        ("static", "static"),
+        ("geometry-sensitivity", "geometry_sensitivity"),
+        ("geometry-mismatch", "geometry_mismatch"),
+        ("dynamic", "dynamic"),
+        ("dynamic-diversity", "dynamic_diversity"),
+        ("room-shape", "room_shape"),
+        ("paired-srp", "srp_static"),
+        ("paired-mel", "mel_static"),
     ]
     for name, source in pairs:
-        compare(name, f"snapshots/{source}/frames.csv", output / name / "frames.csv")
+        compare(name, f"reference_results/{source}/frames.csv", output / name / "frames.csv")
     compare(
         "interferer",
-        "snapshots/v2/interferer_pilot/frames.csv",
+        "reference_results/interference/frames.csv",
         output / "interferer/frames.csv",
         fields=[
             "clean_estimate_deg",
@@ -69,24 +69,15 @@ def validate_existing(output):
         if folder.is_dir():
             compare(
                 "mel-scene/" + folder.name,
-                f"snapshots/mel/scene_paired/{folder.name}/frames.csv",
+                f"reference_results/mel_scenes/{folder.name}/frames.csv",
                 folder / "frames.csv",
             )
-    for folder in sorted((output / "scenes-meeting").iterdir()):
+    for folder in sorted((output / "scenes-pra").iterdir()):
         if not folder.is_dir():
             continue
-        prefix, scene = folder.name.split("mic_", 1)
-        if scene == "L_room":
-            original = "L_dynamic"
-        elif "_fixed_" in scene:
-            original = (
-                "fixed_source_uma16/uma16_" if prefix == "16" else "fixed_source_suite/"
-            ) + scene
-        else:
-            original = "scene_suite/" + scene
         compare(
             "pra-scene/" + folder.name,
-            f"snapshots/meeting/{original}/frames.csv",
+            f"reference_results/pra_scenes/{folder.name}/frames.csv",
             folder / "frames.csv",
             fields=["estimated_deg", "truth_deg"],
         )
@@ -95,13 +86,13 @@ def validate_existing(output):
         if folder.exists():
             compare(
                 f"convergence-{interval}ms",
-                f"snapshots/v2/dynamic_convergence_{interval}ms/frames.csv",
+                f"reference_results/rir_interval/{interval}ms/frames.csv",
                 folder / "frames.csv",
             )
     if (output / "temporal").exists():
         compare(
             "temporal",
-            "snapshots/meeting/temporal_map_probe/frames.csv",
+            "reference_results/temporal/frames.csv",
             output / "temporal/frames.csv",
             keys=["scene", "frame_index", "history_maps"],
             fields=["estimated_deg", "truth_deg", "error_deg"],
@@ -193,11 +184,11 @@ def main():
             ],
             *[
                 ["paired-static", "--profile", profile, "--output", output / ("paired-" + profile)]
-                for profile in ("meeting", "mel")
+                for profile in ("srp", "mel")
             ],
             *[
                 ["scenes", "--suite", suite, "--output", output / ("scenes-" + suite)]
-                for suite in ("meeting", "mel")
+                for suite in ("pra", "mel")
             ],
             *[
                 [
@@ -229,7 +220,7 @@ def main():
                         "trapezoid_orbit_height",
                         "corridor_opposing_motion",
                     )
-                    for part in ("--run", output / "scenes-meeting" / ("7mic_" + name))
+                    for part in ("--run", output / "scenes-pra" / ("7mic_" + name))
                 ],
                 "--method",
                 "pra",

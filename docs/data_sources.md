@@ -51,4 +51,4 @@ geometric assumptions and code licensing are separate. See [NOTICE](../NOTICE.md
 Keep full archives and field recordings under ignored `data/raw/`. Document origin, permission,
 IDs, hashes, format, calibration and clock alignment. Use a separate configuration and run ID.
 Before learned models, split speaker/room/trajectory/noise recordings between tuning and final
-evaluation. Do not overwrite the fixture or relabel new data as historical reproduction.
+evaluation. Keep the fixture unchanged and document the new dataset separately.

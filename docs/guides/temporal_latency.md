@@ -13,8 +13,8 @@ The timing experiment instead uses seeded synthetic frames and pre-built estimat
 First generate the PRA scene suite:
 
 ```sh
-bearing scenes --suite meeting --output outputs/scenes/meeting-001
-bearing temporal --run outputs/scenes/meeting-001/7mic_T_room_corner_turn --method pra --history-maps 1 5 15 --output outputs/temporal/T-room-001
+bearing scenes --suite pra --output outputs/scenes/pra-001
+bearing temporal --run outputs/scenes/pra-001/7mic_T_room_corner_turn --method pra --history-maps 1 5 15 --output outputs/temporal/T-room-001
 ```
 
 Read `outputs/temporal/T-room-001/summary.csv` for active-frame MAE/p90 and history duration.

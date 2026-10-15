@@ -1,0 +1,10 @@
+{
+  "scene": "trapezoid_orbit_height",
+  "geometry": "uma8_proxy_r36mm_rot0deg_jit0deg_s17",
+  "fixed_source": false,
+  "snr_db": 30,
+  "rir_snapshots": 61,
+  "speech_file": "data/fixtures/librispeech_dev_clean_subset/audio/174/174-50561-0005.flac",
+  "baseline": "custom SRP-PHAT at 300-4000 Hz",
+  "speech_oracle_role": "used for active-frame scoring and SNR calibration only"
+}

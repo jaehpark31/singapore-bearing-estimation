@@ -46,7 +46,7 @@ or [visualization](docs/visualization.md) to generate PNG/PDF/GIF/MP4 from a com
 | `src/bearing_estimation/` | Audio, geometry, acoustics, estimators, experiments, evaluation, IO and visualization |
 | `configs/` | Room, array, motion, noise and analysis settings |
 | `data/fixtures/` | Speech files, attribution and input manifest |
-| `snapshots/` | Reference result tables and maps |
+| `reference_results/` | Reference result tables and maps |
 | `outputs/` | Generated runs and figures; excluded from Git |
 | `docs/` | Setup, experiment guides, configuration and implementation details |
 

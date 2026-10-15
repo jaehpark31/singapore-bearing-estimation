@@ -13,7 +13,7 @@ Reproduction uses the tracked settings unchanged.
 | `conditions_dynamic.json` | B1/B2 receiver/source endpoints, yaw and noise |
 | `conditions_dynamic_diversity.json` | Expanded B1/B2 rooms and paths |
 | `interferer_pilot.json` | Target/interferer pairs, independent RIR poses and active-power TIR |
-| `paired_static.json` | Four room/pose settings, matched frames and meeting/Mel comparisons |
+| `paired_static.json` | Four room/pose settings, matched frames and custom/PRA or Mel comparisons |
 | `scenes.json` | Explicit fixed, waypoint, orbit and opposing-motion polygon scenes |
 
 ## Coordinates, rates and noise

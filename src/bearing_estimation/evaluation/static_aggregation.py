@@ -1,4 +1,4 @@
-"""Static utterance and condition summaries, preserving the original estimands."""
+"""Static utterance and condition summaries, with utterance-level estimands."""
 
 from __future__ import annotations
 from collections import defaultdict

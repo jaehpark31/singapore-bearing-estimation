@@ -10,6 +10,5 @@ The 24 fixture FLAC files are unchanged selections from the pinned archive. Thei
 paths, hashes, selection rules and attribution are retained in the dataset manifest. Runtime
 resampling, excerpts and simulated multichannel derivatives are described by each run.
 
-Project code is maintained for authorized collaborators. No open-source code license has been
-selected. Data licensing is separate from project code licensing. Third-party libraries are
-dependencies, not vendored source distributions.
+No open-source code license has been selected. Data licensing is separate from project code
+licensing. Third-party libraries are dependencies, not vendored source distributions.
