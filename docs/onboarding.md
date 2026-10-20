@@ -101,6 +101,9 @@ it does not reproduce the full study or establish a general performance claim.
 
 ## 6. Choose a study and contribute
 
+For first recordings from a physical UMA array, use the
+[USB microphone recording guide](guides/hardware_recording.md).
+
 Follow the [experiment catalog](experiment_catalog.md), then the linked purpose-specific guide.
 Use a new output directory for every run. If you only want new plots, reuse a saved run;
 you do not need to recompute RIRs. Read [CONTRIBUTING](../CONTRIBUTING.md) before your first PR.

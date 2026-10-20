@@ -17,6 +17,10 @@ python -m pip install -c requirements.lock -e '.[dev]'
 
 Python 3.12를 사용합니다. 이후 명령은 이 폴더와 활성화한 환경에서 실행하세요.
 
+실물 마이크의 연결과 녹음부터 확인하려면 [USB 마이크 녹음 안내](docs/guides/hardware_recording.md)를
+따르세요. 2026-10-16 맥북에서 사용한 UMA-16 v2·UMA-8 v2 녹음 스크립트와 실행 명령을
+포함하며, 이 녹음 확인에는 시뮬레이션 패키지 설치가 필요하지 않습니다.
+
 ## 2. 입력과 테스트 확인
 
 ```sh

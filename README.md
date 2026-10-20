@@ -31,6 +31,11 @@ methods. Open `outputs/quickstart/figures-001/summary.png`. Every output run dir
 For a clean installation, archive restoration and expected outputs at every step, follow
 [onboarding](docs/onboarding.md). 한국어로 시작하려면 [빠른 시작 안내](README_KO.md)를 보세요.
 
+For a physical microphone connection check, use the standalone
+[USB microphone recording guide](docs/guides/hardware_recording.md).
+It provides the Python script used to verify UMA-16 v2 and UMA-8 v2 recordings on macOS,
+with a small dependency list that does not require the simulation package.
+
 ## Reproduce a historical result
 
 ```sh
@@ -60,6 +65,7 @@ These commands consume saved evidence; they do not rerun the acoustic simulation
 | Goal | Guide |
 |---|---|
 | Install and run the first example | [Onboarding](docs/onboarding.md) |
+| Connect a USB array and record its input channels | [Hardware recording](docs/guides/hardware_recording.md) |
 | Static arrays/noise and geometric mismatch | [Static and geometry](docs/guides/static_geometry.md) |
 | Moving source/receiver and RIR convergence | [Dynamic](docs/guides/dynamic.md) |
 | A second spatial speech source | [Interference and room shape](docs/guides/interference_rooms.md) |

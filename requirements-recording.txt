@@ -1,0 +1,6 @@
+# Standalone USB-array recording setup, verified on macOS / Python 3.12.14.
+# No pyroomacoustics or bearing-estimation package installation is required.
+numpy==2.5.3
+sounddevice==0.5.6
+soundfile==0.14.0
+matplotlib==3.11.2
