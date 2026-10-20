@@ -61,8 +61,9 @@ def load_recorded_bearings(directory: Path):
 
     directory = Path(directory)
     manifest = json.loads((directory / "manifest.json").read_text())
-    if manifest.get("kind") != "recorded_bearing":
-        raise ValueError("replay requires a recorded_bearing result directory")
+    fixed = manifest.get("kind") == "fixed_bearing"
+    if manifest.get("kind") not in {"recorded_bearing", "fixed_bearing"}:
+        raise ValueError("replay requires a recorded_bearing or fixed_bearing result directory")
     rows = read_csv(directory / "frames.csv")
     if not rows:
         raise ValueError("recorded bearing run has no frames")
@@ -70,7 +71,14 @@ def load_recorded_bearings(directory: Path):
         grid, scores = data["grid_deg"].copy(), data["scores"].copy()
     times = np.array([float(row["frame_center_s"]) for row in rows])
     angles = np.array([float(row["estimated_deg"]) for row in rows])
-    powers = np.array([float(row["band_power_contrast_db"]) for row in rows])
+    power_available = all(row.get("band_power_contrast_db") not in {"", None} for row in rows)
+    if not fixed and not power_available:
+        raise ValueError("qualitative recorded replay requires saved band contrasts")
+    powers = (
+        np.array([float(row["band_power_contrast_db"]) for row in rows])
+        if power_available
+        else np.zeros(len(rows))
+    )
     if (
         scores.shape != (len(rows), len(grid))
         or not np.isfinite(scores).all()
@@ -85,9 +93,18 @@ def load_recorded_bearings(directory: Path):
     interval = manifest["analysis"]["interval_s"]
     if times[0] < interval[0] or times[-1] > interval[1]:
         raise ValueError("frame centres lie outside the saved analysis interval")
-    flags = [row["energy_gate"].lower() for row in rows]
+    flags = [row["reference_active" if fixed else "energy_gate"].lower() for row in rows]
     if any(flag not in {"true", "false"} for flag in flags):
-        raise ValueError("energy_gate flags must be true or false")
+        raise ValueError("display mask flags must be true or false")
+    if fixed:
+        truth = manifest["scene"]["measured_bearing_deg"]
+        if truth is None or not np.isfinite(truth) or not 0 <= truth < 360:
+            raise ValueError("fixed replay requires finite measured bearing truth")
+        saved_truth = np.array([float(row["truth_deg"]) for row in rows])
+        if not np.allclose(saved_truth, truth, rtol=0, atol=1e-9):
+            raise ValueError("saved frame truth disagrees with measured scene")
+        if manifest["geometry"]["evidence_status"] != "confirmed":
+            raise ValueError("fixed replay requires confirmed channel geometry")
     return dict(
         directory=directory,
         manifest=manifest,
@@ -97,5 +114,7 @@ def load_recorded_bearings(directory: Path):
         time_s=times,
         estimated_deg=angles,
         band_power_contrast_db=powers,
+        power_available=power_available,
+        display_mask="reference_activity" if fixed else "energy_gate",
         energy_gate=np.array([flag == "true" for flag in flags]),
     )

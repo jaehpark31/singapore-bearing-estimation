@@ -25,14 +25,42 @@ def replay_payload(series):
     manifest = series["manifest"]
     preview = series["directory"] / "preview_mono.wav"
     return dict(
-        label=manifest["label"],
+        label=(
+            "실측 녹음"
+            if manifest.get("kind") == "fixed_bearing" and not manifest.get("simulation")
+            else "시뮬레이션 · 반사 없음"
+            if manifest.get("simulation")
+            and manifest["simulation"]["pose"]["max_reflection_order"] == 0
+            else "시뮬레이션 · 방 반사 가정"
+            if manifest.get("simulation")
+            else manifest["label"]
+        ),
         method=manifest["analysis"]["method"],
-        placement=manifest["scene"]["placement_description"],
+        placement=(
+            f"{manifest['scene']['measured_bearing_deg']:g}° · {manifest['scene']['approximate_distance_m']:g} m (측정 배치)"
+            if manifest.get("kind") == "fixed_bearing"
+            else manifest["scene"]["placement_description"]
+        ),
         distance_m=manifest["scene"]["approximate_distance_m"],
         source_xyz=manifest["scene"]["source_position_local_m"],
         microphones=manifest["geometry"]["xyz_m"],
         usb_channels=manifest["geometry"]["usb_channels_one_based"],
         geometry_status=manifest["geometry"]["evidence_status"],
+        truth_deg=manifest["scene"].get("measured_bearing_deg"),
+        room_corners=manifest["scene"].get("room_corners_local_m"),
+        source_label="시뮬레이션 점음원"
+        if manifest.get("simulation")
+        else manifest["scene"].get("source_label", "iPhone 16"),
+        placement_evidence=manifest["scene"].get("placement_evidence"),
+        uncertainty=manifest["scene"].get("uncertainty"),
+        model_note=(
+            f"시뮬레이션: {manifest['simulation']['pose']['max_reflection_order']}차 반사, 균일 벽 흡음률 {manifest['simulation']['pose']['absorption_energy_uniform']}. 흡음률은 실측값이 아니며 스피커·마이크 응답과 배경소음은 맞추지 않았습니다."
+            if manifest.get("simulation")
+            else None
+        ),
+        display_mask=series.get("display_mask", "energy_gate"),
+        power_available=series.get("power_available", True),
+        reference_start_s=manifest["analysis"].get("reference_interval_s", [None])[0],
         start_s=manifest["analysis"]["interval_s"][0],
         duration_s=manifest["preview"]["duration_s"],
         gate_db=manifest["analysis"]["energy_gate_db"],
@@ -73,36 +101,60 @@ def plot_tracks(series_list, output):
     for column, series in enumerate(series_list):
         manifest = series["manifest"]
         times, angles, gate = series["time_s"], series["estimated_deg"], series["energy_gate"]
+        fixed = manifest.get("kind") == "fixed_bearing"
+        if fixed:
+            times = np.array([float(row["source_center_s"]) for row in series["rows"]])
+            angles = (angles - manifest["scene"]["measured_bearing_deg"] + 180) % 360 - 180
         axes[0, column].plot(times, break_wrap(angles), color="#b3b3b3", linewidth=0.6)
         axes[0, column].scatter(
-            times[gate], angles[gate], s=9, color="#775EAF", label="PRA; energy gate passed"
+            times[gate],
+            angles[gate],
+            s=9,
+            color="#775EAF",
+            label="PRA; reference-active frames" if fixed else "PRA; energy gate passed",
         )
         label = manifest["label"]
         if not label.isascii() and cjk_font is None:
             label = f"Recording {column + 1}: {Path(manifest['source_recording']).parent.name}"
         axes[0, column].set(
-            ylim=(-5, 365),
-            yticks=[0, 90, 180, 270, 360],
-            ylabel="Horizontal azimuth (deg)",
+            ylim=(-185, 185) if fixed else (-5, 365),
+            yticks=[-180, -90, 0, 90, 180] if fixed else [0, 90, 180, 270, 360],
+            ylabel="Azimuth relative to reported truth (deg)"
+            if fixed
+            else "Horizontal azimuth (deg)",
             title=label,
         )
         if cjk_font:
             axes[0, column].title.set_fontfamily(cjk_font)
         axes[0, column].legend(loc="upper right", fontsize=8)
+        if fixed:
+            axes[0, column].axhline(0, color="teal", linewidth=1, linestyle="--")
         scores = series["scores"]
         span = np.ptp(scores, axis=1, keepdims=True)
         normalized = (scores - scores.min(axis=1, keepdims=True)) / np.maximum(span, 1e-12)
         image = np.ma.masked_where(np.broadcast_to(~gate[:, None], scores.shape), normalized)
+        grid = series["grid"]
+        if fixed:
+            grid = (grid - manifest["scene"]["measured_bearing_deg"] + 180) % 360 - 180
+        order = np.argsort(grid)
         axes[1, column].pcolormesh(
-            times, series["grid"], image.T, shading="nearest", cmap="viridis", vmin=0, vmax=1
+            times, grid[order], image[:, order].T, shading="nearest", cmap="viridis", vmin=0, vmax=1
         )
         axes[1, column].set(
-            xlabel="Recording frame-centre time (s)",
-            ylabel="Candidate azimuth (deg)",
-            title="SRP map / frame range; energy-gated display",
+            xlabel="Canonical source frame-centre time (s)"
+            if fixed
+            else "Recording frame-centre time (s)",
+            ylabel="Candidate relative to reported truth (deg)"
+            if fixed
+            else "Candidate azimuth (deg)",
+            title="SRP map / frame range; reference-active display"
+            if fixed
+            else "SRP map / frame range; energy-gated display",
         )
     fig.suptitle(
-        "PRA SRP-PHAT | Qualitative function checks | Unverified channel geometry | No measured bearing truth"
+        "PRA SRP-PHAT | Fixed measured-pose pilot | No temporal smoothing | Placement uncertainty unquantified"
+        if all(item["manifest"].get("kind") == "fixed_bearing" for item in series_list)
+        else "PRA SRP-PHAT | Per-recording geometry and placement evidence; unmeasured takes remain qualitative"
     )
     fig.savefig(output, dpi=160)
     plt.close(fig)
@@ -135,7 +187,7 @@ def run(args):
             )
             for directory in args.runs
         ],
-        scope="Saved-frame qualitative replay only; horizontal bearing with unverified geometry. Phone positions are schematic, no measured bearing truth. Excluded from quantitative calibration and accuracy evaluation. Embedded preview is normalized mono. No external network resources.",
+        scope="Saved-frame replay with per-case evidence. Fixed measured-pose cases show reported truth with unquantified placement uncertainty; unmeasured handheld cases remain qualitative and excluded from calibration/accuracy. Embedded normalized mono previews; no external network resources.",
     )
     (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     print("Saved local 3D replay:", args.output / "replay.html")

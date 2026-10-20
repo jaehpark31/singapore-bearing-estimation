@@ -68,5 +68,10 @@ For the staged placement, recording and sim-to-real workflow, see the
 New analyses using `FrameEstimator(geometry)` default to pyroomacoustics SRP-PHAT (`pra`);
 the historical `baseline` method is the custom implementation.
 `bearing estimate-recording` and `bearing replay-recordings` provide recorded-WAV inference
-and a local 3D replay. The current handheld takes are qualitative function checks with unverified
+and a local 3D replay. The earlier handheld takes are qualitative function checks with unverified
 channel geometry; they are excluded from quantitative calibration and accuracy evaluation.
+For the subsequently verified channel mapping and new fixed-pose recordings, follow the
+[custom-source sim-to-real guide](docs/guides/hardware_sim_to_real.md).
+`bearing simulate-measured` and `bearing compare-fixed-recordings` compare signals and bearings
+using the same playback WAV and measured pose. The 3D replay shows the reported truth and
+per-frame error, with explicit placement uncertainty and acoustic model assumptions.

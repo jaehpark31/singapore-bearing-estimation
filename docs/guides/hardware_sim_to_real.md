@@ -7,8 +7,11 @@
 
 현재 제공되는 녹음·원본 검사·PRA 추정·재생 기능은 [실측 안내](hardware_experiment.md)에
 있습니다. `simulate-measured`는 자체 음원과 명시적 방 좌표로 다채널 신호를 생성합니다.
-실측과의 측정값 평가를 연결하는 통합 비교 명령은 후속 구현입니다.
-[기록 양식](../../configs/hardware_sim_to_real.template.json)은 실행 설정이 아닌 측정 계획입니다.
+`compare-fixed-recordings`는 새 실측·별도 배경·같은 배치의 시뮬레이션을 비교하며,
+`replay-recordings`는 측정 기준 방향과 프레임별 추정을 3D로 재생합니다.
+[기록 양식](../../configs/hardware_sim_to_real.template.json)은 측정 계획·기록용입니다.
+비교 명령이 아래에 명시한 기록 필드를 읽으며, `analysis` 등 나머지 계획 필드가 CLI
+처리 설정을 자동 변경하지는 않습니다.
 
 ## 1. 한 번 확인한 채널 대응 재사용
 
@@ -119,6 +122,104 @@ bearing simulate-measured --help
 코드·버전·산출물 정보를 기록합니다. 시뮬레이션의 RIR 지연을 실제 소스와 정렬한 뒤
 프레임 시각을 비교합니다. 아이폰/마이크 응답이나 배경소음을 자동으로 맞추지 않습니다.
 
-기존 재현 실험의 방 중앙 가정은 변경하지 않습니다. 실측 추정·재생의 기존 출력은
-qualitative 전용이므로 측정값 평가를 연결할 때 명시적인 출력 확장이 필요합니다.
-처음 한 조건의 결과를 검토한 뒤 반복·다른 위치·대역별 진단을 확장합니다.
+### 측정 기록에 연결한 실측·시뮬레이션 비교
+
+측정 기록의 경로는 프로젝트 루트 기준입니다. 양식을 복사한 뒤 다음 필드를 채웁니다.
+
+- `geometry_file`: `evidence_status: confirmed`인 전체 16채널 USB 순서 기하.
+- `source.canonical_wav`, `canonical_sha256`, `content_interval_s`: 실제 재생 파일과
+  그 해시, 패딩을 제외한 내용 구간 `[시작, 끝]` 초.
+- `room.dimensions_m`, `array.center_room_xyz_m`, `array.front_direction_or_room_yaw_deg`,
+  `playback.speaker_outlet_room_xyz_m`: 위에서 설명한 방 좌표·방향.
+- `planned_captures.playback.directory`, `planned_captures.background.directory`:
+  이 배치에서 수집한 두 녹음 폴더. 각 폴더에 `recording.wav`와 녹음기의 `report.json`이
+  있어야 하며 각각 `manual_external_playback`, `background_only` 모드여야 합니다.
+- `reported_fixed_truth.basis`, `uncertainty`: 위치 측정 근거와 불확실성.
+  불확실성을 측정하지 않았다면 그 사실을 적고 정밀도를 과장하지 않습니다.
+
+정답 방위각은 방 좌표와 배열 회전에서 계산하며 추정값으로 회전·편향을 맞추지 않습니다.
+명령에 지정한 실측/배경 WAV는 기록에 연결된 경로와 일치해야 합니다. 이전의 위치 미측정
+handheld take를 새 배치의 정답으로 평가하지 않습니다. 입력 기록은 결과에 해시로 연결되므로
+이후 진행 사항은 원본을 덮어쓰지 말고 새 세션 기록에 남깁니다.
+
+```sh
+bearing compare-fixed-recordings \
+  --measurement-record outputs/hardware_session/<session>/session.json \
+  --real-wav outputs/hardware_measurements/<take>/recording.wav \
+  --background-wav outputs/hardware_background/<take>/recording.wav \
+  --simulations outputs/hardware_simulation/<direct-run> outputs/hardware_simulation/<room-run> \
+  --output outputs/hardware_comparison/<comparison-run>
+```
+
+시뮬레이션 폴더는 `simulate-measured`의 출력입니다. 실제 재생 파일 해시·기하 해시·방 치수·
+배열/음원 위치·배열 회전·음속 343 m/s·WAV 해시를 검사합니다. 기본 처리 설정은 이 안내의
+48 kHz / 40 ms / 20 ms / 2° / 300–4,000 Hz / PRA로 고정되어 있습니다.
+
+각 녹음을 10 ms RMS envelope로 같은 원본 내용에 정렬합니다. 상관 0.65는 검토용
+휴리스틱이며 신뢰도나 표본 단위 동기화가 아닙니다. 전체 내용 구간이 녹음에 들어 있어야
+합니다. 프레임 시각은 녹음의 윈도 중심과 원본 음원의 윈도 중심을 함께 저장합니다.
+
+방위각과 SRP map은 **모든 40 ms 프레임을 원본 다채널로 독립 계산**합니다. 시간 평균이나
+추정값 평활화는 없습니다. 원본 음원 대역 파워가 최대 프레임보다 20 dB 이내인 프레임을
+`reference_active`로 표시해 점수와 화면에 사용합니다. 이 표시는 오프라인 원본 지식을
+사용하며 VAD나 추정기 입력이 아닙니다. 별도 배경소음의 파워도 추정·점수 선택을 바꾸지
+않으며 대역 파워 대비 진단에만 사용합니다. 무잡음 시뮬레이션에는 가짜 배경 바닥을
+만들지 않고 해당 값은 null로 남깁니다.
+
+출력은 다음과 같습니다.
+
+| 산출물 | 내용 |
+|---|---|
+| `summary.json`, `metrics.csv` | 입력 해시·측정 배치·취득 상태·MAE/중앙값/p95·오차 >15° 비율·원형 분산·인접 프레임 변화 |
+| `real/`, `sim01/` 등 | `frames.csv`, 원시 `maps.npz`, 정렬 근거 `alignment.npz`, PSD/시간차 `signal.npz`, `manifest.json`, 정규화 모노 청취본 |
+| `relative_delays.csv` | USB1 기준 관측 GCC-PHAT 시간차와 측정 위치로 계산한 직접음 시간차, 48 kHz samples 단위 |
+| `spectra_and_background.npz`, `comparison.png` | 주파수 특성·배경 전체의 변화·방위각/SRP map 비교 |
+| `run.json` | 실행 인자·코드·버전·산출물 해시 |
+
+PSD는 Hann 4,096 samples·50% 중첩 Welch 추정입니다. 그림에서만 각 신호의
+300–4,000 Hz 파워로 나눠 스펙트럼 모양을 비교하며 수치 입력을 정규화하지 않습니다.
+GCC는 `reference_active` 프레임의 PHAT 교차 스펙트럼을 평균하고, 마이크 간격이 허용하는
+지연 범위에서 절댓값 최대 피크를 찾습니다(8배 보간). 이는 시간 평균 없는 **방위각 추정**과
+별개인 정적 신호 진단입니다. 양수는 USB1보다 늦게 도착한다는 뜻이며, 음원 위치를 피크
+선택에 사용하지 않습니다. 기하 기대값은 별도로 표시하고 채널 보정에는 사용하지 않습니다.
+이 PSD/시간차 비교만으로 주파수 대역별 방위각 실패 원인을 진단하지는 않습니다.
+
+배경소음은 별도 녹음 전체를 유지하고 채널별 RMS와 10 ms 대역 RMS 변화도 저장합니다.
+일시적인 소음이 있으면 그 변동까지 포함하며 유리한 구간만 자동 선택하지 않습니다.
+대역 파워 대비는 분리된 음성 SNR이나 교정된 SPL이 아닙니다.
+
+### 측정 기준 방향을 포함한 3D 재생
+
+```sh
+bearing replay-recordings \
+  --runs outputs/hardware_comparison/<comparison-run>/real \
+         outputs/hardware_comparison/<comparison-run>/sim01 \
+         outputs/hardware_comparison/<comparison-run>/sim02 \
+  --output outputs/hardware_replay/<replay-run>
+```
+
+`replay.html`에서 실측/시뮬레이션을 선택합니다. 초록 점선은 측정한 위치의 정답 방향,
+보라색 선은 저장된 수평 추정입니다. 활성 프레임에서 오차를 표시하고 시간 그래프는 원본
+음원 시각과 정답 대비 편차를 보여줍니다. `방 전체 보기`는 측정 방의 3D 윤곽을 표시합니다.
+초기에는 소리가 꺼져 있으며 청취본만 정규화되어 있습니다. 측정 기록의 위치가 불확실하면
+오차에도 그 불확실성이 포함됩니다. 추정선 길이는 거리 추정이 아닙니다.
+
+기존 `estimate-recording`의 qualitative 출력도 재생할 수 있습니다. 그 입력에는 측정 정답이나
+정량 오차를 추가하지 않습니다. 정답이 있는 새 형식은 `kind: fixed_bearing`으로 구분합니다.
+
+### 2026-10-20 첫 고정 배치 결과의 해석
+
+방은 `[3.35, 7.00, 2.50]` m, 배열 중심은 `[1.675, 3.50, 0.45]` m, 정면은 방 +y
+(yaw 90°)입니다. 아이폰 하단 스피커는 `[1.675, 4.50, 0.45]` m에서 배열을 향하므로
+로컬 정답은 0°, 거리 1 m입니다. 위치는 사용자 측정값이며 불확실성은 정량화되지 않았습니다.
+
+실측·배경은 각각 15초/16채널/48 kHz이고 클리핑·스트림 오류가 없었습니다.
+동일 내용 구간의 380개 중 원본 활성 프레임 218개에서 실측 MAE는 약 2.3°, p95 오차는
+4°, 오차 >15°는 0개였습니다. 직접음 기준과 균일 벽 에너지 흡음률 0.4·8차 반사의
+가정 모델은 같은 2° 격자에서 모두 0°를 가리켰습니다. 반사 모델은 측정한 RT60이나
+재생기·마이크 응답·배경소음에 맞춘 모델이 아닙니다. 해당 가정은 추정 오차를 최소화하도록
+교정하지 않았습니다.
+
+이는 한 정면 배치·한 take의 파일럿입니다. 218개 중첩 프레임을 독립 반복으로 세거나
+2° 격자 결과를 더 세밀한 정확도로 해석하지 않습니다. 다른 방향·거리·반복 성능이나
+대역별 추정 실패는 아직 평가하지 않았습니다. 기존 재현 실험의 방 중앙 가정도 바꾸지 않습니다.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "record_type": "measurement_plan_not_cli_config",
+  "record_type": "measurement_plan_and_record_not_run_config",
   "status": "awaiting_canonical_source_and_measured_room_pose",
   "scope": "One custom waveform and one fixed physical condition; separate multi-angle evaluation campaign deferred",
   "geometry_file": null,
@@ -26,6 +26,7 @@
     "original_sha256": null,
     "selection": "entire supplied sample",
     "duration_s_measured": null,
+    "content_interval_s": null,
     "canonical_wav": null,
     "canonical_sha256": null,
     "sample_rate_hz": 48000,
@@ -54,6 +55,15 @@
     "playback_count": 1,
     "initial_comparison_takes": 1,
     "background_only_seconds": 15
+  },
+  "planned_captures": {
+    "playback": {"directory": null},
+    "background": {"directory": null}
+  },
+  "reported_fixed_truth": {
+    "basis": null,
+    "uncertainty": null,
+    "time_scope": "one fixed comparison take; not a moving trajectory"
   },
   "analysis": {
     "method": "pra",

@@ -32,7 +32,11 @@ bearing plot --run outputs/quickstart/run-001 --kind summary --output outputs/qu
 새 분석에서 `FrameEstimator(geometry)`의 기본 추정기는 pyroomacoustics SRP-PHAT(`pra`)입니다.
 기존 결과의 `baseline`은 custom 구현을 뜻하며, 재현 실험은 각 안내의 방법 구성을 사용합니다.
 `bearing estimate-recording`과 `bearing replay-recordings`로 WAV를 추정하고 로컬 3D 화면을
-재생할 수 있습니다. 현재 손으로 들고 녹음한 자료는 동작 확인용이며 정량 교정·정확도 평가에서 제외합니다.
+재생할 수 있습니다. 초기의 손으로 들고 녹음한 자료는 동작 확인용이며 정량 교정·정확도 평가에서 제외합니다.
+이후 별도 시험으로 확인한 채널 매핑과 새 고정 배치 녹음은
+[자체 음원 sim-to-real 비교](docs/guides/hardware_sim_to_real.md)를 따릅니다.
+`bearing simulate-measured`와 `bearing compare-fixed-recordings`는 같은 재생 파일·측정 배치의
+신호와 방위각을 비교하며, 3D 화면에는 측정 기준 방향과 프레임별 오차를 표시합니다.
 
 ## 실험별 재현
 
