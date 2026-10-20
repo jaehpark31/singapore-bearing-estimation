@@ -12,6 +12,10 @@ two arrays, and 8 selected active frames per condition. Analysis is 48 kHz, 40 m
 - Profile `srp`: custom SRP-PHAT (`baseline`) and pyroomacoustics SRP (`pra`).
 - Profile `mel`: baseline, Mel band selection (`mel_hard`) and frequency weighting (`mel_soft`).
 
+For new analyses, the public `FrameEstimator(geometry)` defaults to `pra` (pyroomacoustics
+SRP-PHAT). These reproduction profiles select their methods explicitly. Their saved `baseline`
+label continues to mean the custom implementation; Mel hard/soft here build on that custom kernel.
+
 ## Quick example
 
 ```sh

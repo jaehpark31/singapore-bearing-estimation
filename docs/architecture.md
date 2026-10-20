@@ -53,6 +53,13 @@ is shared independently of Matplotlib. Headless plots use the Agg backend.
 local azimuth, candidate grid, **raw** score map, optional uncalibrated peak margin, optional
 FFT-bin weights and geometry evidence. Supported methods: `baseline`, `pra`, `mel_hard`, `mel_soft`.
 
+Omitting `method` selects `pra`, the pyroomacoustics SRP-PHAT implementation. Use it as the
+default for new hardware analysis and matched sim-to-real experiments. `baseline` explicitly
+selects the historical custom delay-domain implementation; the label is retained in saved data.
+The existing `static`, `dynamic`, `interferer` and `room-shape` reproduction commands instantiate
+custom SRP directly. Paired/scene profiles choose their documented methods explicitly; this API
+default does not change their reference experiments or convert custom Mel weighting to PRA.
+
 Lower-level `SRPPhat`, `PraSRP` and `MelWeightedSRP` are available for stage diagnosis and the
 experiment runners. Their return values are documented in their methods.
 Custom SRP interpolates delay-domain GCC values; PRA uses its frequency-domain map. They are

@@ -89,6 +89,11 @@ RMS/peak values show signal levels, not a hardware pass/fail certificate. Check
 the recorded waveform and stream status before using a take for localization.
 The script fails rather than silently falling back to the laptop microphone.
 
+Continue with the [UMA-16 experiment plan](hardware_experiment.md) for placement metadata,
+channel mapping, recorded-WAV analysis, 3D playback and matched sim-to-real comparison.
+The default public estimator is now pyroomacoustics SRP-PHAT (`pra`); the recorded `baseline`
+label still identifies the historical custom implementation.
+
 ## Use eight of the UMA-16 channels
 
 Keep `--channels 16` when recording UMA-16 and select the desired eight channels

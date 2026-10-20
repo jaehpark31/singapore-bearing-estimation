@@ -23,6 +23,8 @@ class BearingEstimate:
 class FrameEstimator:
     """Real [microphone, sample] frame in; local horizontal bearing/map out.
 
+    Defaults to pyroomacoustics SRP-PHAT (pra). The historical baseline method
+    explicitly selects the custom delay-domain implementation.
     Peak margin is uncalibrated and available only for the custom baseline.
     The lower-level classes remain available for controlled benchmark stages.
     """
@@ -30,7 +32,7 @@ class FrameEstimator:
     def __init__(
         self,
         geometry,
-        method="baseline",
+        method="pra",
         sample_rate_hz=48000,
         frame_samples=1920,
         grid_deg=2,

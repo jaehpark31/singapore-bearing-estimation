@@ -63,3 +63,7 @@ For a physical microphone connection check, use the standalone
 [USB microphone recording guide](docs/guides/hardware_recording.md).
 It provides the Python script used to verify UMA-16 v2 and UMA-8 v2 recordings on macOS,
 with a small dependency list that does not require the simulation package.
+For the staged placement, recording and sim-to-real workflow, see the
+[UMA-16 hardware experiment plan](docs/guides/hardware_experiment.md).
+New analyses using `FrameEstimator(geometry)` default to pyroomacoustics SRP-PHAT (`pra`);
+the historical `baseline` method is the custom implementation.

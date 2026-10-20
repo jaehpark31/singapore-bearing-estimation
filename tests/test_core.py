@@ -5,6 +5,7 @@ import numpy as np
 from bearing_estimation.audio.waveforms import add_noise
 from bearing_estimation.geometry.arrays import uma16_v2_documented, uma8_proxy
 from bearing_estimation.estimators.srp import SRPPhat
+from bearing_estimation.estimators.api import FrameEstimator
 from bearing_estimation.evaluation.metrics import circular_error_deg
 
 
@@ -41,6 +42,26 @@ class GeometryAndEstimatorTests(unittest.TestCase):
         signal_power = np.mean(clean[:, active] ** 2)
         noise_power = np.mean((mixed[:, active] - clean[:, active]) ** 2)
         self.assertAlmostEqual(10 * np.log10(signal_power / noise_power), 5, places=9)
+
+    def test_default_estimator_recovers_signed_bearings_with_pra(self):
+        geometry = uma16_v2_documented()
+        sample_rate, samples = 48000, 1920
+        source = np.random.default_rng(25).normal(size=samples)
+        frequency = np.fft.rfftfreq(samples, 1 / sample_rate)
+        estimator = FrameEstimator(geometry)
+        for truth in (0, 58, 180, 302):
+            with self.subTest(truth_deg=truth):
+                angle = np.deg2rad(truth)
+                direction = np.array([np.cos(angle), np.sin(angle), 0])
+                delays = -(geometry.xyz_m @ direction) / 343
+                spectrum = np.fft.rfft(source)[None, :] * np.exp(
+                    -2j * np.pi * delays[:, None] * frequency[None, :]
+                )
+                frame = np.fft.irfft(spectrum, n=samples, axis=1)
+                result = estimator.predict(frame)
+                self.assertEqual(result.method, "pra")
+                self.assertIsNone(result.peak_margin)
+                self.assertLessEqual(circular_error_deg(result.azimuth_deg, truth), 2)
 
 
 if __name__ == "__main__":

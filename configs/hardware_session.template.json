@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "status": "awaiting_microphone_connection",
+  "record_type": "measurement_plan_not_cli_config",
+  "session_id": null,
+  "created_utc": null,
+  "device": {
+    "model": "UMA-16 v2",
+    "observed_name": null,
+    "serial": null,
+    "usb_channels": 16,
+    "sample_rate_hz": 48000
+  },
+  "coordinates": {
+    "units": "m",
+    "local_axes": "+x front, +y left viewed from above, +z up",
+    "azimuth": "counterclockwise from local +x viewed from above, degrees in [0, 360)",
+    "array_center_room_xyz_m": null,
+    "array_yaw_deg": null,
+    "array_height_m": null,
+    "board_orientation_notes": null,
+    "documented_grid_spacing_m": 0.042,
+    "channel_map_verified": false,
+    "channel_map_evidence": null,
+    "usb_channels_one_based": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+    "xyz_m_by_usb_channel": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null]
+  },
+  "room": {
+    "dimensions_m": null,
+    "obstacles_and_surfaces": null,
+    "simulation_absorption": null,
+    "simulation_max_order": null,
+    "acoustic_assumptions": null
+  },
+  "playback": {
+    "utterance_id": "1272-128104-0000",
+    "source_file": "data/fixtures/librispeech_dev_clean_subset/audio/1272/1272-128104-0000.flac",
+    "source_sha256": null,
+    "prepared_wav": null,
+    "prepared_wav_sha256": null,
+    "preprocessing": "load_mono at 48000 Hz; store exact playback WAV and reuse for simulation",
+    "gain": null,
+    "speaker_model": null,
+    "output_device": null,
+    "connection_type": null,
+    "os_volume": null,
+    "speaker_volume": null,
+    "eq_and_automatic_processing": null
+  },
+  "analysis": {
+    "method": "pra",
+    "implementation": "pyroomacoustics.doa.SRP",
+    "pyroomacoustics_version": "0.10.1",
+    "sample_rate_hz": 48000,
+    "frame_samples": 1920,
+    "hop_samples": 960,
+    "window": "Hann",
+    "grid_deg": 2,
+    "band_hz": [300, 4000],
+    "mode": "far",
+    "num_sources": 1,
+    "speed_of_sound_m_s": 343,
+    "truth_time": "frame centre",
+    "failure_error_threshold_deg": 15,
+    "simulation_seed": 1729
+  },
+  "planned_conditions": {
+    "azimuth_deg": [0, 45, 90],
+    "distance_m": [1],
+    "repetitions": 3,
+    "background_before_s": 3,
+    "background_after_s": 3,
+    "first_take": "0 deg, 1 m; verify before expanding conditions"
+  },
+  "takes": [],
+  "take_fields": [
+    "take_id", "condition", "recording_path", "recording_sha256", "recording_report_path",
+    "speaker_room_xyz_m", "measured_azimuth_deg", "measured_distance_m", "speaker_height_m",
+    "playback_settings", "playback_wav_sha256", "speech_intervals_s", "background_intervals_s",
+    "alignment_method", "alignment_offset_s", "stream_status", "notes"
+  ]
+}

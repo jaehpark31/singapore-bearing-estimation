@@ -28,6 +28,10 @@ bearing plot --run outputs/quickstart/run-001 --kind summary --output outputs/qu
 따르세요. 2026-10-16 맥북에서 사용한 UMA-16 v2·UMA-8 v2 녹음 스크립트와 실행 명령을
 포함하며, 이 녹음 확인에는 시뮬레이션 패키지 설치가 필요하지 않습니다.
 
+이번 실측 작업의 순서는 [UMA-16 실험 계획](docs/guides/hardware_experiment.md)에 있습니다.
+새 분석에서 `FrameEstimator(geometry)`의 기본 추정기는 pyroomacoustics SRP-PHAT(`pra`)입니다.
+기존 결과의 `baseline`은 custom 구현을 뜻하며, 재현 실험은 각 안내의 방법 구성을 사용합니다.
+
 ## 실험별 재현
 
 | 재현할 내용 | 안내 |
