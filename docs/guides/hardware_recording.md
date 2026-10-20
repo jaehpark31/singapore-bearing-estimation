@@ -54,6 +54,25 @@ The default countdown is three seconds; the example uses five. Speak after
 .venv/bin/python scripts/record_microphone.py --seconds 20 --countdown 5
 ```
 
+### Run directly in an IDE terminal for phone playback
+
+From the repository root, run:
+
+```sh
+.venv/bin/python scripts/record_microphone.py --device UMA16 --channels 16 --seconds 30 --countdown 5 --wait-for-enter --playback
+```
+
+Prepare the WAV at the beginning on the phone, then press Enter in the terminal.
+The script prints a five-second countdown. When `RECORDING / 녹음 시작` and the playback
+instruction appear, start the phone WAV once. Keep the phone in place and remain quiet
+until the displayed recording time ends. The script shows approximate seconds remaining,
+then saves the same WAV, diagnostics and plots as above. `--playback` changes the instructions;
+it does not play audio automatically. Ctrl+C cancels the capture without saving a WAV.
+
+`report.json` also records `capture_mode`, `countdown_s` and `host_capture_request_utc`.
+The host request time and displayed timer are not sample timestamps. Align the played
+utterance from the recorded waveform during offline analysis.
+
 Each waveform channel has its own vertical scale so quiet signals remain visible;
 use the printed RMS/peak values to compare levels across channels. The mono preview
 uses the channel with the highest RMS and normalizes its peak for convenient playback.

@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -17,9 +18,18 @@ def main():
     parser.add_argument(
         "--countdown", type=int, default=3, help="Seconds to prepare before recording"
     )
+    parser.add_argument(
+        "--wait-for-enter", action="store_true", help="Wait for Enter before the countdown"
+    )
+    parser.add_argument(
+        "--playback", action="store_true", help="Show instructions for manual external playback"
+    )
     args = parser.parse_args()
-    if args.seconds <= 0 or args.rate <= 0 or args.channels <= 0:
+    if not math.isfinite(args.seconds) or args.seconds <= 0 or args.rate <= 0 or args.channels <= 0:
         parser.error("seconds, rate, and channels must be positive")
+    frames = round(args.seconds * args.rate)
+    if frames < 1:
+        parser.error("seconds must produce at least one sample at the selected rate")
     if args.countdown < 0:
         parser.error("countdown must be non-negative")
 
@@ -52,33 +62,52 @@ def main():
         device=index, channels=args.channels, samplerate=args.rate, dtype="float32"
     )
 
-    out = (
-        Path("outputs")
-        / "hardware_onboarding"
-        / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
-    )
-    out.mkdir(parents=True, exist_ok=False)
     print(
         f"\nReady: {info['name']}, {args.channels} channels, {args.rate} Hz, {args.seconds:g} seconds.",
         flush=True,
     )
-    print("After RECORDING starts, speak for several seconds near the array.", flush=True)
-    for remaining in range(args.countdown, 0, -1):
-        print(f"Starting in {remaining}...", flush=True)
-        time.sleep(1)
-    audio = sd.rec(
-        round(args.seconds * args.rate),
-        samplerate=args.rate,
-        channels=args.channels,
-        dtype="float32",
-        device=index,
-    )
-    print("RECORDING — speak now. If macOS asks, allow microphone access.", flush=True)
+    if args.playback:
+        print(
+            "재생 WAV를 시작 위치에 준비하세요. 녹음 시작 안내가 나오면 아이폰에서 한 번 재생하세요.",
+            flush=True,
+        )
+    else:
+        print("After RECORDING starts, speak for several seconds near the array.", flush=True)
     try:
+        if args.wait_for_enter:
+            input("준비되면 Enter를 누르세요. 그다음 카운트다운이 시작됩니다: ")
+        for remaining in range(args.countdown, 0, -1):
+            print(f"Starting in {remaining}... / 녹음 시작까지 {remaining}초", flush=True)
+            time.sleep(1)
+        started_utc = datetime.now(timezone.utc)
+        out = Path("outputs") / "hardware_onboarding" / started_utc.strftime("%Y%m%dT%H%M%S.%fZ")
+        out.mkdir(parents=True, exist_ok=False)
+        audio = sd.rec(
+            frames,
+            samplerate=args.rate,
+            channels=args.channels,
+            dtype="float32",
+            device=index,
+        )
+        print("\n● RECORDING / 녹음 시작", flush=True)
+        if args.playback:
+            print(
+                "▶ 지금 아이폰에서 WAV를 한 번 재생하세요. 재생 후에는 조용히 기다려 주세요.",
+                flush=True,
+            )
+        else:
+            print("Speak now. If macOS asks, allow microphone access.", flush=True)
+        deadline = time.monotonic() + frames / args.rate
+        while (remaining_s := deadline - time.monotonic()) > 0:
+            print(f"\r녹음 중... 남은 시간 약 {math.ceil(remaining_s):2d}초", end="", flush=True)
+            time.sleep(min(1, remaining_s))
         sd.wait()
+        print("\r녹음 종료. WAV와 채널 진단을 저장합니다.          ", flush=True)
     except KeyboardInterrupt:
         sd.stop()
         parser.exit(130, "Recording cancelled; no WAV saved.\n")
+    except EOFError:
+        parser.exit(2, "No terminal input available; run interactively or omit --wait-for-enter.\n")
     status = str(sd.get_status())
     sf.write(out / "recording.wav", audio, args.rate, subtype="PCM_24")
     peak = np.max(np.abs(audio), axis=0)
@@ -96,6 +125,10 @@ def main():
         "channels": args.channels,
         "frames": len(audio),
         "duration_s": len(audio) / args.rate,
+        "capture_mode": "manual_external_playback" if args.playback else "speech_health_check",
+        "countdown_s": args.countdown,
+        "host_capture_request_utc": started_utc.isoformat(),
+        "timing_note": "Host request time and displayed countdown are not audio sample timestamps; align playback from recorded audio",
         "portaudio_status": status,
         "peak": peak.tolist(),
         "rms_dbfs": rms_db.tolist(),
