@@ -39,6 +39,14 @@ compares explicit playback/background windows, and `experiments.recording` plus
 `visualization.recording` provide `bearing inspect-recording` and its figure. Inspection needs
 no USB geometry and does not infer a channel map or produce bearing accuracy scores.
 
+Recorded bearing estimation is separate: `io.recordings.read_channel_geometry` validates explicit
+channel order and evidence status, `evaluation.recorded_bearing` passes unmodified frames to the
+common estimator, and `experiments.recorded_bearing` writes frames, maps and metadata. Reported
+phone positions enter only scene metadata; there is no ground-truth direction input to the
+estimation kernel. Current handheld takes are qualitative checks excluded from quantitative
+calibration and accuracy evaluation. `replay-recordings` validates saved CSV/map peaks before
+creating a self-contained HTML replay and static figure; it never reruns an estimator.
+
 ## Numerical conventions
 
 - Coordinates are metres, arrays are centred local `[microphone, xyz]`; audio is real

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UMA-16 녹음 방위각 재생</title>
+<style>
+:root{color-scheme:light dark;--bg:#f8fafc;--fg:#172b3a;--muted:#596976;--line:#ced8df;--panel:#fff;--pra:#775eaf;--nominal:#087f8c;--mic:#294a61;--grid:#dce3e8}
+@media(prefers-color-scheme:dark){:root{--bg:#131c25;--fg:#e6edf2;--muted:#aab9c6;--line:#3d4b58;--panel:#1b2833;--pra:#bc9be9;--nominal:#69d2cb;--mic:#b4cedd;--grid:#334451}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,sans-serif}main{max-width:1180px;padding:22px;margin:auto}h1{font-size:23px;margin:0 0 4px;font-weight:650}p{margin:4px 0}.muted{color:var(--muted);font-size:13px}.controls,.status,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}button,select{font:inherit;padding:7px 12px;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid var(--nominal);outline-offset:3px}.status{gap:24px;font-variant-numeric:tabular-nums}.status strong{font-size:18px}.legend{font-size:13px;color:var(--muted);gap:18px}.swatch{display:inline-block;width:22px;margin-right:6px;vertical-align:middle;border-top:3px solid}.nominal{border-color:var(--nominal);border-top-style:dashed}.estimated{border-color:var(--pra)}canvas{display:block;width:100%;touch-action:none}#scene{height:400px;background:var(--panel);border-radius:8px}#history{height:160px}#time{width:100%;accent-color:var(--pra)}#error{color:#bd3838}details{margin-top:18px}summary{cursor:pointer}table{border-collapse:collapse;font-size:13px;margin-top:12px;width:100%}td,th{text-align:right;padding:5px 10px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}#settings{white-space:pre-wrap;font-size:13px}audio{display:none}@media(max-width:600px){main{padding:14px}#scene{height:330px}.controls{gap:8px}h1{font-size:20px}.status{gap:14px}.status strong{font-size:16px}select{max-width:100%}}
+</style>
+</head>
+<body><main>
+<h1>UMA-16 녹음 방위각 재생</h1>
+<p class="muted">동작 확인용 · 사용자 보고 배치 약 1 m · 마이크 평면 z=0, 같은 음원 높이 가정 · 추정은 수평 방위각</p>
+<div class="controls">
+<label>녹음 <select id="take" aria-label="녹음 선택"></select></label>
+<button id="play" type="button">재생</button>
+<label>속도 <select id="speed"><option value="0.5">0.5배</option><option value="1" selected>1배</option><option value="2">2배</option></select></label>
+<label><input id="listen" type="checkbox"> 녹음 소리 듣기</label>
+<button id="camera" type="button">시점 초기화</button>
+</div>
+<div class="status"><span>배치 설명 <strong id="nominal"></strong></span><span>추정 (기하 가정) <strong id="angle"></strong></span><span id="clock"></span></div>
+<canvas id="scene" tabindex="0" role="img" aria-label="회전 가능한 3D 마이크 배열, 개략적인 아이폰 위치와 수평 추정 방향. 방향키로 시점을 회전하고 더하기 빼기로 확대합니다."></canvas>
+<div class="legend"><span><i class="swatch nominal"></i>아이폰 위치 (개략)</span><span><i class="swatch estimated"></i>저장된 방위각 추정</span><span id="micInfo">드래그: 시점 회전 · 휠: 확대 · 마이크 점에 마우스: USB 번호</span></div>
+<label for="time">재생 위치 <span id="position"></span></label>
+<input id="time" type="range" min="0" max="1" step="0.01" value="0">
+<canvas id="history" role="img" aria-label="녹음 시간에 따른 방위각. 눌러서 재생 위치를 이동할 수 있습니다."></canvas>
+<p id="gate" class="muted"></p>
+<p class="muted">USB 채널 n = 기판 MIC n은 아직 확인되지 않은 가정입니다. 이번 녹음은 정량 교정·정확도 평가에서 제외합니다. 아이폰 위치는 개략 표시입니다. 추정선의 길이는 표시용이며 거리·고도를 추정하지 않습니다.</p>
+<p class="muted">청취음은 원본 중 한 채널을 정규화한 모노입니다. 수치 분석은 원본 다채널을 사용했습니다.</p>
+<p id="error" role="alert"></p>
+<details><summary>마이크 좌표와 분석 설정</summary><div id="settings"></div><table><thead><tr><th>USB 채널</th><th>x (m)</th><th>y (m)</th><th>z (m)</th></tr></thead><tbody id="coordinates"></tbody></table></details>
+<audio id="audio" preload="auto"></audio>
+</main>
+<script id="runs" type="application/json">__RUN_DATA_JSON__</script>
+<script>
+"use strict";
+const runs=JSON.parse(document.getElementById("runs").textContent);
+const $=id=>document.getElementById(id), audio=$("audio"), scene=$("scene"), history=$("history");
+let run, frame=0, yaw=-2.65, elevation=0.78, distance=2.5, dragging=null, projected=[];
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>{const n=Math.hypot(...a);return a.map(v=>v/n)};
+function palette(){const s=getComputedStyle(document.documentElement);return Object.fromEntries(["bg","fg","muted","panel","pra","nominal","mic","grid","line"].map(k=>[k,s.getPropertyValue("--"+k).trim()]));}
+function context(canvas){const dpr=window.devicePixelRatio||1,r=canvas.getBoundingClientRect();if(canvas.width!==Math.round(r.width*dpr)||canvas.height!==Math.round(r.height*dpr)){canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);}const c=canvas.getContext("2d");c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,r.width,r.height);return[c,r.width,r.height];}
+function projectors(width,height){const target=[0.32,0.12,0],camera=[target[0]+distance*Math.cos(elevation)*Math.cos(yaw),target[1]+distance*Math.cos(elevation)*Math.sin(yaw),distance*Math.sin(elevation)];const forward=norm(sub(target,camera)),right=norm(cross(forward,[0,0,1])),up=cross(right,forward),focal=Math.min(width,height)*1.4;return p=>{const v=sub(p,camera),z=dot(v,forward);return[width/2+focal*dot(v,right)/z,height/2-focal*dot(v,up)/z,z]};}
+function line(c,project,a,b,color,width=1,dash=[]){const p=project(a),q=project(b);if(p[2]<=0||q[2]<=0)return;c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.stroke();c.setLineDash([]);}
+function arrow(c,project,a,b,color,dash=[]){line(c,project,a,b,color,3,dash);const p=project(a),q=project(b),angle=Math.atan2(q[1]-p[1],q[0]-p[0]);c.fillStyle=color;c.beginPath();c.moveTo(q[0],q[1]);c.lineTo(q[0]-10*Math.cos(angle-0.4),q[1]-10*Math.sin(angle-0.4));c.lineTo(q[0]-10*Math.cos(angle+0.4),q[1]-10*Math.sin(angle+0.4));c.closePath();c.fill();}
+function text(c,project,p,label,color,dx=5,dy=-7){const q=project(p);c.fillStyle=color;c.font="13px system-ui";const r=c.canvas.getBoundingClientRect(),x=clamp(q[0]+dx,8,Math.max(8,r.width-c.measureText(label).width-8)),y=clamp(q[1]+dy,16,r.height-8);c.fillText(label,x,y);}
+function drawScene(){if(!run)return;const[c,w,h]=context(scene),colors=palette(),project=projectors(w,h);
+for(let v=-1;v<=1.251;v+=0.25){line(c,project,[-1,v,-0.025],[1.25,v,-0.025],colors.grid);line(c,project,[v,-1,-0.025],[v,1.25,-0.025],colors.grid);}
+line(c,project,[0,0,0],[1.25,0,0],colors.muted);line(c,project,[0,0,0],[0,1.15,0],colors.muted);line(c,project,[0,0,0],[0,0,0.4],colors.muted);
+text(c,project,[1.25,0,0],"+x 정면 · 0°",colors.fg);text(c,project,[0,1.15,0],"+y 왼쪽 · 90°",colors.fg);text(c,project,[0,0,0.4],"+z (m)",colors.muted);
+const board=[[-.066,-.066,-.005],[.066,-.066,-.005],[.066,.066,-.005],[-.066,.066,-.005]];c.beginPath();board.forEach((p,i)=>{const q=project(p);if(i)c.lineTo(q[0],q[1]);else c.moveTo(q[0],q[1]);});c.closePath();c.fillStyle=colors.grid;c.fill();c.strokeStyle=colors.mic;c.stroke();
+line(c,project,[-.066,0,-.005],[-.15,0,-.005],colors.mic,6);text(c,project,[-.2,0,0],"USB · 뒤",colors.muted,0,18);
+projected=run.microphones.map((xyz,i)=>({p:project(xyz),xyz,channel:run.usb_channels[i]}));projected.forEach(({p})=>{c.beginPath();c.arc(p[0],p[1],3,0,2*Math.PI);c.fillStyle=colors.mic;c.fill();});
+const phone=project(run.source_xyz);c.fillStyle=colors.nominal;c.beginPath();c.arc(phone[0],phone[1],7,0,2*Math.PI);c.fill();text(c,project,run.source_xyz,"iPhone 16 · "+run.placement+" (개략)",colors.fg,14,-22);
+if(run.gate[frame]){const a=run.angles_deg[frame]*Math.PI/180,end=[run.distance_m*Math.cos(a),run.distance_m*Math.sin(a),0];arrow(c,project,[0,0,0.007],end,colors.pra);text(c,project,end,run.angles_deg[frame].toFixed(0)+"°",colors.pra,8,18);}
+text(c,project,[.066,-.066,0],"UMA-16",colors.fg,8,18);
+}
+function drawHistory(){if(!run)return;const[c,w,h]=context(history),colors=palette(),left=42,right=15,top=15,bottom=30,x=t=>left+t/run.duration_s*(w-left-right),y=a=>top+(360-a)/360*(h-top-bottom);
+c.font="12px system-ui";c.fillStyle=colors.muted;[0,90,180,270,360].forEach(a=>{c.fillText(a+"°",2,y(a)+4);c.strokeStyle=colors.grid;c.beginPath();c.moveTo(left,y(a));c.lineTo(w-right,y(a));c.stroke();});
+for(let t=0;t<=run.duration_s;t+=w<500?2:1){c.fillText((run.start_s+t).toFixed(1),x(t)-9,h-10);}c.fillText("녹음 시각 (s)",Math.max(left,w-110),h-2);
+
+c.strokeStyle=colors.pra;c.lineWidth=1.5;c.beginPath();let previous=null;run.times_s.forEach((t,i)=>{if(!run.gate[i]){previous=null;return;}const a=run.angles_deg[i];if(previous===null||Math.abs(a-previous)>180)c.moveTo(x(t),y(a));else c.lineTo(x(t),y(a));previous=a;});c.stroke();
+const cursor=x(audio.currentTime||0);c.strokeStyle=colors.fg;c.lineWidth=1;c.beginPath();c.moveTo(cursor,top);c.lineTo(cursor,h-bottom);c.stroke();
+}
+function findFrame(time){let a=0,b=run.times_s.length-1;while(a<b){const m=Math.floor((a+b)/2);if(run.times_s[m]<time)a=m+1;else b=m;}return a>0&&Math.abs(run.times_s[a-1]-time)<Math.abs(run.times_s[a]-time)?a-1:a;}
+function update(){if(!run)return;const t=audio.currentTime||0;frame=findFrame(t);$("time").value=t;$("position").textContent=t.toFixed(2)+" / "+run.duration_s.toFixed(2)+" s";$("clock").textContent="프레임 중심 "+(run.start_s+run.times_s[frame]).toFixed(2)+" s";$("angle").textContent=run.gate[frame]?run.angles_deg[frame].toFixed(0)+"°":"에너지 기준 미달";$("gate").textContent="대역 파워 대비 "+run.power_db[frame].toFixed(1)+" dB · 표시 기준 "+run.gate_db+" dB · 낮은 에너지 구간은 추정 화살표 숨김 (VAD 아님)";drawScene();drawHistory();}
+function tick(){update();if(!audio.paused&&!audio.ended)requestAnimationFrame(tick);}
+function seek(time){if(!run||audio.readyState<1)return;audio.currentTime=clamp(time,0,run.duration_s);update();}
+function selectRun(index){audio.pause();run=runs[index];audio.src=run.audio;audio.muted=!$("listen").checked;audio.playbackRate=Number($("speed").value);audio.load();$("time").max=run.duration_s;$("time").value=0;$("nominal").textContent=run.placement;$("error").textContent="";$("settings").textContent="방법: "+run.method+" / 기하 상태: "+run.geometry_status+"\n"+JSON.stringify(run.analysis,null,2);$("coordinates").replaceChildren();run.microphones.forEach((p,i)=>{const row=document.createElement("tr");[run.usb_channels[i],...p.map(v=>v.toFixed(3))].forEach(v=>{const td=document.createElement("td");td.textContent=v;row.appendChild(td);});$("coordinates").appendChild(row);});update();}
+runs.forEach((r,i)=>{const option=document.createElement("option");option.value=i;option.textContent=r.label;$("take").appendChild(option);});
+$("take").addEventListener("change",e=>selectRun(Number(e.target.value)));
+$("play").addEventListener("click",()=>{if(audio.paused){if(audio.ended)audio.currentTime=0;audio.play().catch(e=>$("error").textContent="재생할 수 없습니다: "+e.message);}else audio.pause();});
+audio.addEventListener("play",()=>{$("play").textContent="일시정지";requestAnimationFrame(tick);});audio.addEventListener("pause",()=>{$("play").textContent="재생";update();});audio.addEventListener("ended",()=>{$("play").textContent="재생";update();});audio.addEventListener("loadedmetadata",update);audio.addEventListener("seeked",update);audio.addEventListener("error",()=>$("error").textContent="녹음 미리듣기를 불러오지 못했습니다.");
+$("time").addEventListener("input",e=>seek(Number(e.target.value)));$("speed").addEventListener("change",e=>audio.playbackRate=Number(e.target.value));$("listen").addEventListener("change",e=>audio.muted=!e.target.checked);
+$("camera").addEventListener("click",()=>{yaw=-2.65;elevation=.78;distance=2.5;drawScene();});
+scene.addEventListener("pointerdown",e=>{dragging={x:e.clientX,y:e.clientY};scene.setPointerCapture(e.pointerId);});
+scene.addEventListener("pointermove",e=>{if(dragging){yaw+=(e.clientX-dragging.x)*.007;elevation=clamp(elevation+(e.clientY-dragging.y)*.006,.15,1.5);dragging={x:e.clientX,y:e.clientY};drawScene();}else{const r=scene.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,hit=projected.find(m=>Math.hypot(x-m.p[0],y-m.p[1])<8);$("micInfo").textContent=hit?"USB "+hit.channel+" · ["+hit.xyz.map(v=>v.toFixed(3)).join(", ")+"] m":"드래그: 시점 회전 · 휠: 확대 · 마이크 점에 마우스: USB 번호";}});
+scene.addEventListener("pointerup",()=>dragging=null);scene.addEventListener("pointercancel",()=>dragging=null);scene.addEventListener("wheel",e=>{e.preventDefault();distance=clamp(distance+e.deltaY*.003,1.3,6);drawScene();},{passive:false});
+scene.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")yaw-=.1;else if(e.key==="ArrowRight")yaw+=.1;else if(e.key==="ArrowUp")elevation=clamp(elevation+.1,.15,1.5);else if(e.key==="ArrowDown")elevation=clamp(elevation-.1,.15,1.5);else if(e.key==="+"||e.key==="=")distance=clamp(distance-.2,1.3,6);else if(e.key==="-")distance=clamp(distance+.2,1.3,6);else return;e.preventDefault();drawScene();});
+history.addEventListener("pointerdown",e=>{const r=history.getBoundingClientRect();seek((e.clientX-r.left-42)/(r.width-57)*run.duration_s);});
+new ResizeObserver(update).observe(scene);window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",update);selectRun(0);
+</script></body></html>

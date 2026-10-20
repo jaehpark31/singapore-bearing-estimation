@@ -22,6 +22,9 @@ bearing = "bearing_estimation.cli.main:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+"bearing_estimation.visualization" = ["hardware_replay.html"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

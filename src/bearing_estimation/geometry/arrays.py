@@ -43,6 +43,25 @@ def uma16_v2_documented() -> Geometry:
     )
 
 
+def uma16_v2_mic_numbered() -> Geometry:
+    """Physical MIC1..MIC16 labels, source side up, +x opposite the USB extension.
+
+    Manual page 7, Figure 1. These are physical MIC labels; assigning them to
+    identically numbered USB channels remains a separate calibration hypothesis.
+    """
+    labels = ((8, 7, 10, 9), (6, 5, 12, 11), (4, 3, 14, 13), (2, 1, 16, 15))
+    xyz = np.zeros((16, 3))
+    for row, microphones in enumerate(labels):
+        for column, label in enumerate(microphones):
+            xyz[label - 1] = ((1.5 - row) * 0.042, (1.5 - column) * 0.042, 0)
+    return Geometry(
+        "uma16_v2_physical_mic_labels",
+        xyz,
+        "manufacturer physical MIC labels; USB correspondence requires calibration",
+        "Source side up; +x opposite USB extension, +y left viewed from behind USB; MIC1..16 order",
+    )
+
+
 def uma8_proxy(
     radius_mm: float, rotation_deg: float = 0.0, angular_jitter_deg: float = 0.0, seed: int = 0
 ) -> Geometry:

@@ -67,3 +67,6 @@ For the staged placement, recording and sim-to-real workflow, see the
 [UMA-16 hardware experiment plan](docs/guides/hardware_experiment.md).
 New analyses using `FrameEstimator(geometry)` default to pyroomacoustics SRP-PHAT (`pra`);
 the historical `baseline` method is the custom implementation.
+`bearing estimate-recording` and `bearing replay-recordings` provide recorded-WAV inference
+and a local 3D replay. The current handheld takes are qualitative function checks with unverified
+channel geometry; they are excluded from quantitative calibration and accuracy evaluation.

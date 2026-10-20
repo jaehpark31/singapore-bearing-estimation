@@ -1,8 +1,8 @@
 # UMA-16 실측 실험 진행 계획
 
 고정 배치 → LibriSpeech 재생·녹음 → WAV 오프라인 분석 → 3D 재생 → sim-to-real 비교 순서로
-진행합니다. 현재 준비된 기능은 장치 조회·다채널 녹음, 재생 구간·레벨 검사와 공통 프레임 추정 API입니다.
-WAV 방위각 분석 CLI, 실측용 3D 재생 화면, 실측·시뮬레이션 비교 도구는 이 세션에서 이어서 구현합니다.
+진행합니다. 장치 조회·다채널 녹음, 재생 구간·레벨 검사, WAV 방위각 추정과 로컬 3D 재생을
+제공합니다. 조건을 측정한 실측·시뮬레이션 비교는 후속 단계입니다.
 각 단계의 확인 결과를 보고 다음 단계로 넘어갑니다.
 
 ## 작업 공간과 기본 추정기
@@ -15,6 +15,8 @@ WAV 방위각 분석 CLI, 실측용 3D 재생 화면, 실측·시뮬레이션 �
   해당 경로와 WAV 해시를 세션에 연결하고 원본은 보존합니다.
 - 새 분석 결과·그림은 `outputs/hardware_analysis/<run-id>/`, 시뮬레이션은
   `outputs/hardware_simulation/<run-id>/`, 비교는 `outputs/hardware_comparison/<run-id>/`에 저장합니다.
+- 채널 기하 가정은 `outputs/hardware_mapping/<run-id>/geometry.json`, WAV 방위각 결과는
+  `outputs/hardware_bearing/<run-id>/`, 재생 화면은 `outputs/hardware_replay/<run-id>/`에 저장합니다.
 
 `FrameEstimator(geometry)`의 기본값은 `pra`입니다. 이는 `PraSRP`가 호출하는
 `pyroomacoustics.doa.SRP`의 SRP-PHAT 구현이며, 현재 고정된 설치 버전은 **0.10.1**입니다.
@@ -136,15 +138,75 @@ bearing inspect-recording \
 `10*log10(재생 구간 파워 / 배경 구간 파워)`이며 분리된 음성 SNR이나 물리 SPL이 아닙니다.
 이 단계는 방위각 정답이나 오차 점수를 만들지 않습니다.
 
-## 4. WAV 오프라인 분석과 3D 재생 — 후속 구현
+## 4. WAV 오프라인 추정과 3D 재생
 
-채널 매핑이 확인된 WAV와 좌표를 공통 추정기에 전달합니다. 원본을 반복 분석하며,
-음성 구간과 무음 구간을 구분해 프레임 중심 시각·정답·추정·원시 SRP map을 저장합니다.
-무음에서도 최대점은 생길 수 있으므로 방향 화살표나 점수만으로 음원 존재를 판단하지 않습니다.
+### 이번에 손으로 들고 녹음한 자료의 용도
 
-3D 재생 화면에는 배열·스피커 위치·정답 방향·추정 방향·시간 커서를 표시합니다.
-재생·일시정지·시간 이동을 지원하고, 추정 화살표는 마이크 높이의 수평면에 표시합니다.
-3D 공간 표시는 고도 추정을 의미하지 않습니다. 화면은 저장된 결과만 읽습니다.
+2026-10-20의 두 파일은 사용자가 아이폰을 들고 대략 정면·왼쪽 앞에 둔 **동작 확인용**입니다.
+두 번째 파일의 정확한 각도는 측정되지 않았습니다. 사용자의 명시적 요청에 따라 이 두
+파일은 **정량 교정과 정확도 평가에서 제외**합니다. 앞선 도착시간과 0°·45°를 비교한 해석도
+교정 근거에서 제외하며 USB 채널 매핑을 확정하지 않습니다.
+측정된 정답 방향·각도 오차·MAE·교정 통계를 생성하지 않습니다.
+배치 설명과 화면용 위치는 추정기에 전달하지 않습니다.
+
+### 기하 JSON과 명시적 가정
+
+기하 파일에는 `name`, `xyz_m`, `usb_channels_one_based`, `evidence`, `evidence_status`를
+기록합니다. `xyz_m`은 선택한 채널과 같은 순서의 중심 좌표 `[microphone, xyz]`이며 m 단위입니다.
+채널 번호는 중복 없는 1-based WAV 채널 번호입니다. USB 번호 순서와 기하 순서를 함께 지정하며
+원본 채널을 혼합하거나 자동 재배열하지 않습니다.
+
+`uma16_v2_mic_numbered()`는 공식 매뉴얼 p.7 Figure 1의 **물리 MIC 번호**에 따른 좌표입니다.
+기존 시뮬레이션의 `uma16_v2_documented()` 기하 순서는 변경하지 않습니다.
+`USB n = MIC n` 대응을 가정한 파일의 `evidence_status`는 `provisional`이며, 현재 두 녹음에서
+얻은 각도 일치나 도착시간은 그 가정을 검증한 교정 근거로 인정하지 않습니다.
+이 가정으로 동작을 확인할 때만 `--allow-provisional-geometry`를 명시합니다.
+이 옵션은 교정이나 실제 채널 대응 확인을 수행하지 않습니다.
+
+### 원본 WAV의 PRA 방위각 추정
+
+```sh
+bearing estimate-recording \
+  --wav outputs/hardware_onboarding/<take>/recording.wav \
+  --geometry outputs/hardware_mapping/<geometry-run>/geometry.json \
+  --allow-provisional-geometry \
+  --interval-s 4.06 9.915 --background-interval-s 15 25 \
+  --illustrative-azimuth-deg 45 --approx-distance-m 1 \
+  --placement-description '왼쪽 앞 부근' --label '왼쪽 앞 부근 · 동작 확인' \
+  --output outputs/hardware_bearing/<bearing-run>
+```
+
+구간은 각 녹음의 `inspect-recording` 결과를 확인한 뒤 지정합니다. 예시 구간은 해당 take에만
+사용합니다. `--illustrative-azimuth-deg 45`는 왼쪽 앞이라는 설명을 **개략 그림으로 배치하는 값**이며
+측정 각도·정답·교정 입력이 아닙니다. 화면에는 정확한 45° 비교선이나 각도 오차를 표시하지 않습니다.
+방 치수를 측정하기 전에는 마이크 평면 z=0인 배열 로컬 공간만 표시합니다.
+
+기본 방법은 `pra`이며 40 ms Hann, 20 ms hop, 2° 격자, 300–4,000 Hz, 단일 far-field 음원,
+음속 343 m/s를 사용합니다. WAV의 실제 표본율을 읽고 모든 결과 시각은 윈도 중심입니다.
+모든 프레임을 계산하고 선택한 배경 구간 대비 대역 파워가 기본 6 dB 이상인 프레임을
+`energy_gate`로 표시합니다. 이는 VAD·음성 정답·교정된 음원 존재 확률이 아니며, 배경 구간과
+분석 구간이 겹치면 명령이 실패합니다. 방향 추정에는 원본 다채널 프레임을 사용합니다.
+
+출력은 `frames.csv`, 원시 `maps.npz`, 가정·입력 해시·설정을 담은 `manifest.json`,
+코드·버전·산출물 해시를 담은 `run.json`, 별도의 청취용 `preview_mono.wav`입니다.
+청취본만 선택된 한 채널을 peak 0.8로 정규화하며 원본과 수치 분석 입력은 바꾸지 않습니다.
+
+### 저장된 결과의 3D 재생
+
+```sh
+bearing replay-recordings \
+  --runs outputs/hardware_bearing/<front-run> outputs/hardware_bearing/<oblique-run> \
+  --output outputs/hardware_replay/<replay-run>
+```
+
+생성된 `replay.html`을 브라우저로 엽니다. 외부 네트워크 없이 동작하며, 재생·일시정지·시간 이동·
+속도 조절·녹음 선택을 지원합니다. 드래그/방향키로 시점을 돌리고 휠 또는 +/−로 확대합니다.
+`녹음 소리 듣기`를 선택하면 청취본을 함께 재생합니다. 초기에는 소리가 꺼져 있습니다.
+배열·아이폰 위치의 개략 표시·수평 추정선·시간별 추정값을 보여주며, 에너지 기준 미달에서는
+추정선을 숨깁니다. 추정선 길이는 표시용이고 거리나 고도를 추정하지 않습니다.
+`bearing_tracks.png`는 두 녹음의 추정값·에너지 기준을 적용한 SRP map 요약입니다.
+이 단계에는 측정된 정답이나 정확도 점수가 없습니다.
+재생 명령은 CSV와 저장된 SRP peak의 일치 및 시간 순서를 검증한 뒤 결과만 그립니다.
 
 ## 5. 조건을 맞춘 sim-to-real 비교 — 후속 구현
 

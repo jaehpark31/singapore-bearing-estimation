@@ -19,6 +19,7 @@ def parser():
         room_shape,
         paired_static,
         recording,
+        recorded_bearing,
     )
 
     for name, module in [
@@ -29,6 +30,7 @@ def parser():
         ("paired-static", paired_static),
         ("scenes", scenes),
         ("inspect-recording", recording),
+        ("estimate-recording", recorded_bearing),
     ]:
         command = sub.add_parser(name, help=(module.__doc__ or "").splitlines()[0])
         module.configure_parser(command)
@@ -51,7 +53,7 @@ def parser():
     command.add_argument("--fields", nargs="+")
     command.add_argument("--atol", type=float, default=1e-10)
     command.add_argument("--allow-subset", action="store_true")
-    from bearing_estimation.visualization import plots, scene
+    from bearing_estimation.visualization import plots, scene, hardware_replay
     from bearing_estimation.evaluation import temporal, latency
 
     for name, module in [
@@ -59,6 +61,7 @@ def parser():
         ("animate", scene),
         ("temporal", temporal),
         ("latency", latency),
+        ("replay-recordings", hardware_replay),
     ]:
         command = sub.add_parser(name, help=(module.__doc__ or "").splitlines()[0])
         module.configure_parser(command)

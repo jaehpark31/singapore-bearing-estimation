@@ -31,6 +31,8 @@ bearing plot --run outputs/quickstart/run-001 --kind summary --output outputs/qu
 이번 실측 작업의 순서는 [UMA-16 실험 계획](docs/guides/hardware_experiment.md)에 있습니다.
 새 분석에서 `FrameEstimator(geometry)`의 기본 추정기는 pyroomacoustics SRP-PHAT(`pra`)입니다.
 기존 결과의 `baseline`은 custom 구현을 뜻하며, 재현 실험은 각 안내의 방법 구성을 사용합니다.
+`bearing estimate-recording`과 `bearing replay-recordings`로 WAV를 추정하고 로컬 3D 화면을
+재생할 수 있습니다. 현재 손으로 들고 녹음한 자료는 동작 확인용이며 정량 교정·정확도 평가에서 제외합니다.
 
 ## 실험별 재현
 
