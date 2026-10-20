@@ -6,6 +6,7 @@ import math
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 
 def main():
@@ -24,6 +25,9 @@ def main():
     parser.add_argument(
         "--playback", action="store_true", help="Show instructions for manual external playback"
     )
+    parser.add_argument(
+        "--output", type=Path, help="New outputs/<experiment>/<run-id> directory (must not exist)"
+    )
     args = parser.parse_args()
     if not math.isfinite(args.seconds) or args.seconds <= 0 or args.rate <= 0 or args.channels <= 0:
         parser.error("seconds, rate, and channels must be positive")
@@ -32,6 +36,16 @@ def main():
         parser.error("seconds must produce at least one sample at the selected rate")
     if args.countdown < 0:
         parser.error("countdown must be non-negative")
+    outputs_root = Path.cwd().resolve() / "outputs"
+    if args.output is not None:
+        args.output = args.output.resolve()
+        if (
+            not args.output.is_relative_to(outputs_root)
+            or len(args.output.relative_to(outputs_root).parts) < 2
+        ):
+            parser.error("--output must be a new outputs/<experiment>/<run-id> directory")
+        if args.output.exists():
+            parser.error("Output directory already exists; choose a new run ID")
 
     try:
         import numpy as np
@@ -80,8 +94,15 @@ def main():
             print(f"Starting in {remaining}... / 녹음 시작까지 {remaining}초", flush=True)
             time.sleep(1)
         started_utc = datetime.now(timezone.utc)
-        out = Path("outputs") / "hardware_onboarding" / started_utc.strftime("%Y%m%dT%H%M%S.%fZ")
+        started_kst = started_utc.astimezone(ZoneInfo("Asia/Seoul"))
+        out = args.output or (
+            outputs_root / "hardware_onboarding" / started_utc.strftime("%Y%m%dT%H%M%S.%fZ")
+        )
         out.mkdir(parents=True, exist_ok=False)
+        print(f"\nRun ID: {out.name}", flush=True)
+        print(f"Started (UTC): {started_utc.isoformat()}", flush=True)
+        print(f"Started (KST, UTC+09:00): {started_kst.isoformat()}", flush=True)
+        print(f"Output directory: {out}", flush=True)
         audio = sd.rec(
             frames,
             samplerate=args.rate,
@@ -128,6 +149,9 @@ def main():
         "capture_mode": "manual_external_playback" if args.playback else "speech_health_check",
         "countdown_s": args.countdown,
         "host_capture_request_utc": started_utc.isoformat(),
+        "host_capture_request_kst": started_kst.isoformat(),
+        "run_id": out.name,
+        "output_directory": str(out.relative_to(Path.cwd().resolve())),
         "timing_note": "Host request time and displayed countdown are not audio sample timestamps; align playback from recorded audio",
         "portaudio_status": status,
         "peak": peak.tolist(),

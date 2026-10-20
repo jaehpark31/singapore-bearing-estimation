@@ -75,6 +75,24 @@ utterance from the recorded waveform during offline analysis.
 Use [`bearing inspect-recording`](hardware_experiment.md#녹음의-재생-구간과-레벨-검사)
 to inspect a captured WAV against its reference and an explicitly chosen background interval.
 
+### Identify the current run and choose its folder
+
+The default folder name is generated at capture start in **UTC**, with `Z` indicating UTC.
+For example, `20261020T072922.565089Z` means 2026-10-20 07:29:22 UTC, or **16:29:22 KST**.
+It is a run ID, not a prerecorded output path. The terminal now prints the run ID,
+UTC and Korean capture request times, and the output directory before `RECORDING`.
+`Saved:`, `Listen:` and `Waveforms:` refer to files written in that same directory.
+
+For a more recognizable name, append an explicit new directory:
+
+```sh
+.venv/bin/python scripts/record_microphone.py --device UMA16 --channels 16 --seconds 30 --countdown 5 --wait-for-enter --playback --output outputs/hardware_onboarding/front-left-45deg-001
+```
+
+Use a new run ID for every take. An existing directory is rejected before the countdown;
+old recordings are never overwritten. `report.json` records `run_id`, the project-relative
+`output_directory`, `host_capture_request_utc` and `host_capture_request_kst`.
+
 Each waveform channel has its own vertical scale so quiet signals remain visible;
 use the printed RMS/peak values to compare levels across channels. The mono preview
 uses the channel with the highest RMS and normalizes its peak for convenient playback.
