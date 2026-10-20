@@ -75,6 +75,19 @@ utterance from the recorded waveform during offline analysis.
 Use [`bearing inspect-recording`](hardware_experiment.md#녹음의-재생-구간과-레벨-검사)
 to inspect a captured WAV against its reference and an explicitly chosen background interval.
 
+### Record background without playback or speech
+
+Use `--background` for a separate ambient recording at the same fixed placement:
+
+```sh
+.venv/bin/python scripts/record_microphone.py --device UMA16 --channels 16 --seconds 15 --countdown 5 --wait-for-enter --background --output outputs/hardware_background/<run>
+```
+
+After Enter and the countdown, keep the arrangement in place and remain quiet.
+This mode does not prompt speech or phone playback and saves `capture_mode: background_only`.
+It preserves the original channel samples in `recording.wav`; the optional normalized
+preview remains for listening only. `--background` and `--playback` are mutually exclusive.
+
 ### Identify the current run and choose its folder
 
 The default folder name is generated at capture start in **UTC**, with `Z` indicating UTC.

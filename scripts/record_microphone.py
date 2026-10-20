@@ -22,8 +22,14 @@ def main():
     parser.add_argument(
         "--wait-for-enter", action="store_true", help="Wait for Enter before the countdown"
     )
-    parser.add_argument(
+    capture_mode = parser.add_mutually_exclusive_group()
+    capture_mode.add_argument(
         "--playback", action="store_true", help="Show instructions for manual external playback"
+    )
+    capture_mode.add_argument(
+        "--background",
+        action="store_true",
+        help="Record background only; do not speak or play audio",
     )
     parser.add_argument(
         "--output", type=Path, help="New outputs/<experiment>/<run-id> directory (must not exist)"
@@ -85,6 +91,10 @@ def main():
             "재생 WAV를 시작 위치에 준비하세요. 녹음 시작 안내가 나오면 아이폰에서 한 번 재생하세요.",
             flush=True,
         )
+    elif args.background:
+        print(
+            "배경소음만 녹음합니다. 재생하지 말고 배치를 유지하며 조용히 기다려 주세요.", flush=True
+        )
     else:
         print("After RECORDING starts, speak for several seconds near the array.", flush=True)
     try:
@@ -116,6 +126,8 @@ def main():
                 "▶ 지금 아이폰에서 WAV를 한 번 재생하세요. 재생 후에는 조용히 기다려 주세요.",
                 flush=True,
             )
+        elif args.background:
+            print("배경소음 녹음 중입니다. 재생·말소리 없이 배치를 유지해 주세요.", flush=True)
         else:
             print("Speak now. If macOS asks, allow microphone access.", flush=True)
         deadline = time.monotonic() + frames / args.rate
@@ -146,7 +158,13 @@ def main():
         "channels": args.channels,
         "frames": len(audio),
         "duration_s": len(audio) / args.rate,
-        "capture_mode": "manual_external_playback" if args.playback else "speech_health_check",
+        "capture_mode": (
+            "manual_external_playback"
+            if args.playback
+            else "background_only"
+            if args.background
+            else "speech_health_check"
+        ),
         "countdown_s": args.countdown,
         "host_capture_request_utc": started_utc.isoformat(),
         "host_capture_request_kst": started_kst.isoformat(),

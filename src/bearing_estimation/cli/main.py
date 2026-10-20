@@ -21,6 +21,7 @@ def parser():
         recording,
         recorded_bearing,
         channel_mapping,
+        measured_simulation,
     )
 
     for name, module in [
@@ -33,6 +34,7 @@ def parser():
         ("inspect-recording", recording),
         ("estimate-recording", recorded_bearing),
         ("inspect-channel-map", channel_mapping),
+        ("simulate-measured", measured_simulation),
     ]:
         command = sub.add_parser(name, help=(module.__doc__ or "").splitlines()[0])
         module.configure_parser(command)

@@ -336,6 +336,10 @@ bearing replay-recordings \
 방 좌표 측정과 진행 절차는 [자체 음원 sim-to-real 안내](hardware_sim_to_real.md)를 따릅니다.
 기존 LibriSpeech 재현 실험과 이전 녹음의 용도는 변경하지 않습니다.
 
+자체 WAV·실제 배열/스피커 방 좌표의 신호 생성은 `bearing simulate-measured`로 제공합니다.
+기하 회전·입력 정책·흡음 가정과 출력은 [자체 음원 안내](hardware_sim_to_real.md#실제-위치를-입력하는-시뮬레이션)를
+따릅니다. 측정값 기반 실측/시뮬레이션 평가 연결은 후속 단계입니다.
+
 같은 재생 WAV·USB 순서에 맞춘 기하·실측 배치·표본율·윈도·hop·대역·격자·PRA 방법을
 사용합니다. 시뮬레이션 seed는 1729로 고정하고 방 치수·흡음 설정과 그 근거를 보관합니다.
 반사·잔향을 맞추지 못한 조건은 가정으로 표시합니다. 방음계 측정 없는 dBFS를 SPL로
