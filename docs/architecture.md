@@ -33,6 +33,12 @@ Simulation and plotting have separate entry points. Rendering a figure does not 
 generate new RIR audio, change an estimator, or overwrite a numerical run. NumPy score normalization
 is shared independently of Matplotlib. Headless plots use the Agg backend.
 
+Recorded-WAV inspection follows the same separation: `io.recordings` preserves raw channel
+levels, `audio.alignment` computes filtered RMS envelopes/correlations, `evaluation.recording`
+compares explicit playback/background windows, and `experiments.recording` plus
+`visualization.recording` provide `bearing inspect-recording` and its figure. Inspection needs
+no USB geometry and does not infer a channel map or produce bearing accuracy scores.
+
 ## Numerical conventions
 
 - Coordinates are metres, arrays are centred local `[microphone, xyz]`; audio is real

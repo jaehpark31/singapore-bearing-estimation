@@ -18,6 +18,7 @@ def parser():
         interferer,
         room_shape,
         paired_static,
+        recording,
     )
 
     for name, module in [
@@ -27,6 +28,7 @@ def parser():
         ("room-shape", room_shape),
         ("paired-static", paired_static),
         ("scenes", scenes),
+        ("inspect-recording", recording),
     ]:
         command = sub.add_parser(name, help=(module.__doc__ or "").splitlines()[0])
         module.configure_parser(command)

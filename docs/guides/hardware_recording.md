@@ -72,6 +72,8 @@ it does not play audio automatically. Ctrl+C cancels the capture without saving 
 `report.json` also records `capture_mode`, `countdown_s` and `host_capture_request_utc`.
 The host request time and displayed timer are not sample timestamps. Align the played
 utterance from the recorded waveform during offline analysis.
+Use [`bearing inspect-recording`](hardware_experiment.md#녹음의-재생-구간과-레벨-검사)
+to inspect a captured WAV against its reference and an explicitly chosen background interval.
 
 Each waveform channel has its own vertical scale so quiet signals remain visible;
 use the printed RMS/peak values to compare levels across channels. The mono preview
