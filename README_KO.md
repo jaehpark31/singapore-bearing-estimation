@@ -24,6 +24,10 @@ bearing plot --run outputs/quickstart/run-001 --kind summary --output outputs/qu
 재실행할 때는 `run-002`, `figures-002`처럼 새 출력 폴더를 사용하세요.
 자세한 설치·출력 파일 안내는 [환경 설정](docs/onboarding.md)에 있습니다.
 
+실물 마이크의 연결과 녹음부터 확인하려면 [USB 마이크 녹음 안내](docs/guides/hardware_recording.md)를
+따르세요. 2026-10-16 맥북에서 사용한 UMA-16 v2·UMA-8 v2 녹음 스크립트와 실행 명령을
+포함하며, 이 녹음 확인에는 시뮬레이션 패키지 설치가 필요하지 않습니다.
+
 ## 실험별 재현
 
 | 재현할 내용 | 안내 |

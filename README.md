@@ -58,3 +58,8 @@ are listed in [model assumptions](docs/limitations.md).
 
 [UMA-8 v2 and UMA-16 v2 product briefs and user manuals](docs/hardware/README.md)
 are included as original PDFs.
+
+For a physical microphone connection check, use the standalone
+[USB microphone recording guide](docs/guides/hardware_recording.md).
+It provides the Python script used to verify UMA-16 v2 and UMA-8 v2 recordings on macOS,
+with a small dependency list that does not require the simulation package.

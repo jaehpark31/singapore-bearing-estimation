@@ -66,6 +66,9 @@ Activate `.venv` again when opening a new terminal.
 
 ## 5. Reproduce a complete experiment
 
+For first recordings from a physical UMA array, use the
+[USB microphone recording guide](guides/hardware_recording.md).
+
 Select a guide from the [experiment catalog](experiment_catalog.md).
 Use [reproduction](reproduction.md) for a complete result comparison or
 [visualization](visualization.md) for additional plots and animations.
