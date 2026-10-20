@@ -20,6 +20,7 @@ def parser():
         paired_static,
         recording,
         recorded_bearing,
+        channel_mapping,
     )
 
     for name, module in [
@@ -31,6 +32,7 @@ def parser():
         ("scenes", scenes),
         ("inspect-recording", recording),
         ("estimate-recording", recorded_bearing),
+        ("inspect-channel-map", channel_mapping),
     ]:
         command = sub.add_parser(name, help=(module.__doc__ or "").splitlines()[0])
         module.configure_parser(command)
