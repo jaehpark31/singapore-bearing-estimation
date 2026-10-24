@@ -9,5 +9,6 @@ __pycache__/
 .env
 outputs/
 data/raw/
+data/recorded/**/raw/
 build/
 dist/

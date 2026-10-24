@@ -4,6 +4,10 @@ LibriSpeech 음성과 pyroomacoustics 방 음향 시뮬레이션으로 마이크
 추정하는 코드베이스입니다. 정적·이동 실험, custom/PRA SRP와 Mel 가중치 비교 결과를
 계산하고 표·지도·그림·영상으로 재현할 수 있습니다.
 
+실물 실험의 현재 데이터셋·분석·과거 기록은 [작업 공간 안내](docs/workspace.md)에서
+찾을 수 있습니다. [자체 수집 데이터셋](data/recorded/uma16_room_20261020/v1/README.md)은
+녹음 원본과 배치·출처·체크섬을 분석 결과와 분리하여 관리합니다.
+
 ## 빠른 실행
 
 Git과 Python **3.12**, macOS 또는 Linux를 사용합니다. 저장소를 받은 뒤 실행하세요.

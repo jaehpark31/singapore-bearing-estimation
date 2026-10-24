@@ -1,0 +1,9 @@
+condition_id,legacy_id,array_location,distance_m,panel_distance_from_array_m,panel_distance_from_source_m,array_yaw_deg,measured_truth_deg,background_status,wav
+center_open_d1m_take01,1-a,center,1.0,,,90.0,0.0,separate central background available,raw/recordings/center_open_d1m_take01/recording.wav
+center_open_d2m_take01,1-b,center,2.0,,,90.0,0.0,not separately collected by user choice,raw/recordings/center_open_d2m_take01/recording.wav
+center_panel_d2m_panel1m_take01,2-b,center,2.0,1.0,1.0,90.0,0.0,not separately collected by user choice,raw/recordings/center_panel_d2m_panel1m_take01/recording.wav
+center_panel_d3m_panel1m_take01,2-a,center,3.0,1.0,2.0,90.0,0.0,not separately collected by user choice,raw/recordings/center_panel_d3m_panel1m_take01/recording.wav
+corner_open_d1m_take01,3-a,corner,1.0,,,135.0,,not separately collected by user choice,raw/recordings/corner_open_d1m_take01/recording.wav
+corner_open_d2m_take01,3-b,corner,2.0,,,135.0,,not separately collected by user choice,raw/recordings/corner_open_d2m_take01/recording.wav
+corner_panel_d2m_panel1m_take01,3-c,corner,2.0,1.0,1.0,135.0,,not separately collected by user choice,raw/recordings/corner_panel_d2m_panel1m_take01/recording.wav
+corner_panel_d4m_panel3m_take01,3-d,corner,4.0,3.0,1.0,135.0,,not separately collected by user choice,raw/recordings/corner_panel_d4m_panel3m_take01/recording.wav

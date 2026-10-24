@@ -23,6 +23,9 @@ def parser():
         channel_mapping,
         measured_simulation,
         fixed_comparison,
+        recorded_dataset,
+        dataset_analysis,
+        dataset_figures,
     )
 
     for name, module in [
@@ -37,6 +40,9 @@ def parser():
         ("inspect-channel-map", channel_mapping),
         ("simulate-measured", measured_simulation),
         ("compare-fixed-recordings", fixed_comparison),
+        ("recorded-dataset", recorded_dataset),
+        ("analyze-recorded-dataset", dataset_analysis),
+        ("plot-recorded-dataset", dataset_figures),
     ]:
         command = sub.add_parser(name, help=(module.__doc__ or "").splitlines()[0])
         module.configure_parser(command)

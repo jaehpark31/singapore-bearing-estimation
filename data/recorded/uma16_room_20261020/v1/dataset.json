@@ -1,0 +1,1176 @@
+{
+  "schema_version": 1,
+  "dataset_id": "uma16_room_20261020",
+  "version": "1.0.0",
+  "collection_date_kst": "2026-10-20",
+  "description": "Single-room iPhone 16 playback recorded with UMA16v2: open/panel and center/corner pilot",
+  "room_dimensions_m": [
+    3.35,
+    7.0,
+    2.5
+  ],
+  "coordinate_units": "metres, room x width / y depth / z up",
+  "acquisition": {
+    "device": "UMA16v2",
+    "source_device": "iPhone 16",
+    "sample_rate_hz": 48000,
+    "channels": 16,
+    "format": "PCM_24",
+    "array_face": "up",
+    "front": "opposite USB",
+    "microphone_plane_height_m": 0.45,
+    "speaker_outlet_height_m": 0.45,
+    "volume_reported_approx_percent": 70,
+    "volume_per_take_verified": false
+  },
+  "stimulus": {
+    "wav": "raw/stimuli/custom/playback_48k_mono_pad2s.wav",
+    "content_interval_s": [
+      2,
+      9.637333333333334
+    ],
+    "origin_url": "https://www.youtube.com/watch?v=A7stBDO6FPc",
+    "selection": "entire supplied audio",
+    "rights_status": "third-party source; redistribution rights not established; local research collection"
+  },
+  "background_wav": "raw/background/center_take01/recording.wav",
+  "conditions": [
+    {
+      "id": "center_open_d1m_take01",
+      "legacy_condition_id": "1-a",
+      "label": "Center 1 m, open",
+      "wav": "raw/recordings/center_open_d1m_take01/recording.wav",
+      "capture_report": "raw/recordings/center_open_d1m_take01/report.json",
+      "array_location": "center",
+      "array_center_room_m": [
+        1.675,
+        3.5,
+        0.45
+      ],
+      "array_yaw_deg": 90.0,
+      "source_room_m": [
+        1.675,
+        4.5,
+        0.45
+      ],
+      "distance_m": 1.0,
+      "measured_truth_deg": 0.0,
+      "nominal_direction_deg": 0.0,
+      "pose_evidence": "User-reported room/array/source coordinates; nominal fixed front; uncertainty unquantified",
+      "obstacle": null,
+      "background_status": "separate central background available",
+      "intended_use": "exploratory same-room condition comparison; no independent repetitions or benchmark split"
+    },
+    {
+      "id": "center_open_d2m_take01",
+      "legacy_condition_id": "1-b",
+      "label": "Center 2 m, open",
+      "wav": "raw/recordings/center_open_d2m_take01/recording.wav",
+      "capture_report": "raw/recordings/center_open_d2m_take01/report.json",
+      "array_location": "center",
+      "array_center_room_m": [
+        1.675,
+        3.5,
+        0.45
+      ],
+      "array_yaw_deg": 90.0,
+      "source_room_m": [
+        1.675,
+        5.5,
+        0.45
+      ],
+      "distance_m": 2.0,
+      "measured_truth_deg": 0.0,
+      "nominal_direction_deg": 0.0,
+      "pose_evidence": "User-reported room/array/source coordinates; nominal fixed front; uncertainty unquantified",
+      "obstacle": null,
+      "background_status": "not separately collected by user choice",
+      "intended_use": "exploratory same-room condition comparison; no independent repetitions or benchmark split"
+    },
+    {
+      "id": "center_panel_d2m_panel1m_take01",
+      "legacy_condition_id": "2-b",
+      "label": "Center 2 m + panel",
+      "wav": "raw/recordings/center_panel_d2m_panel1m_take01/recording.wav",
+      "capture_report": "raw/recordings/center_panel_d2m_panel1m_take01/report.json",
+      "array_location": "center",
+      "array_center_room_m": [
+        1.675,
+        3.5,
+        0.45
+      ],
+      "array_yaw_deg": 90.0,
+      "source_room_m": [
+        1.675,
+        5.5,
+        0.45
+      ],
+      "distance_m": 2.0,
+      "measured_truth_deg": 0.0,
+      "nominal_direction_deg": 0.0,
+      "pose_evidence": "User-reported room/array/source coordinates; nominal fixed front; uncertainty unquantified",
+      "obstacle": {
+        "material": "acrylic",
+        "width_m": 1.8,
+        "height_m": 1.0,
+        "thickness_m": null,
+        "floor_standing": true,
+        "distance_from_array_m": 1.0,
+        "distance_from_source_m": 1.0,
+        "orientation": "perpendicular to microphone-source line",
+        "pose_status": "user_reported; not independently observed"
+      },
+      "background_status": "not separately collected by user choice",
+      "intended_use": "exploratory same-room condition comparison; no independent repetitions or benchmark split"
+    },
+    {
+      "id": "center_panel_d3m_panel1m_take01",
+      "legacy_condition_id": "2-a",
+      "label": "Center 3 m + panel",
+      "wav": "raw/recordings/center_panel_d3m_panel1m_take01/recording.wav",
+      "capture_report": "raw/recordings/center_panel_d3m_panel1m_take01/report.json",
+      "array_location": "center",
+      "array_center_room_m": [
+        1.675,
+        3.5,
+        0.45
+      ],
+      "array_yaw_deg": 90.0,
+      "source_room_m": [
+        1.675,
+        6.5,
+        0.45
+      ],
+      "distance_m": 3.0,
+      "measured_truth_deg": 0.0,
+      "nominal_direction_deg": 0.0,
+      "pose_evidence": "User-reported room/array/source coordinates; nominal fixed front; uncertainty unquantified",
+      "obstacle": {
+        "material": "acrylic",
+        "width_m": 1.8,
+        "height_m": 1.0,
+        "thickness_m": null,
+        "floor_standing": true,
+        "distance_from_array_m": 1.0,
+        "distance_from_source_m": 2.0,
+        "orientation": "perpendicular to microphone-source line",
+        "pose_status": "user_reported; not independently observed"
+      },
+      "background_status": "not separately collected by user choice",
+      "intended_use": "exploratory same-room condition comparison; no independent repetitions or benchmark split"
+    },
+    {
+      "id": "corner_open_d1m_take01",
+      "legacy_condition_id": "3-a",
+      "label": "Corner 1 m, open",
+      "wav": "raw/recordings/corner_open_d1m_take01/recording.wav",
+      "capture_report": "raw/recordings/corner_open_d1m_take01/report.json",
+      "array_location": "corner",
+      "array_center_room_m": [
+        3.0500000000000003,
+        0.3,
+        0.45
+      ],
+      "array_yaw_deg": 135.0,
+      "source_room_m": [
+        2.342893218813453,
+        1.0071067811865475,
+        0.45
+      ],
+      "distance_m": 1.0,
+      "measured_truth_deg": null,
+      "nominal_direction_deg": 0.0,
+      "pose_evidence": "Approximate reported wall gap and left 45 degree turn; source coordinates derived, not independent measurements",
+      "obstacle": null,
+      "background_status": "not separately collected by user choice",
+      "intended_use": "exploratory same-room condition comparison; no independent repetitions or benchmark split"
+    },
+    {
+      "id": "corner_open_d2m_take01",
+      "legacy_condition_id": "3-b",
+      "label": "Corner 2 m, open",
+      "wav": "raw/recordings/corner_open_d2m_take01/recording.wav",
+      "capture_report": "raw/recordings/corner_open_d2m_take01/report.json",
+      "array_location": "corner",
+      "array_center_room_m": [
+        3.0500000000000003,
+        0.3,
+        0.45
+      ],
+      "array_yaw_deg": 135.0,
+      "source_room_m": [
+        1.6357864376269053,
+        1.7142135623730952,
+        0.45
+      ],
+      "distance_m": 2.0,
+      "measured_truth_deg": null,
+      "nominal_direction_deg": 0.0,
+      "pose_evidence": "Approximate reported wall gap and left 45 degree turn; source coordinates derived, not independent measurements",
+      "obstacle": null,
+      "background_status": "not separately collected by user choice",
+      "intended_use": "exploratory same-room condition comparison; no independent repetitions or benchmark split"
+    },
+    {
+      "id": "corner_panel_d2m_panel1m_take01",
+      "legacy_condition_id": "3-c",
+      "label": "Corner 2 m + panel",
+      "wav": "raw/recordings/corner_panel_d2m_panel1m_take01/recording.wav",
+      "capture_report": "raw/recordings/corner_panel_d2m_panel1m_take01/report.json",
+      "array_location": "corner",
+      "array_center_room_m": [
+        3.0500000000000003,
+        0.3,
+        0.45
+      ],
+      "array_yaw_deg": 135.0,
+      "source_room_m": [
+        1.6357864376269053,
+        1.7142135623730952,
+        0.45
+      ],
+      "distance_m": 2.0,
+      "measured_truth_deg": null,
+      "nominal_direction_deg": 0.0,
+      "pose_evidence": "Approximate reported wall gap and left 45 degree turn; source coordinates derived, not independent measurements",
+      "obstacle": {
+        "material": "acrylic",
+        "width_m": 1.8,
+        "height_m": 1.0,
+        "thickness_m": null,
+        "floor_standing": true,
+        "distance_from_array_m": 1.0,
+        "distance_from_source_m": 1.0,
+        "orientation": "perpendicular to microphone-source line",
+        "pose_status": "user_reported; not independently observed"
+      },
+      "background_status": "not separately collected by user choice",
+      "intended_use": "exploratory same-room condition comparison; no independent repetitions or benchmark split"
+    },
+    {
+      "id": "corner_panel_d4m_panel3m_take01",
+      "legacy_condition_id": "3-d",
+      "label": "Corner 4 m + panel",
+      "wav": "raw/recordings/corner_panel_d4m_panel3m_take01/recording.wav",
+      "capture_report": "raw/recordings/corner_panel_d4m_panel3m_take01/report.json",
+      "array_location": "corner",
+      "array_center_room_m": [
+        3.0500000000000003,
+        0.3,
+        0.45
+      ],
+      "array_yaw_deg": 135.0,
+      "source_room_m": [
+        0.22157287525381042,
+        3.12842712474619,
+        0.45
+      ],
+      "distance_m": 4.0,
+      "measured_truth_deg": null,
+      "nominal_direction_deg": 0.0,
+      "pose_evidence": "Approximate reported wall gap and left 45 degree turn; source coordinates derived, not independent measurements",
+      "obstacle": {
+        "material": "acrylic",
+        "width_m": 1.8,
+        "height_m": 1.0,
+        "thickness_m": null,
+        "floor_standing": true,
+        "distance_from_array_m": 3.0,
+        "distance_from_source_m": 1.0,
+        "orientation": "perpendicular to microphone-source line",
+        "pose_status": "user_reported; not independently observed"
+      },
+      "background_status": "not separately collected by user choice",
+      "intended_use": "exploratory same-room condition comparison; no independent repetitions or benchmark split"
+    }
+  ],
+  "evaluation_policy": {
+    "channel_identification": "USB n = physical MIC n, confirmed by 16 near-source probes; not sensitivity/phase calibration",
+    "handheld_excluded_from_accuracy": true,
+    "corner_exact_truth_available": false,
+    "independent_takes_per_condition": 1,
+    "split": "none; one room/session/source, not an independent train/test benchmark",
+    "superseded_plans": [
+      "3-d 1 m",
+      "3-d 1.5 m"
+    ]
+  },
+  "geometry": "calibration/geometry.json",
+  "files": [
+    {
+      "path": "raw/recordings/center_open_d1m_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_measurements/custom-front-1m-001/preview_mono_normalized.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 2160044,
+      "sha256": "ddf0df0a3c6afbaf3080b0c9caf7104cbf0a5506167ce2580d5ff71143e7fafd"
+    },
+    {
+      "path": "raw/recordings/center_open_d1m_take01/recording.wav",
+      "original_path": "outputs/hardware_measurements/custom-front-1m-001/recording.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 34560044,
+      "sha256": "da36baab304844600264caadac7bfe6513fa6de5025ee25d5ffe194c28feab7e"
+    },
+    {
+      "path": "raw/recordings/center_open_d1m_take01/report.json",
+      "original_path": "outputs/hardware_measurements/custom-front-1m-001/report.json",
+      "role": "fixed_condition_recording",
+      "bytes": 2125,
+      "sha256": "51cdefd2b5e591ec0f53e1b4e4ff990b424dd16b6051209a309d5784983a349c"
+    },
+    {
+      "path": "raw/recordings/center_open_d1m_take01/waveforms.png",
+      "original_path": "outputs/hardware_measurements/custom-front-1m-001/waveforms.png",
+      "role": "fixed_condition_recording",
+      "bytes": 268673,
+      "sha256": "5a1fbd45aadddf57cb083c41532ec71ff9eded727fefa1c49bd550f3e8a34213"
+    },
+    {
+      "path": "raw/recordings/center_open_d2m_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_measurements/custom-front-2m-001/preview_mono_normalized.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 2160044,
+      "sha256": "e3139757ded64b37fd77b800dacf083dee0ad66d885245bf4e89a404102ae1c5"
+    },
+    {
+      "path": "raw/recordings/center_open_d2m_take01/recording.wav",
+      "original_path": "outputs/hardware_measurements/custom-front-2m-001/recording.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 34560044,
+      "sha256": "f88241a8e9549e141ca820bf8cc10d8714d98c5837f5836618f064df74e02fe8"
+    },
+    {
+      "path": "raw/recordings/center_open_d2m_take01/report.json",
+      "original_path": "outputs/hardware_measurements/custom-front-2m-001/report.json",
+      "role": "fixed_condition_recording",
+      "bytes": 2131,
+      "sha256": "67c283dceebf5ba97e5efe5df5bccb3b36a6a4585e3b4b9e3997f18e80f9b5dd"
+    },
+    {
+      "path": "raw/recordings/center_open_d2m_take01/waveforms.png",
+      "original_path": "outputs/hardware_measurements/custom-front-2m-001/waveforms.png",
+      "role": "fixed_condition_recording",
+      "bytes": 288690,
+      "sha256": "8f8aeb5a7c979818e6f23e51555d12f4e74b14b7fdd62266dcb79fc614eff64a"
+    },
+    {
+      "path": "raw/recordings/center_panel_d2m_panel1m_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_measurements/custom-obstacle-2m-001/preview_mono_normalized.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 2160044,
+      "sha256": "d6523797d30ae1d8be1b83ea841fb1c93f3645e0c98276f669b7827b40db3f2e"
+    },
+    {
+      "path": "raw/recordings/center_panel_d2m_panel1m_take01/recording.wav",
+      "original_path": "outputs/hardware_measurements/custom-obstacle-2m-001/recording.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 34560044,
+      "sha256": "77ff79a8e108fdef9e71282e49a7c2793a15e3c46adef04851fb0e528692872f"
+    },
+    {
+      "path": "raw/recordings/center_panel_d2m_panel1m_take01/report.json",
+      "original_path": "outputs/hardware_measurements/custom-obstacle-2m-001/report.json",
+      "role": "fixed_condition_recording",
+      "bytes": 2134,
+      "sha256": "51e79cbaf5bfd435e39499e732a2d2264492334983112fc3461aa1565f15457b"
+    },
+    {
+      "path": "raw/recordings/center_panel_d2m_panel1m_take01/waveforms.png",
+      "original_path": "outputs/hardware_measurements/custom-obstacle-2m-001/waveforms.png",
+      "role": "fixed_condition_recording",
+      "bytes": 294169,
+      "sha256": "2c41a3b9d86de1da62b8d0218d48b4be9cd40b53da65a56c1c19566911a75135"
+    },
+    {
+      "path": "raw/recordings/center_panel_d3m_panel1m_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_measurements/custom-obstacle-3m-001/preview_mono_normalized.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 2160044,
+      "sha256": "48738609ed0a31e8eb18c080dd982bb5c5371af1918d2c9a061fcba706719382"
+    },
+    {
+      "path": "raw/recordings/center_panel_d3m_panel1m_take01/recording.wav",
+      "original_path": "outputs/hardware_measurements/custom-obstacle-3m-001/recording.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 34560044,
+      "sha256": "0b7c90bc23f3bc4ac91b1c479abf55037a524a6bb1c16be36504a26f29a6a12c"
+    },
+    {
+      "path": "raw/recordings/center_panel_d3m_panel1m_take01/report.json",
+      "original_path": "outputs/hardware_measurements/custom-obstacle-3m-001/report.json",
+      "role": "fixed_condition_recording",
+      "bytes": 2137,
+      "sha256": "72c33a8c8574317235774f9d2aee5393efd9593717e1111fb66d295a9930aaed"
+    },
+    {
+      "path": "raw/recordings/center_panel_d3m_panel1m_take01/waveforms.png",
+      "original_path": "outputs/hardware_measurements/custom-obstacle-3m-001/waveforms.png",
+      "role": "fixed_condition_recording",
+      "bytes": 368188,
+      "sha256": "91add060eec20108292c4f73bf329fc6aa60bce49bf8083b49a38bba278fd198"
+    },
+    {
+      "path": "raw/recordings/corner_open_d1m_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_measurements/custom-corner-1m-001/preview_mono_normalized.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 2160044,
+      "sha256": "1e97aa54c84109482e1278d9e225972c78c7d7a7a6ddc9bd72bb0f93023a5da0"
+    },
+    {
+      "path": "raw/recordings/corner_open_d1m_take01/recording.wav",
+      "original_path": "outputs/hardware_measurements/custom-corner-1m-001/recording.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 34560044,
+      "sha256": "7a8155490346f5de528f1cf81b0e618e5083418e281a96e5a275c93bd928c8f7"
+    },
+    {
+      "path": "raw/recordings/corner_open_d1m_take01/report.json",
+      "original_path": "outputs/hardware_measurements/custom-corner-1m-001/report.json",
+      "role": "fixed_condition_recording",
+      "bytes": 2130,
+      "sha256": "89b05d029310ff04e47660e79eedfbc69b8672a68e4700c02ed7d1a286353385"
+    },
+    {
+      "path": "raw/recordings/corner_open_d1m_take01/waveforms.png",
+      "original_path": "outputs/hardware_measurements/custom-corner-1m-001/waveforms.png",
+      "role": "fixed_condition_recording",
+      "bytes": 342296,
+      "sha256": "7eaecd72527f8c883493ea1547fde8c8351bc77b8a3844f54870efd4e1f6e0eb"
+    },
+    {
+      "path": "raw/recordings/corner_open_d2m_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_measurements/custom-corner-2m-001/preview_mono_normalized.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 2160044,
+      "sha256": "58a11016add083c90ef2347277128f00706b91a89194a622b94fde2f65628420"
+    },
+    {
+      "path": "raw/recordings/corner_open_d2m_take01/recording.wav",
+      "original_path": "outputs/hardware_measurements/custom-corner-2m-001/recording.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 34560044,
+      "sha256": "56c6c67879b02c6ab271a65c01a1ac207a46844e5ca88989928c51137bc319e6"
+    },
+    {
+      "path": "raw/recordings/corner_open_d2m_take01/report.json",
+      "original_path": "outputs/hardware_measurements/custom-corner-2m-001/report.json",
+      "role": "fixed_condition_recording",
+      "bytes": 2130,
+      "sha256": "2663eb86f2aeb8cd62c4623021a68e9140e37170a5412b11fb1d24ad9cb12557"
+    },
+    {
+      "path": "raw/recordings/corner_open_d2m_take01/waveforms.png",
+      "original_path": "outputs/hardware_measurements/custom-corner-2m-001/waveforms.png",
+      "role": "fixed_condition_recording",
+      "bytes": 423227,
+      "sha256": "da5456b414dd57a9cfb2e79da0db66196f072bfdb3011be561ba1f2718057c61"
+    },
+    {
+      "path": "raw/recordings/corner_panel_d2m_panel1m_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_measurements/custom-corner-obstacle-2m-001/preview_mono_normalized.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 2160044,
+      "sha256": "2b2161b925ae3285e2084da78a60918bbd5b0591f6c251272bb40f13c8e09061"
+    },
+    {
+      "path": "raw/recordings/corner_panel_d2m_panel1m_take01/recording.wav",
+      "original_path": "outputs/hardware_measurements/custom-corner-obstacle-2m-001/recording.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 34560044,
+      "sha256": "0a8c2ee02d5615069cd56efdc61c82fbf4d651b51eb05f382f45758f6b613d8b"
+    },
+    {
+      "path": "raw/recordings/corner_panel_d2m_panel1m_take01/report.json",
+      "original_path": "outputs/hardware_measurements/custom-corner-obstacle-2m-001/report.json",
+      "role": "fixed_condition_recording",
+      "bytes": 2150,
+      "sha256": "106dd2418f2a6a8e753e64e87c7f306ff34f8fbc36a9ef06364f8c8d0c0f8ce0"
+    },
+    {
+      "path": "raw/recordings/corner_panel_d2m_panel1m_take01/waveforms.png",
+      "original_path": "outputs/hardware_measurements/custom-corner-obstacle-2m-001/waveforms.png",
+      "role": "fixed_condition_recording",
+      "bytes": 389447,
+      "sha256": "bd3010b9da006b04f25ffcd49bb37f871e3aa7ed2a3ea299b2f1bd773460021c"
+    },
+    {
+      "path": "raw/recordings/corner_panel_d4m_panel3m_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_measurements/custom-corner-obstacle-4m-001/preview_mono_normalized.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 2160044,
+      "sha256": "46fce299ad6d9624478acc79a2dea488d2c2e0305d2884c537fd87672c827108"
+    },
+    {
+      "path": "raw/recordings/corner_panel_d4m_panel3m_take01/recording.wav",
+      "original_path": "outputs/hardware_measurements/custom-corner-obstacle-4m-001/recording.wav",
+      "role": "fixed_condition_recording",
+      "bytes": 34560044,
+      "sha256": "273667d5263ad5f5b5ee55e8f5b1f7da75867d5abc953ab551794b5541da1aa3"
+    },
+    {
+      "path": "raw/recordings/corner_panel_d4m_panel3m_take01/report.json",
+      "original_path": "outputs/hardware_measurements/custom-corner-obstacle-4m-001/report.json",
+      "role": "fixed_condition_recording",
+      "bytes": 2149,
+      "sha256": "7c13dce8b9a777c6ad9098a6cfeafbc9939936c558dd37baeace17550c011141"
+    },
+    {
+      "path": "raw/recordings/corner_panel_d4m_panel3m_take01/waveforms.png",
+      "original_path": "outputs/hardware_measurements/custom-corner-obstacle-4m-001/waveforms.png",
+      "role": "fixed_condition_recording",
+      "bytes": 336350,
+      "sha256": "886a1ef19cdb6ac8205c7fd54670d924f8c48ea294c6031fa2f18d739c4df5d4"
+    },
+    {
+      "path": "raw/background/center_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_background/custom-front-1m-001/preview_mono_normalized.wav",
+      "role": "separate_background",
+      "bytes": 2160044,
+      "sha256": "70748c5b649d2184b9f2b4bab842b78d2e0b4ecb9eed66d91d7dc0bd0dda9101"
+    },
+    {
+      "path": "raw/background/center_take01/recording.wav",
+      "original_path": "outputs/hardware_background/custom-front-1m-001/recording.wav",
+      "role": "separate_background",
+      "bytes": 34560044,
+      "sha256": "bc2c10b11e1bef827844f735ceaa0697b206e5de66c4afe8f19131dc876763b6"
+    },
+    {
+      "path": "raw/background/center_take01/report.json",
+      "original_path": "outputs/hardware_background/custom-front-1m-001/report.json",
+      "role": "separate_background",
+      "bytes": 2112,
+      "sha256": "fc2affcf3b9ceab61ca6c3a75896f4e911eeeb3ffd6bef1e1f716248392acdb0"
+    },
+    {
+      "path": "raw/background/center_take01/waveforms.png",
+      "original_path": "outputs/hardware_background/custom-front-1m-001/waveforms.png",
+      "role": "separate_background",
+      "bytes": 209412,
+      "sha256": "11cc658760d5be9b294fee990eb8f6d7cb20b9b28fb63f54955b3a6f916bf6ff"
+    },
+    {
+      "path": "raw/channel_probes/mic01/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic01-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "490f973f5485337a3a634e787b412a8aa7a8044c604cb1a2d91f79f639d61844"
+    },
+    {
+      "path": "raw/channel_probes/mic01/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic01-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "1562a1b5b04394de1fa8be7d737d25a3231d7e079955bd092e9d9fefacae63b8"
+    },
+    {
+      "path": "raw/channel_probes/mic01/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic01-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2142,
+      "sha256": "d2ea9d9e70901a4302edd965c3d0e976e85a32dc3f66b1c759b1e86ec4c26ad3"
+    },
+    {
+      "path": "raw/channel_probes/mic01/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic01-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 222358,
+      "sha256": "2d2b53f43a1816e64cb7e823b2c7d7f2a6c794b6aba77ab46711abc0e122fd99"
+    },
+    {
+      "path": "raw/channel_probes/mic10/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic010-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "21b4c2dcc8d4671ddfb99263fa78deacd95ba130bed598eb6d7afe375c5b5a8c"
+    },
+    {
+      "path": "raw/channel_probes/mic10/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic010-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "b6808ebb132be57d7b002e594a19db75ffba2b4fb0896d4cb570d6206551395d"
+    },
+    {
+      "path": "raw/channel_probes/mic10/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic010-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2145,
+      "sha256": "8eb5b965616c1c5b7ca0dd31397a3a55d651d0ab31509fb2f80c11e8c0be7be7"
+    },
+    {
+      "path": "raw/channel_probes/mic10/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic010-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 224436,
+      "sha256": "be3bd9225cef19d26ab1c124346dbcce984a4e540be0da8f256f306a5ff605ec"
+    },
+    {
+      "path": "raw/channel_probes/mic02/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic02-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "c43ed51067b110f5f4d4f1831a50946cf66f2840a7f8e9a7519ead00b1c834ff"
+    },
+    {
+      "path": "raw/channel_probes/mic02/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic02-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "d6d560055015e5241ea1ab2267070f3b09074e48ce947a19ac30a5ea67c7dedf"
+    },
+    {
+      "path": "raw/channel_probes/mic02/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic02-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2144,
+      "sha256": "8657638e4302bce9220464d136038368e0c0e0404f74fd31846067cdac9bd5bf"
+    },
+    {
+      "path": "raw/channel_probes/mic02/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic02-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 221454,
+      "sha256": "52b9d2bf8ad29cc826af1b2818717180b9f8fd3fa6706baebb308b857974dc2f"
+    },
+    {
+      "path": "raw/channel_probes/mic03/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic03-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "2da0f09dfc02616f1a715aa8d60e4867ac9db1b45abf86a060ad3b3f52e8cb8a"
+    },
+    {
+      "path": "raw/channel_probes/mic03/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic03-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "7f01ee81694daa8dd3909c574ac3edb4362fc5c00137eb0cf3e3e21f937838c5"
+    },
+    {
+      "path": "raw/channel_probes/mic03/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic03-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2143,
+      "sha256": "ea430f320fbb911837f9a2202e3eda3e923ed5b065a703a4b52fe0ea1cc0edca"
+    },
+    {
+      "path": "raw/channel_probes/mic03/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic03-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 229388,
+      "sha256": "ffb6a7bdf579e36c3ae2082d8bf16e00c057afee2dc51f0dfb58f57a9e97a441"
+    },
+    {
+      "path": "raw/channel_probes/mic04/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic04-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "a089daff94364b9c5571f6f951b2efa57ac97de34bc4d8fcec51645bd46aee87"
+    },
+    {
+      "path": "raw/channel_probes/mic04/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic04-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "2bc468f66a50560a06e58b842843e08a280c5d88a703a8a739383a43eb9b54bd"
+    },
+    {
+      "path": "raw/channel_probes/mic04/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic04-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2148,
+      "sha256": "f50fe04317d2686d642d080ddbf3e468aa18e7192d22099f3eded9e5c32d04a8"
+    },
+    {
+      "path": "raw/channel_probes/mic04/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic04-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 237596,
+      "sha256": "e5984b327f10dbec755d22bb137ed3e2c29e0f14abbda2d9ea5645208a2d7ee8"
+    },
+    {
+      "path": "raw/channel_probes/mic05/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic05-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "0dbe042c563b377485ce22152440e1409cabb7305c2a41888d1dd73cf0073af1"
+    },
+    {
+      "path": "raw/channel_probes/mic05/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic05-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "80736975f82fc6e654bc5b4a276539020dbe57f501d3b76a263a6f512b98625f"
+    },
+    {
+      "path": "raw/channel_probes/mic05/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic05-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2145,
+      "sha256": "af3d824df9dc5907497da1baa92af5cc7dd5936ca71257e12f7ca2925b62b736"
+    },
+    {
+      "path": "raw/channel_probes/mic05/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic05-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 220545,
+      "sha256": "1cf8757e1d47368b9bfe1a61e8eff81275735d04eb6cbb02c4201938238cc225"
+    },
+    {
+      "path": "raw/channel_probes/mic06/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic06-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "483b9905aa7f2aa866cdfe2eab7519a238c414f9a0f1fe3acc0cfb1b6f23c8b4"
+    },
+    {
+      "path": "raw/channel_probes/mic06/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic06-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "a1ae97fc9851c0f192be72f5f4e9a856bf99398b12fae2bf040dbb85a93ca37b"
+    },
+    {
+      "path": "raw/channel_probes/mic06/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic06-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2148,
+      "sha256": "683a845f25490068f29b99e4b24c538b044da80fcbc9c7022070a4e3d2f511d4"
+    },
+    {
+      "path": "raw/channel_probes/mic06/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic06-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 229158,
+      "sha256": "a0a212e81f7ce61e6f5e89f94b518bc301871988c59d45275b162dea87872fed"
+    },
+    {
+      "path": "raw/channel_probes/mic07/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic07-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "2e7d9718a86cdd152541ba7b14876be4ae19a017a5d7d60dc5e87f333683fad8"
+    },
+    {
+      "path": "raw/channel_probes/mic07/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic07-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "72ae62c98ca7485e5ce697b7725fc4b2c7b60104923095894eb14def2f2f2dcc"
+    },
+    {
+      "path": "raw/channel_probes/mic07/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic07-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2148,
+      "sha256": "480055ecdc377fe66f2bd6424df947fb45553635c1a9491adb4bb68f5b737c2d"
+    },
+    {
+      "path": "raw/channel_probes/mic07/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic07-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 230422,
+      "sha256": "6975e89fa81170addb19f29a9badec03b7f7b1c1a9a339d243728b974ecd9107"
+    },
+    {
+      "path": "raw/channel_probes/mic08/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic08-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 4320044,
+      "sha256": "abb906181b50ec384a7c3e5fda68a0d0d985249718779f1a52869285113c4ac9"
+    },
+    {
+      "path": "raw/channel_probes/mic08/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic08-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 69120044,
+      "sha256": "fb572372b5d2c1c280028e80bf76e309b5a2cbf5bcc38fbb83f02dd9070c1c5e"
+    },
+    {
+      "path": "raw/channel_probes/mic08/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic08-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2151,
+      "sha256": "5808f2087de7e8320bd6f37d25bef1586fe155561d2f14647b5ef1cbc9d95fe4"
+    },
+    {
+      "path": "raw/channel_probes/mic08/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic08-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 225322,
+      "sha256": "51aed69cea68effb1dde13ec9024b5c4e9296127fcb017b1130a0be9c3422483"
+    },
+    {
+      "path": "raw/channel_probes/mic09/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic09-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "c56b66617d805725939c4c0e622b09a7d6620127dc66574e51b6b6a97b647178"
+    },
+    {
+      "path": "raw/channel_probes/mic09/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic09-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "b4a7478a8ae491b5f3780fedb773b327ebf2b073a0b90f999ffddfd81f6f6eec"
+    },
+    {
+      "path": "raw/channel_probes/mic09/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic09-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2147,
+      "sha256": "3e266d17414a287e0ac76ea8e3eb307e67cb552df2c3cbdf201de1e800419d20"
+    },
+    {
+      "path": "raw/channel_probes/mic09/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic09-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 222891,
+      "sha256": "f4941c92a4157b110d13e2eb5408392d9304b39492d141d51bbb4c5130332ab0"
+    },
+    {
+      "path": "raw/channel_probes/mic11/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic11-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "ba3f3efcc7fef1f264b6ca9fdd4bf06102c8803e861deb2d0a96429bc2f92111"
+    },
+    {
+      "path": "raw/channel_probes/mic11/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic11-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "41d6800bf08f28216726e1f78bb89a3a9256f0529e93580e84006913029a1f9e"
+    },
+    {
+      "path": "raw/channel_probes/mic11/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic11-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2148,
+      "sha256": "164e00525d19dd13a366b95770bdaa1596c1a1ab13632fc58bb0c7f92f146d25"
+    },
+    {
+      "path": "raw/channel_probes/mic11/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic11-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 217955,
+      "sha256": "b30a7ecd9e5fcce67d0c9cdae23f9b2089fc24271cc270f4825749ecd4746261"
+    },
+    {
+      "path": "raw/channel_probes/mic12/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic12-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "9637491b0d8599a7d281f25f9b15ba85b257a2ee164d0c807c468ad1d1e99e4c"
+    },
+    {
+      "path": "raw/channel_probes/mic12/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic12-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "ca994357e25ea81824b1c56c43d8d6843d5d8f0ae380e84877229dacdb3dfc00"
+    },
+    {
+      "path": "raw/channel_probes/mic12/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic12-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2147,
+      "sha256": "7f61dc4bb5384d0d8aac729a5f9aa4a845065ee51597fe7322ccbebfa3b47613"
+    },
+    {
+      "path": "raw/channel_probes/mic12/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic12-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 226844,
+      "sha256": "fdea6174e65e28250df94664d42180124973f41f1bc5963a27e941974aadd690"
+    },
+    {
+      "path": "raw/channel_probes/mic13/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic13-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "693b6de495a31da7ef56b18e61ee88e521c166a4ea77716c51c17f88884d2c75"
+    },
+    {
+      "path": "raw/channel_probes/mic13/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic13-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "1de6cda1c02a9eccf7ed9f216e6fd2c84562c9c32084f72516fdc17e2699d263"
+    },
+    {
+      "path": "raw/channel_probes/mic13/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic13-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2145,
+      "sha256": "26ec0316ecab2c23d4f32a00951bea2e6c7b88ac6f74b03eece816c8805b93b3"
+    },
+    {
+      "path": "raw/channel_probes/mic13/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic13-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 230347,
+      "sha256": "cb49bbaa6de83e25cf6b143ae30f42d55223c04262561403c24d5187ac1bf44e"
+    },
+    {
+      "path": "raw/channel_probes/mic14/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic14-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "6d69193353e871a2f59eb5b50c5225dd79fe42a51f37c844bc65f80c289ccb8d"
+    },
+    {
+      "path": "raw/channel_probes/mic14/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic14-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "4615c632ad1dc7e3e15a9eb40198027e7368296f1e0ad1b90f814d83040c293a"
+    },
+    {
+      "path": "raw/channel_probes/mic14/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic14-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2139,
+      "sha256": "9877a2e05464dbc1fc4022137d2e431941c9b183c46a32f2b2a44d3cba7d7a0d"
+    },
+    {
+      "path": "raw/channel_probes/mic14/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic14-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 214170,
+      "sha256": "d7cb001a34837f3503a0c9f782243e065bb82f95ab6d3331dff5afd4ce99f60a"
+    },
+    {
+      "path": "raw/channel_probes/mic15/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic15-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "febad0c7ca0f48ff4cef88a786512dbe9febc7179585914a462c8e98099b1a70"
+    },
+    {
+      "path": "raw/channel_probes/mic15/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic15-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "c145b03d5d8d0780e9af51d2eaa023f06d0bda48d0086f1c738648e61afb2823"
+    },
+    {
+      "path": "raw/channel_probes/mic15/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic15-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2153,
+      "sha256": "65821d98d00dcb7ac024a7b08bedbb0e468ae155060a293a09c59d317cba00f5"
+    },
+    {
+      "path": "raw/channel_probes/mic15/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic15-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 239023,
+      "sha256": "e52d4d5e1415e061227adac4459a23bba4f80792a04bf27b20c03309405d55f1"
+    },
+    {
+      "path": "raw/channel_probes/mic16/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic16-probe/preview_mono_normalized.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 2160044,
+      "sha256": "3dbe6e6fd85a63539bdb7da7484255c55b0885c115d4d896a93504870bccfe29"
+    },
+    {
+      "path": "raw/channel_probes/mic16/recording.wav",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic16-probe/recording.wav",
+      "role": "channel_mapping_probe",
+      "bytes": 34560044,
+      "sha256": "e21e2cb37c57d8f9b959ce20f8f885f9b5264c17ed0de7059ea424218e635572"
+    },
+    {
+      "path": "raw/channel_probes/mic16/report.json",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic16-probe/report.json",
+      "role": "channel_mapping_probe",
+      "bytes": 2150,
+      "sha256": "4409b09671f3912107248ad27abe647f5e1b6480c2d4bdbd37eb373cbdbd2232"
+    },
+    {
+      "path": "raw/channel_probes/mic16/waveforms.png",
+      "original_path": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic16-probe/waveforms.png",
+      "role": "channel_mapping_probe",
+      "bytes": 228649,
+      "sha256": "a528ded91905759abb464d151771f1302f54f5b7d21057cb27812183535fee0a"
+    },
+    {
+      "path": "raw/onboarding/device_check/health_check.json",
+      "original_path": "outputs/hardware_onboarding/20261020T064843.929017Z/health_check.json",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 1021,
+      "sha256": "925d2a449e493ff234f55594b5162361b2a7f3f335d41b59f5fe23efaf6de998"
+    },
+    {
+      "path": "raw/onboarding/device_check/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_onboarding/20261020T064843.929017Z/preview_mono_normalized.wav",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 1440044,
+      "sha256": "1e0c04fbf37d4895d5b09da6aed3bcb82c7d15f7c84e212022cbc049033d0196"
+    },
+    {
+      "path": "raw/onboarding/device_check/recording.wav",
+      "original_path": "outputs/hardware_onboarding/20261020T064843.929017Z/recording.wav",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 23040044,
+      "sha256": "b44dd3ea218bb1bed46a8a66519c1e7b1446662accfb58af806b6f2d0ddb72ec"
+    },
+    {
+      "path": "raw/onboarding/device_check/report.json",
+      "original_path": "outputs/hardware_onboarding/20261020T064843.929017Z/report.json",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 1692,
+      "sha256": "2b5fd110dfc97c81392b9e599df8a951e97d733d0d54eadd763d1883739d6168"
+    },
+    {
+      "path": "raw/onboarding/device_check/waveforms.png",
+      "original_path": "outputs/hardware_onboarding/20261020T064843.929017Z/waveforms.png",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 269168,
+      "sha256": "d9144f14e12a6bf107aa4128d735a65042946f925643ca63f0cef15a63661fb2"
+    },
+    {
+      "path": "raw/onboarding/handheld_front/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_onboarding/20261020T071332.501713Z/preview_mono_normalized.wav",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 4320044,
+      "sha256": "395bfc2657f248c4e2e8292afb33729d30dc9490dbebf8a196f64c116bdd6094"
+    },
+    {
+      "path": "raw/onboarding/handheld_front/recording.wav",
+      "original_path": "outputs/hardware_onboarding/20261020T071332.501713Z/recording.wav",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 69120044,
+      "sha256": "234ab39a25271e7752c912010023292240e3a7a120c44b0071097f523e71897d"
+    },
+    {
+      "path": "raw/onboarding/handheld_front/report.json",
+      "original_path": "outputs/hardware_onboarding/20261020T071332.501713Z/report.json",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 1951,
+      "sha256": "c8a1611a8ab1b7ad720acc821e97dce1a4c149c763b878096775287d5e5f9c39"
+    },
+    {
+      "path": "raw/onboarding/handheld_front/waveforms.png",
+      "original_path": "outputs/hardware_onboarding/20261020T071332.501713Z/waveforms.png",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 201359,
+      "sha256": "6de029ea673362c4e8b729edc57920b26aaac09c6e3be5226b0b2f734d99cd9a"
+    },
+    {
+      "path": "raw/onboarding/handheld_oblique/preview_mono_normalized.wav",
+      "original_path": "outputs/hardware_onboarding/20261020T072922.565089Z/preview_mono_normalized.wav",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 4320044,
+      "sha256": "27c2ea272dfc27ad98dd241d5794a744d5baace094691c5395a979fddad7a0ae"
+    },
+    {
+      "path": "raw/onboarding/handheld_oblique/recording.wav",
+      "original_path": "outputs/hardware_onboarding/20261020T072922.565089Z/recording.wav",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 69120044,
+      "sha256": "7051f28d68ae5bf0f6e5f26156f4d471a71781e3adbeb68573b5224b9fe56e39"
+    },
+    {
+      "path": "raw/onboarding/handheld_oblique/report.json",
+      "original_path": "outputs/hardware_onboarding/20261020T072922.565089Z/report.json",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 1949,
+      "sha256": "50c2da5a1580c8685dc322464aad960db120c141fe794604adea4c3b56945bb9"
+    },
+    {
+      "path": "raw/onboarding/handheld_oblique/waveforms.png",
+      "original_path": "outputs/hardware_onboarding/20261020T072922.565089Z/waveforms.png",
+      "role": "onboarding_not_accuracy_evaluation",
+      "bytes": 194757,
+      "sha256": "b0b36d8770f383a232c82751f1dce884ec77e915fa47dce77ef5e87bed700f80"
+    },
+    {
+      "path": "raw/stimuli/custom/download.log",
+      "original_path": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/download.log",
+      "role": "canonical_custom_source_and_original",
+      "bytes": 960,
+      "sha256": "b7181f5b01983f997a545f94d5f65145d398728768b78c81e22823569882a87a"
+    },
+    {
+      "path": "raw/stimuli/custom/playback_48k_mono_pad2s.wav",
+      "original_path": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/playback_48k_mono_pad2s.wav",
+      "role": "canonical_custom_source_and_original",
+      "bytes": 1675820,
+      "sha256": "87d2f8cfed1824a231fb0dbc33ae75fd8b6e705713409eaf7f1321769f77cc70"
+    },
+    {
+      "path": "raw/stimuli/custom/run.json",
+      "original_path": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/run.json",
+      "role": "canonical_custom_source_and_original",
+      "bytes": 7328,
+      "sha256": "ceed40230eca3e189f71ba5f94d45db9102b708563df4f7aa94efd7e45c24289"
+    },
+    {
+      "path": "raw/stimuli/custom/source.info.json",
+      "original_path": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/source.info.json",
+      "role": "canonical_custom_source_and_original",
+      "bytes": 11832769,
+      "sha256": "5daafd849f1e5491df98793a2b9722e962083c0a147075cfbd7ca0ccbccf1163"
+    },
+    {
+      "path": "raw/stimuli/custom/source.webm",
+      "original_path": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/source.webm",
+      "role": "canonical_custom_source_and_original",
+      "bytes": 102227,
+      "sha256": "eeb13a01f01a242cefe7b3f5793c1175fd7b790c9ff391ff86e05eff6579a1d1"
+    },
+    {
+      "path": "raw/stimuli/custom/source_decoded.wav",
+      "original_path": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/source_decoded.wav",
+      "role": "canonical_custom_source_and_original",
+      "bytes": 2932828,
+      "sha256": "9d1c478e4c62b76e88ad8d45e8b25597fac31ef25c7644813aaa002c844aa025"
+    },
+    {
+      "path": "raw/stimuli/custom/source_plan.json",
+      "original_path": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/source_plan.json",
+      "role": "canonical_custom_source_and_original",
+      "bytes": 639,
+      "sha256": "b484cdc45da307a24290c82787f9b3cd12cf767f07718cb128f3b6af7d4d258f"
+    },
+    {
+      "path": "raw/stimuli/custom/stimulus.json",
+      "original_path": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/stimulus.json",
+      "role": "canonical_custom_source_and_original",
+      "bytes": 2117,
+      "sha256": "4f84a5109f16879f0e79b7cbc46e1ec210190baeec147df7b7283a62706022d3"
+    },
+    {
+      "path": "raw/stimuli/custom/stimulus_check.png",
+      "original_path": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/stimulus_check.png",
+      "role": "canonical_custom_source_and_original",
+      "bytes": 109476,
+      "sha256": "82fa5b8c21d63c8e0f002b574081b110bf4187135d6d76f8def520afe8cdcf39"
+    },
+    {
+      "path": "raw/stimuli/librispeech/1272-128104-0000_48k_mono_pad3s.wav",
+      "original_path": "outputs/hardware_session/20261020T063720.306806Z/stimulus/1272-128104-0000_48k_mono_pad3s.wav",
+      "role": "original_probe_and_onboarding_reference",
+      "bytes": 1707164,
+      "sha256": "a78f6b68e99527634cd00086c4f6e85d205839b533a8b7172b4d7028428f9e84"
+    },
+    {
+      "path": "raw/stimuli/librispeech/stimulus.json",
+      "original_path": "outputs/hardware_session/20261020T063720.306806Z/stimulus/stimulus.json",
+      "role": "original_probe_and_onboarding_reference",
+      "bytes": 947,
+      "sha256": "e00391a8098467da42b42ad7495c1ddf64c1732cee2f023ca3c8e6674d9e73e2"
+    },
+    {
+      "path": "calibration/geometry.json",
+      "original_path": "outputs/hardware_mapping/20261020T113651.005938Z-confirmed-usb-map/geometry.json",
+      "role": "confirmed_channel_geometry",
+      "bytes": 7000,
+      "sha256": "76c8954536b27d32c85a76c7706567da4b312a6885a8cbe66869a040f89703a4"
+    }
+  ]
+}

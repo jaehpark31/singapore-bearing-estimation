@@ -1,5 +1,9 @@
 # singapore-bearing-estimation
 
+For the local hardware collection, start with the [workspace map](docs/workspace.md),
+the [versioned recording dataset](data/recorded/uma16_room_20261020/v1/README.md),
+and the [hardware analysis report](docs/guides/hardware_analysis_2026-10-24.md).
+
 Microphone-array horizontal bearing estimation with LibriSpeech speech and pyroomacoustics
 room simulation. Run static and moving-source experiments, compare custom/PRA SRP and Mel
 frequency weighting, and reproduce the result tables, score maps and animations.

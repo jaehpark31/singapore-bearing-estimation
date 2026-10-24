@@ -48,7 +48,10 @@ geometric assumptions and code licensing are separate. See [NOTICE](../NOTICE.md
 
 ## New data
 
-Keep full archives and field recordings under ignored `data/raw/`. Document origin, permission,
+Keep downloaded archives under ignored `data/raw/`. Curated field recordings are versioned under
+[`data/recorded/`](../data/recorded/README.md): track manifests, condition metadata and checksums,
+and keep the binary `raw/` subdirectories ignored. The original bytes are preserved, and new
+analysis runs remain in `outputs/dataset_analysis/<run-id>/`. Document origin, permission,
 IDs, hashes, format, calibration and clock alignment. Use a separate configuration and run ID.
 Before learned models, split speaker/room/trajectory/noise recordings between tuning and final
 evaluation. Keep the fixture unchanged and document the new dataset separately.

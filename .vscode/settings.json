@@ -1,0 +1,27 @@
+{
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/*.egg-info": true,
+    ".mplconfig": true,
+    ".ruff_cache": true,
+    "build": true,
+    "outputs/hardware_analysis": true,
+    "outputs/hardware_background": true,
+    "outputs/hardware_bearing": true,
+    "outputs/hardware_comparison": true,
+    "outputs/hardware_mapping": true,
+    "outputs/hardware_measurements": true,
+    "outputs/hardware_onboarding": true,
+    "outputs/hardware_readiness": true,
+    "outputs/hardware_replay": true,
+    "outputs/hardware_session": true,
+    "outputs/hardware_simulation": true,
+    "outputs/hardware_stimulus": true,
+    "outputs/hardware_validation": true
+  },
+  "search.exclude": {
+    "outputs/**": true,
+    "data/recorded/**/raw/**": true,
+    "build/**": true
+  }
+}

@@ -46,6 +46,8 @@ def replay_payload(series):
         microphones=manifest["geometry"]["xyz_m"],
         usb_channels=manifest["geometry"]["usb_channels_one_based"],
         geometry_status=manifest["geometry"]["evidence_status"],
+        dataset_id=manifest.get("dataset_id"),
+        obstacle_xyz=manifest["scene"].get("obstacle_polygon_local_m"),
         truth_deg=manifest["scene"].get("measured_bearing_deg"),
         room_corners=manifest["scene"].get("room_corners_local_m"),
         source_label="시뮬레이션 점음원"
