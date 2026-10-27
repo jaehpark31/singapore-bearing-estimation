@@ -13,6 +13,7 @@
 | 2026-10-24 | 주 실험 8조건의 PRA SRP-PHAT 분석, 4개 주파수 대역 비교, 취득 품질·음원 정렬 검토, 단순 무장애물 모델 12개 비교, 그림·3D 재생 생성 | [분석 보고서·산출물](results/realworld/kaist-e3-cs-2nd-room0/2026-10-24_srp-phat_distance-obstacle-comparison/README.md) |
 | 2026-10-27 | 실측·시뮬레이션의 데이터와 결과 경로 분리. 원본·기존 분석 수치 보존, 명명·메타데이터·재현 명령·LFS 검증 정리 | [구조와 실행 방법](README.md), [데이터 관리](docs/data_sources.md) |
 | 2026-10-27 | README를 프로젝트 개요 중심으로 개편하고 작업 상태를 이 문서로 분리. 문서 링크·빠른 시작 실행 확인 | [README](README.md) |
+| 2026-10-27 | 같은 8조건·활성 프레임에서 300–2,000 Hz SRP-PHAT map을 추가 계산하고 기존 300–4,000 Hz와 좌우 비교 | [대역 비교 분석](results/realworld/kaist-e3-cs-2nd-room0/2026-10-27_srp-phat_300-2000Hz_comparison/README.md) |
 
 ## 현재 상태
 

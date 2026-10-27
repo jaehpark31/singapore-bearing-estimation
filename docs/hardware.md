@@ -2,7 +2,7 @@
 
 현재 배치·수집 자료는 [데이터 README](../data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/README.md)에,
 수치·시각화는 [분석 README](../results/realworld/kaist-e3-cs-2nd-room0/2026-10-24_srp-phat_distance-obstacle-comparison/README.md)에 있습니다.
-이 문서는 **새 녹음을 만들 때 필요한 절차**만 다룹니다.
+이 문서는 새 녹음의 취득·기록과 오프라인 분석 절차를 다룹니다.
 
 ## 취득
 
@@ -51,3 +51,25 @@ PRA SRP-PHAT, Hann 40 ms / hop 20 ms / 2° 격자 / 300–4,000 Hz가 현재 기
 `--purpose '분석 목적'`을 지정하면 입력 데이터 ID·버전·경로·해시와 분석일·작업·목적이 결과 기록에 남습니다.
 검토 후 폴더를 `results/realworld/<site>/<분석일>_<작업>_<목적>/`에 옮기고,
 그 안의 README에 입력 데이터 링크·설정·해석·재현 명령을 적습니다. 분석일은 폴더 정리일과 구별합니다.
+
+## 주파수 대역을 바꿔 score map 비교하기
+
+`analyze-recorded-dataset --band-hz LOW_HZ HIGH_HZ`는 지정한 대역 하나만 계산합니다.
+생략하면 기존 300–4,000 / 300–1,000 / 1,000–2,000 / 2,000–4,000 Hz 네 대역을 계산합니다.
+제한하는 것은 PRA SRP-PHAT에 합산할 FFT 주파수 bin입니다. 원본 WAV는 수정하지 않습니다.
+음원 정렬·활성 프레임 선택은 300–4,000 Hz 기준을 유지하므로 대역별로 같은 시점을 비교합니다.
+
+```sh
+.venv/bin/bearing analyze-recorded-dataset \
+  --dataset data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16 \
+  --band-hz 300 2000 \
+  --compare-analysis-run results/realworld/kaist-e3-cs-2nd-room0/2026-10-24_srp-phat_distance-obstacle-comparison \
+  --purpose 'Compare 300-2000 Hz with 300-4000 Hz on identical recorded frames' \
+  --output outputs/realworld-band-analysis/2026-10-27_kaist-room0_srp-phat_300-2000Hz_run01
+```
+
+`--compare-analysis-run`을 지정하면 입력 데이터·프레임 시각·각도 격자·활성 마스크가 같은 저장 결과와 비교합니다.
+출력은 `recorded_conditions/<조건>/300-2000Hz/`, `figures/srp_phat_azimuth_score_maps.png`,
+좌우 비교 그림 `figures/srp_phat_frequency_band_comparison.png`입니다.
+그림은 프레임 내 최솟값·최댓값으로 0–1 정규화하며, 색은 확률·신뢰도·절대 에너지를 뜻하지 않습니다.
+원래 SRP 점수는 각 대역 폴더의 `azimuth_candidate_score_maps.npz`에 보관합니다.

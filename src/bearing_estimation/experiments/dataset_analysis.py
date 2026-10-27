@@ -27,6 +27,18 @@ def configure_parser(parser):
     parser.add_argument("--conditions", nargs="+")
     parser.add_argument("--include-simulations", action="store_true")
     parser.add_argument(
+        "--band-hz",
+        type=float,
+        nargs=2,
+        metavar=("LOW_HZ", "HIGH_HZ"),
+        help="Analyze only this band; default analyzes 300-4000, 300-1000, 1000-2000 and 2000-4000 Hz",
+    )
+    parser.add_argument(
+        "--compare-analysis-run",
+        type=Path,
+        help="Saved run for side-by-side score maps on identical input frames and activity masks",
+    )
+    parser.add_argument(
         "--purpose",
         default="Compare horizontal bearing behavior across recorded placement, distance and obstacle conditions.",
         help="Research question recorded in the summary and analysis manifest",
@@ -69,8 +81,8 @@ def _analyze_case(audio, reference, rate, geometry, scene, output, bands, metada
     np.savez_compressed(output / F["alignment_evidence"], **evidence)
     (output / F["alignment"]).write_text(json.dumps(alignment, indent=2) + "\n")
     summaries = []
-    for name in bands:
-        band = BANDS[name]
+    primary = next(iter(bands))
+    for name, band in bands.items():
         rows, scores, grid = estimate_dataset_band(
             audio, reference, rate, geometry, alignment, band
         )
@@ -85,12 +97,12 @@ def _analyze_case(audio, reference, rate, geometry, scene, output, bands, metada
             alignment_pearson=alignment["pearson"],
         )
         summaries.append(summary)
-        folder = output / band_folder(name)
+        folder = output / band_folder(band)
         folder.mkdir()
         write_csv(folder / F["frames"], rows)
         np.savez_compressed(folder / F["scores"], grid_deg=grid, scores=scores)
         (folder / F["band_summary"]).write_text(json.dumps(summary, indent=2) + "\n")
-        if name == "broadband":
+        if name == primary:
             clip = audio[alignment["first"] : alignment["last"]]
             channel = int(np.argmax(np.mean(clip**2, axis=0)))
             peak = float(np.max(np.abs(clip[:, channel])))
@@ -171,6 +183,19 @@ def run(args):
     if reference.shape[1] != 1:
         raise ValueError("canonical source must be mono")
     reference = reference[:, 0]
+    bands = {"selected": tuple(args.band_hz)} if args.band_hz else BANDS
+    if any(not 0 < low < high < rate / 2 for low, high in bands.values()):
+        raise ValueError("band limits must satisfy 0 < LOW_HZ < HIGH_HZ < Nyquist")
+    comparison = None
+    if args.compare_analysis_run:
+        previous = args.compare_analysis_run / F["summary"]
+        previous_summary = json.loads(previous.read_text())
+        if previous_summary["dataset_manifest_sha256"] != sha256(args.dataset / "dataset.json"):
+            raise ValueError("score-map comparison requires the identical dataset manifest")
+        comparison = dict(
+            analysis_run=str(args.compare_analysis_run),
+            summary_sha256=sha256(previous),
+        )
     geometry, columns, geo = read_channel_geometry(contained(args.dataset, dataset["geometry"]), 16)
     if columns.tolist() != list(range(16)):
         raise ValueError("dataset analysis requires original complete 16-channel USB order")
@@ -209,7 +234,7 @@ def run(args):
             geometry,
             scene,
             args.output / F["conditions"] / condition["id"],
-            BANDS,
+            bands,
             metadata,
         )
         metrics.extend(summaries)
@@ -295,7 +320,7 @@ def run(args):
                 geometry,
                 model_scene,
                 folder / "srp_phat_analysis",
-                ["broadband"],
+                {next(iter(bands)): next(iter(bands.values()))},
                 model_metadata,
             )
             simulation_metrics.extend(rows)
@@ -307,7 +332,9 @@ def run(args):
         write_csv(args.output / F["simulation_metrics"], simulation_metrics)
     summary = dict(
         analysis_date=datetime.now().astimezone().date().isoformat(),
-        analysis_task="srp-phat-distance-obstacle-comparison",
+        analysis_task="srp-phat-frequency-band-comparison"
+        if args.band_hz
+        else "srp-phat-distance-obstacle-comparison",
         analysis_purpose=args.purpose,
         dataset_id=dataset["dataset_id"],
         dataset_version=dataset["version"],
@@ -315,7 +342,8 @@ def run(args):
         dataset_manifest_sha256=sha256(args.dataset / "dataset.json"),
         verification=verification,
         condition_ids=[c["id"] for c in conditions],
-        bands_hz=BANDS,
+        bands_hz=bands,
+        score_map_comparison=comparison,
         model_references=model_keys,
         settings="PRA far-field, 40 ms Hann, 20 ms hop, 2 deg, c=343 m/s; no smoothing",
         scope="One take per condition, shared source-active frames across bands. Central truth user-reported; corner accuracy null, nominal deviations only. No new background recordings. Simulations are ideal UNOBSTRUCTED references, not acrylic obstacle models or matched RT60/transducer/noise.",

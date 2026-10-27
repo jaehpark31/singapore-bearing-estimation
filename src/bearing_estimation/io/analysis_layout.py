@@ -27,10 +27,7 @@ FIGURES = {
 }
 
 
-def band_folder(name):
-    return {
-        "broadband": "300-4000Hz",
-        "low": "300-1000Hz",
-        "mid": "1000-2000Hz",
-        "high": "2000-4000Hz",
-    }[name]
+def band_folder(band_hz):
+    """Name a saved band by its actual frequency limits, in Hz."""
+    low, high = band_hz
+    return f"{low:g}-{high:g}Hz"

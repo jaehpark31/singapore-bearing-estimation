@@ -18,7 +18,7 @@ from bearing_estimation.evaluation.dataset_recording import (
 )
 from bearing_estimation.acoustics.measured import render_measured_room
 from bearing_estimation.geometry.arrays import uma16_v2_mic_numbered
-from bearing_estimation.experiments.dataset_analysis import _analyze_case
+from bearing_estimation.experiments.dataset_analysis import _analyze_case, BANDS
 from bearing_estimation.io.recordings import load_recorded_bearings
 
 
@@ -93,7 +93,7 @@ class RecordedDatasetTests(unittest.TestCase):
             audio, reference, rate, geometry, alignment, (300, 4000)
         )
         narrow, _, _ = estimate_dataset_band(
-            audio, reference, rate, geometry, alignment, (300, 1000)
+            audio, reference, rate, geometry, alignment, (300, 2000)
         )
         self.assertEqual(
             [r["frame_center_s"] for r in broad], [r["frame_center_s"] for r in narrow]
@@ -125,13 +125,37 @@ class RecordedDatasetTests(unittest.TestCase):
             )
             folder = Path(temporary) / "analysis"
             summaries, _ = _analyze_case(
-                audio, reference, rate, geometry, scene, folder, ["broadband", "low"], metadata
+                audio,
+                reference,
+                rate,
+                geometry,
+                scene,
+                folder,
+                {"broadband": BANDS["broadband"], "low": BANDS["low"]},
+                metadata,
             )
             self.assertEqual(len(summaries), 2)
             loaded = load_recorded_bearings(folder / "300-4000Hz")
             self.assertEqual(loaded["display_mask"], "reference_activity")
             self.assertFalse(loaded["power_available"])
             self.assertIsNone(loaded["manifest"]["scene"]["measured_bearing_deg"])
+            selected = Path(temporary) / "selected"
+            _analyze_case(
+                audio,
+                reference,
+                rate,
+                geometry,
+                scene,
+                selected,
+                {"selected": (300, 2000)},
+                metadata,
+            )
+            loaded = load_recorded_bearings(selected / "300-2000Hz")
+            self.assertEqual(loaded["manifest"]["analysis"]["band_hz"], [300, 2000])
+            self.assertFalse((selected / "300-4000Hz").exists())
+            np.testing.assert_array_equal(
+                loaded["estimated_deg"], [r["estimated_deg"] for r in narrow]
+            )
 
 
 if __name__ == "__main__":
