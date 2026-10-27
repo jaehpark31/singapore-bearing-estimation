@@ -73,3 +73,6 @@ PRA SRP-PHAT, Hann 40 ms / hop 20 ms / 2° 격자 / 300–4,000 Hz가 현재 기
 좌우 비교 그림 `figures/srp_phat_frequency_band_comparison.png`입니다.
 그림은 프레임 내 최솟값·최댓값으로 0–1 정규화하며, 색은 확률·신뢰도·절대 에너지를 뜻하지 않습니다.
 원래 SRP 점수는 각 대역 폴더의 `azimuth_candidate_score_maps.npz`에 보관합니다.
+
+300–3,000 Hz도 같은 명령에서 `--band-hz 300 3000`으로 지정하고 새 출력 폴더명을 사용합니다.
+완료한 8조건의 결과는 [300–3,000 Hz 비교 분석](../results/realworld/kaist-e3-cs-2nd-room0/2026-10-27_srp-phat_300-3000Hz_comparison/README.md)에 있습니다.

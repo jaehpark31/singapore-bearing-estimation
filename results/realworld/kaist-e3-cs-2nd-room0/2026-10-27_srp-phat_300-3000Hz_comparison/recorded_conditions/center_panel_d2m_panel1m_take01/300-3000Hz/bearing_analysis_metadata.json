@@ -1,0 +1,396 @@
+{
+  "kind": "dataset_bearing",
+  "schema_version": 1,
+  "label": "Center 2 m + panel",
+  "source_recording": "raw/recordings/center_panel_d2m_panel1m_take01/recording.wav",
+  "source_recording_sha256": "77ff79a8e108fdef9e71282e49a7c2793a15e3c46adef04851fb0e528692872f",
+  "source_recording_base": "dataset_root",
+  "dataset_root": "data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16",
+  "geometry": {
+    "name": "uma16_v2_usb_mapping_near_source_20261020",
+    "xyz_m": [
+      [
+        -0.063,
+        0.021,
+        0.0
+      ],
+      [
+        -0.063,
+        0.063,
+        0.0
+      ],
+      [
+        -0.021,
+        0.021,
+        0.0
+      ],
+      [
+        -0.021,
+        0.063,
+        0.0
+      ],
+      [
+        0.021,
+        0.021,
+        0.0
+      ],
+      [
+        0.021,
+        0.063,
+        0.0
+      ],
+      [
+        0.063,
+        0.021,
+        0.0
+      ],
+      [
+        0.063,
+        0.063,
+        0.0
+      ],
+      [
+        0.063,
+        -0.063,
+        0.0
+      ],
+      [
+        0.063,
+        -0.021,
+        0.0
+      ],
+      [
+        0.021,
+        -0.063,
+        0.0
+      ],
+      [
+        0.021,
+        -0.021,
+        0.0
+      ],
+      [
+        -0.021,
+        -0.063,
+        0.0
+      ],
+      [
+        -0.021,
+        -0.021,
+        0.0
+      ],
+      [
+        -0.063,
+        -0.063,
+        0.0
+      ],
+      [
+        -0.063,
+        -0.021,
+        0.0
+      ]
+    ],
+    "usb_channels_one_based": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "evidence_status": "confirmed",
+    "evidence": "16 independently user-labelled near-source probe positions reviewed numerically and visually. Observed USB n = physical MIC n for all 16. MIC16 explicitly uses a reviewed surviving partial reference segment. Detailed report and raw WAV hashes linked in review.",
+    "description": "42 mm manufacturer physical grid; microphone face up; +x front opposite USB extension, +y left from USB side looking front, +z up.",
+    "units": "m",
+    "verification_scope": "USB-channel-to-physical-MIC correspondence only. Not phase/sensitivity calibration or validated bearing accuracy.",
+    "physical_coordinate_evidence": "manufacturer physical MIC labels; USB correspondence requires calibration",
+    "axis_direction_check": "pending separate fixed known-direction recordings",
+    "review_report": "outputs/hardware_mapping/20261020T113334.488128Z-probe-review/report.json",
+    "review_report_sha256": "21f0267dfe6e7f768843d60d445a2722cfe4f46b0c4e49493d6c8c7ac11ef52d",
+    "review_figures": [
+      "outputs/hardware_mapping/20261020T113334.488128Z-probe-review/channel_matrix.png",
+      "outputs/hardware_mapping/20261020T113334.488128Z-probe-review/alignment_overview.png"
+    ],
+    "review_decision": {
+      "reviewed_by": "Codex numerical and visual review",
+      "accepted_physical_mic_labels": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "top_two_margin_db_min_max": [
+        4.974342108013161,
+        14.235879202858662
+      ],
+      "selected_frame_winners_consistent_all_positions": true,
+      "partial_mic16_accepted_for_channel_identification": true,
+      "partial_mic16_note": "Final reference segment 5.93-8.855 s matches recording 2.24-5.165 s (envelope r=0.972). Full-utterance capture failed; not used as a full-playback evaluation take.",
+      "physical_target_labels": "User placed phone according to labelled layout; not independently observed with camera."
+    },
+    "raw_probes": [
+      {
+        "physical_mic_label": 1,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic01-probe/recording.wav",
+        "wav_sha256": "1562a1b5b04394de1fa8be7d737d25a3231d7e079955bd092e9d9fefacae63b8"
+      },
+      {
+        "physical_mic_label": 2,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic02-probe/recording.wav",
+        "wav_sha256": "d6d560055015e5241ea1ab2267070f3b09074e48ce947a19ac30a5ea67c7dedf"
+      },
+      {
+        "physical_mic_label": 3,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic03-probe/recording.wav",
+        "wav_sha256": "7f01ee81694daa8dd3909c574ac3edb4362fc5c00137eb0cf3e3e21f937838c5"
+      },
+      {
+        "physical_mic_label": 4,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic04-probe/recording.wav",
+        "wav_sha256": "2bc468f66a50560a06e58b842843e08a280c5d88a703a8a739383a43eb9b54bd"
+      },
+      {
+        "physical_mic_label": 5,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic05-probe/recording.wav",
+        "wav_sha256": "80736975f82fc6e654bc5b4a276539020dbe57f501d3b76a263a6f512b98625f"
+      },
+      {
+        "physical_mic_label": 6,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic06-probe/recording.wav",
+        "wav_sha256": "a1ae97fc9851c0f192be72f5f4e9a856bf99398b12fae2bf040dbb85a93ca37b"
+      },
+      {
+        "physical_mic_label": 7,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic07-probe/recording.wav",
+        "wav_sha256": "72ae62c98ca7485e5ce697b7725fc4b2c7b60104923095894eb14def2f2f2dcc"
+      },
+      {
+        "physical_mic_label": 8,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic08-probe/recording.wav",
+        "wav_sha256": "fb572372b5d2c1c280028e80bf76e309b5a2cbf5bcc38fbb83f02dd9070c1c5e"
+      },
+      {
+        "physical_mic_label": 9,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic09-probe/recording.wav",
+        "wav_sha256": "b4a7478a8ae491b5f3780fedb773b327ebf2b073a0b90f999ffddfd81f6f6eec"
+      },
+      {
+        "physical_mic_label": 10,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic010-probe/recording.wav",
+        "wav_sha256": "b6808ebb132be57d7b002e594a19db75ffba2b4fb0896d4cb570d6206551395d"
+      },
+      {
+        "physical_mic_label": 11,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic11-probe/recording.wav",
+        "wav_sha256": "41d6800bf08f28216726e1f78bb89a3a9256f0529e93580e84006913029a1f9e"
+      },
+      {
+        "physical_mic_label": 12,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic12-probe/recording.wav",
+        "wav_sha256": "ca994357e25ea81824b1c56c43d8d6843d5d8f0ae380e84877229dacdb3dfc00"
+      },
+      {
+        "physical_mic_label": 13,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic13-probe/recording.wav",
+        "wav_sha256": "1de6cda1c02a9eccf7ed9f216e6fd2c84562c9c32084f72516fdc17e2699d263"
+      },
+      {
+        "physical_mic_label": 14,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic14-probe/recording.wav",
+        "wav_sha256": "4615c632ad1dc7e3e15a9eb40198027e7368296f1e0ad1b90f814d83040c293a"
+      },
+      {
+        "physical_mic_label": 15,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic15-probe/recording.wav",
+        "wav_sha256": "c145b03d5d8d0780e9af51d2eaa023f06d0bda48d0086f1c738648e61afb2823"
+      },
+      {
+        "physical_mic_label": 16,
+        "wav": "outputs/hardware_mapping/20261020T103246.727051Z-channel-map-plan/mic16-probe/recording.wav",
+        "wav_sha256": "e21e2cb37c57d8f9b959ce20f8f885f9b5264c17ed0de7059ea424218e635572"
+      }
+    ],
+    "excluded_old_handheld_take_ids": [
+      "20261020T071332.501713Z",
+      "20261020T072922.565089Z"
+    ]
+  },
+  "analysis": {
+    "method": "pra",
+    "sample_rate_hz": 48000,
+    "frame_samples": 1920,
+    "hop_samples": 960,
+    "grid_deg": 2,
+    "band_hz": [
+      300.0,
+      3000.0
+    ],
+    "speed_of_sound_m_s": 343,
+    "interval_s": [
+      2.41,
+      10.047333333333333
+    ],
+    "reference_interval_s": [
+      2,
+      9.637333333333334
+    ],
+    "reference_activity_db_below_peak": 20,
+    "activity_band_hz": [
+      300,
+      4000
+    ],
+    "temporal_average_maps": 1,
+    "energy_gate_db": null,
+    "background_band_power": null,
+    "frame_time": "window centre",
+    "window": "Hann",
+    "mode": "far",
+    "source_count": 1,
+    "alignment_pearson": 0.8567267564525505,
+    "alignment_note": "10 ms envelope candidate; r>=0.65 is a review heuristic, not confidence",
+    "output_dimension": "horizontal azimuth only"
+  },
+  "summary": {
+    "frames": 380,
+    "active_frames": 218,
+    "alignment_valid": true,
+    "measured_truth_deg": 0.0,
+    "nominal_direction_deg": 0,
+    "active_circular_mean_deg": 329.1440789880752,
+    "active_circular_std_deg": 36.4772755351136,
+    "active_circular_variance": 0.18344474399083177,
+    "adjacent_change_median_deg": 14.0,
+    "adjacent_change_p95_deg": 116.0,
+    "adjacent_jump_over_15deg_fraction": 0.47641509433962265,
+    "nominal_deviation_mae_deg": 42.37614678899082,
+    "nominal_deviation_p95_deg": 64.29999999999995,
+    "nominal_deviation_over_15deg_fraction": 0.8486238532110092,
+    "measured_mae_deg": 42.37614678899082,
+    "measured_p95_deg": 64.29999999999995,
+    "measured_failure_over_15deg_fraction": 0.8486238532110092,
+    "case_id": "center_panel_d2m_panel1m_take01",
+    "band": "selected",
+    "band_low_hz": 300.0,
+    "band_high_hz": 3000.0,
+    "alignment_pearson": 0.8567267564525505
+  },
+  "scene": {
+    "measured_bearing_deg": 0.0,
+    "approximate_distance_m": 2.0,
+    "source_position_local_m": [
+      2.0,
+      1.2246467991473532e-16,
+      0.0
+    ],
+    "room_corners_local_m": [
+      [
+        -3.5,
+        1.6749999999999998,
+        -0.45
+      ],
+      [
+        -3.5,
+        -1.6750000000000003,
+        -0.45
+      ],
+      [
+        3.5,
+        1.6750000000000003,
+        -0.45
+      ],
+      [
+        3.5,
+        -1.6749999999999998,
+        -0.45
+      ],
+      [
+        -3.5,
+        1.6749999999999998,
+        2.05
+      ],
+      [
+        -3.5,
+        -1.6750000000000003,
+        2.05
+      ],
+      [
+        3.5,
+        1.6750000000000003,
+        2.05
+      ],
+      [
+        3.5,
+        -1.6749999999999998,
+        2.05
+      ]
+    ],
+    "placement_description": "Center 2 m + panel",
+    "placement_evidence": "User-reported room/array/source coordinates; nominal fixed front; uncertainty unquantified",
+    "uncertainty": "User-reported placement; uncertainty unquantified; corner room coordinates derived",
+    "source_label": "iPhone 16",
+    "obstacle": {
+      "material": "acrylic",
+      "width_m": 1.8,
+      "height_m": 1.0,
+      "thickness_m": null,
+      "floor_standing": true,
+      "distance_from_array_m": 1.0,
+      "distance_from_source_m": 1.0,
+      "orientation": "perpendicular to microphone-source line",
+      "pose_status": "user_reported; not independently observed"
+    },
+    "obstacle_polygon_local_m": [
+      [
+        1.0,
+        -0.9,
+        -0.45
+      ],
+      [
+        1.0,
+        0.9,
+        -0.45
+      ],
+      [
+        1.0,
+        0.9,
+        0.55
+      ],
+      [
+        1.0,
+        -0.9,
+        0.55
+      ]
+    ],
+    "coordinates": "Local metres; +x array front, +y left, +z up; microphone plane z=0"
+  },
+  "dataset_id": "uma16_room_20261020",
+  "preview": {
+    "file": "normalized_listening_preview.wav",
+    "duration_s": 7.637333333333333,
+    "gain": 530.5048537549408,
+    "usb_channel_one_based": 1
+  },
+  "simulation": null
+}
