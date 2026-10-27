@@ -1,13 +1,12 @@
-"""Versioned local recording datasets, byte-preserving migration and integrity checks."""
+"""Recording dataset import and integrity checks; one copy, no path aliases."""
 
 import json
-import os
 import re
 import shutil
 from pathlib import Path
 
 from .files import sha256
-from .study_publication import verify_identity
+from .integrity import verify_identity
 
 
 def contained(root, relative):
@@ -52,15 +51,10 @@ def verify_recorded_dataset(root, allow_lfs_pointers=False):
 
 
 def curate_recorded_dataset(spec, root, project):
-    """Move source folders intact; leave relative compatibility links at old locations.
-
-    Preflight every source/target before moving anything. A journal is updated after
-    each move, so an interrupted migration can be inspected without losing origins.
-    The spec and expected hashes are recorded before any move.
-    """
+    """Import intact capture folders into a new study, without aliases or moving inputs."""
     project, root = Path(project).resolve(), Path(root).resolve()
-    if not root.is_relative_to(project / "data" / "recorded") or root.exists():
-        raise ValueError("dataset must be a NEW directory under data/recorded/")
+    if not root.is_relative_to(project / "studies") or root.exists():
+        raise ValueError("dataset must be a NEW directory under studies/")
     geometry = contained(project, spec["geometry_source"])
     if not geometry.is_file():
         raise ValueError("confirmed geometry source is missing")
@@ -96,22 +90,9 @@ def curate_recorded_dataset(spec, root, project):
                     )
                 )
     root.mkdir(parents=True)
-    (root / "provenance").mkdir()
-    journal = dict(spec=spec, moves=[], completed=False)
-    journal_path = root / "provenance" / "migration.json"
-
-    def checkpoint():
-        journal_path.write_text(json.dumps(journal, indent=2, ensure_ascii=False) + "\n")
-
-    checkpoint()
-    for group, source, target in zip(spec["imports"], seen_sources, seen_targets):
+    for source, target in zip(seen_sources, seen_targets):
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.move(str(source), str(target))
-        source.symlink_to(os.path.relpath(target, source.parent), target_is_directory=True)
-        journal["moves"].append(
-            dict(old=str(source.relative_to(project)), new=str(target.relative_to(project)))
-        )
-        checkpoint()
+        shutil.copytree(source, target)
     # Small geometry metadata is copied unchanged; old analysis provenance remains valid.
     target_geometry = root / "calibration" / "geometry.json"
     target_geometry.parent.mkdir()
@@ -133,7 +114,4 @@ def curate_recorded_dataset(spec, root, project):
     (root / "checksums.sha256").write_text(
         "".join(f"{item['sha256']}  {item['path']}\n" for item in entries)
     )
-    result = verify_recorded_dataset(root)
-    journal["completed"] = True
-    checkpoint()
-    return result
+    return verify_recorded_dataset(root)

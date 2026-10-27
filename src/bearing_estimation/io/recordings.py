@@ -60,15 +60,29 @@ def load_recorded_bearings(directory: Path):
     from .tables import read_csv
 
     directory = Path(directory)
-    manifest = json.loads((directory / "manifest.json").read_text())
+    from .study_layout import NAMES
+
+    study_format = (directory / NAMES["metadata"]).is_file()
+    names = (
+        NAMES
+        if study_format
+        else dict(
+            metadata="manifest.json",
+            frames="frames.csv",
+            scores="maps.npz",
+            preview="preview_mono.wav",
+        )
+    )
+    paths = {key: directory / names[key] for key in ("metadata", "frames", "scores", "preview")}
+    manifest = json.loads(paths["metadata"].read_text())
     fixed = manifest.get("kind") == "fixed_bearing"
     dataset = manifest.get("kind") == "dataset_bearing"
     if manifest.get("kind") not in {"recorded_bearing", "fixed_bearing", "dataset_bearing"}:
         raise ValueError("replay requires a recorded_bearing or fixed_bearing result directory")
-    rows = read_csv(directory / "frames.csv")
+    rows = read_csv(paths["frames"])
     if not rows:
         raise ValueError("recorded bearing run has no frames")
-    with np.load(directory / "maps.npz", allow_pickle=False) as data:
+    with np.load(paths["scores"], allow_pickle=False) as data:
         grid, scores = data["grid_deg"].copy(), data["scores"].copy()
     times = np.array([float(row["frame_center_s"]) for row in rows])
     angles = np.array([float(row["estimated_deg"]) for row in rows])
@@ -114,6 +128,7 @@ def load_recorded_bearings(directory: Path):
             raise ValueError("dataset truth must be null or a finite azimuth")
     return dict(
         directory=directory,
+        paths=paths,
         manifest=manifest,
         rows=rows,
         grid=grid,

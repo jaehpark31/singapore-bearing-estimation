@@ -43,7 +43,7 @@ the suite root contains a combined `summary.csv`. Maps include a separate array 
 To compare the Mel corridor result:
 
 ```sh
-bearing compare --expected reference_results/mel_scenes/7mic_corridor_opposing_motion/frames.csv --actual outputs/scenes/corridor-001/7mic_corridor_opposing_motion/frames.csv
+bearing compare --expected reference_results/simulation/mel_scenes/7mic_corridor_opposing_motion/frames.csv --actual outputs/scenes/corridor-001/7mic_corridor_opposing_motion/frames.csv
 ```
 
 The [full reproduction command](../reproduction.md) compares all cases against their reference tables.

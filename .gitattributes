@@ -5,10 +5,10 @@ docs/hardware/official/** -text
 *.py text eol=lf
 *.md text eol=lf
 *.yml text eol=lf
-data/recorded/** -text whitespace=cr-at-eol
-data/recorded/**/raw/**/*.wav filter=lfs diff=lfs merge=lfs -text
-data/recorded/**/raw/**/*.flac filter=lfs diff=lfs merge=lfs -text
-data/recorded/**/raw/**/*.webm filter=lfs diff=lfs merge=lfs -text
-data/recorded/**/raw/stimuli/**/*.info.json filter=lfs diff=lfs merge=lfs -text
-reference_results/realworld/**/*.wav filter=lfs diff=lfs merge=lfs -text
-reference_results/realworld/**/*.npz filter=lfs diff=lfs merge=lfs -text
+studies/** -text whitespace=cr-at-eol
+studies/**/dataset/raw/**/*.wav filter=lfs diff=lfs merge=lfs -text
+studies/**/dataset/raw/**/*.flac filter=lfs diff=lfs merge=lfs -text
+studies/**/dataset/raw/**/*.webm filter=lfs diff=lfs merge=lfs -text
+studies/**/dataset/raw/stimuli/**/*.info.json filter=lfs diff=lfs merge=lfs -text
+studies/**/analysis/**/*.wav filter=lfs diff=lfs merge=lfs -text
+studies/**/analysis/**/*.npz filter=lfs diff=lfs merge=lfs -text

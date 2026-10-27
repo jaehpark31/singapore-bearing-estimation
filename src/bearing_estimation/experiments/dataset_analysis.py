@@ -1,7 +1,6 @@
 """Analyze a verified recording dataset with common settings and explicit pose evidence."""
 
 import json
-from importlib.resources import files
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -17,6 +16,7 @@ from bearing_estimation.io.files import sha256
 from bearing_estimation.io.recorded_dataset import contained, verify_recorded_dataset
 from bearing_estimation.io.recordings import read_recording, read_channel_geometry
 from bearing_estimation.io.tables import write_csv
+from bearing_estimation.io.study_layout import NAMES as F, band_folder
 
 BANDS = {"broadband": (300, 4000), "low": (300, 1000), "mid": (1000, 2000), "high": (2000, 4000)}
 
@@ -60,8 +60,8 @@ def _scene(condition, geometry, room_m):
 def _analyze_case(audio, reference, rate, geometry, scene, output, bands, metadata):
     alignment, evidence = align_source(audio, reference, rate, metadata["reference_interval_s"])
     output.mkdir(parents=True)
-    np.savez_compressed(output / "alignment.npz", **evidence)
-    (output / "alignment.json").write_text(json.dumps(alignment, indent=2) + "\n")
+    np.savez_compressed(output / F["alignment_evidence"], **evidence)
+    (output / F["alignment"]).write_text(json.dumps(alignment, indent=2) + "\n")
     summaries = []
     for name in bands:
         band = BANDS[name]
@@ -79,17 +79,17 @@ def _analyze_case(audio, reference, rate, geometry, scene, output, bands, metada
             alignment_pearson=alignment["pearson"],
         )
         summaries.append(summary)
-        folder = output / name
+        folder = output / band_folder(name)
         folder.mkdir()
-        write_csv(folder / "frames.csv", rows)
-        np.savez_compressed(folder / "maps.npz", grid_deg=grid, scores=scores)
-        (folder / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+        write_csv(folder / F["frames"], rows)
+        np.savez_compressed(folder / F["scores"], grid_deg=grid, scores=scores)
+        (folder / F["band_summary"]).write_text(json.dumps(summary, indent=2) + "\n")
         if name == "broadband":
             clip = audio[alignment["first"] : alignment["last"]]
             channel = int(np.argmax(np.mean(clip**2, axis=0)))
             peak = float(np.max(np.abs(clip[:, channel])))
             gain = 0.8 / peak if peak else 1
-            sf.write(folder / "preview_mono.wav", clip[:, channel] * gain, rate, subtype="PCM_16")
+            sf.write(folder / F["preview"], clip[:, channel] * gain, rate, subtype="PCM_16")
             f, psd = signal_spectrum(clip, rate)
             observed = relative_gcc_delays(audio, rate, geometry, rows, round(0.04 * rate))
             # Expected direct-path delays are a separate diagnostic, never used for peak selection.
@@ -97,7 +97,7 @@ def _analyze_case(audio, reference, rate, geometry, scene, output, bands, metada
             distances = np.linalg.norm(geometry.xyz_m - source_local, axis=1)
             expected = (distances - distances[0]) / 343 * rate
             np.savez_compressed(
-                output / "signal.npz",
+                output / F["signal"],
                 frequencies_hz=f,
                 psd=psd,
                 observed_relative_delay_samples=observed,
@@ -132,17 +132,22 @@ def _analyze_case(audio, reference, rate, geometry, scene, output, bands, metada
                 label=metadata["label"],
                 source_recording=metadata["source_recording"],
                 source_recording_sha256=metadata["source_recording_sha256"],
+                source_recording_base=metadata.get("source_recording_base", "project_root"),
+                dataset_root=metadata.get("dataset_root"),
                 geometry=metadata["geometry"],
                 analysis=analysis,
                 summary=summary,
                 scene=scene,
                 dataset_id=metadata["dataset_id"],
                 preview=dict(
-                    duration_s=len(clip) / rate, gain=gain, usb_channel_one_based=channel + 1
+                    file=F["preview"],
+                    duration_s=len(clip) / rate,
+                    gain=gain,
+                    usb_channel_one_based=channel + 1,
                 ),
                 simulation=metadata.get("simulation"),
             )
-            (folder / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+            (folder / F["metadata"]).write_text(json.dumps(manifest, indent=2) + "\n")
     return summaries, alignment
 
 
@@ -183,7 +188,9 @@ def run(args):
         metadata = dict(
             case_id=condition["id"],
             label=condition["label"],
-            source_recording=str(path),
+            source_recording=condition["wav"],
+            source_recording_base="dataset_root",
+            dataset_root=str(args.dataset),
             source_recording_sha256=sha256(path),
             geometry=geo,
             dataset_id=dataset["dataset_id"],
@@ -195,7 +202,7 @@ def run(args):
             rate,
             geometry,
             scene,
-            args.output / "conditions" / condition["id"],
+            args.output / F["conditions"] / condition["id"],
             BANDS,
             metadata,
         )
@@ -246,11 +253,13 @@ def run(args):
                 absorption,
                 order,
             )
-            folder = args.output / "simulations" / case_id
+            folder = args.output / F["simulations"] / case_id
             folder.mkdir(parents=True)
-            sf.write(folder / "recording.wav", simulated, rate, subtype="FLOAT")
+            sf.write(
+                folder / "ideal_unobstructed_16ch_48khz_float.wav", simulated, rate, subtype="FLOAT"
+            )
             # Analyze the exact serialized simulation used as numerical evidence.
-            simulated, _ = read_recording(folder / "recording.wav")
+            simulated, _ = read_recording(folder / "ideal_unobstructed_16ch_48khz_float.wav")
             simulation = dict(
                 pose=pose,
                 obstacle_modeled=False,
@@ -260,8 +269,11 @@ def run(args):
                 metadata,
                 case_id=case_id,
                 label=case_id,
-                source_recording=str(folder / "recording.wav"),
-                source_recording_sha256=sha256(folder / "recording.wav"),
+                source_recording=str(
+                    (folder / "ideal_unobstructed_16ch_48khz_float.wav").relative_to(args.output)
+                ),
+                source_recording_base="analysis_root",
+                source_recording_sha256=sha256(folder / "ideal_unobstructed_16ch_48khz_float.wav"),
                 simulation=simulation,
             )
             model_scene = dict(
@@ -276,20 +288,21 @@ def run(args):
                 rate,
                 geometry,
                 model_scene,
-                folder / "analysis",
+                folder / "srp_phat_analysis",
                 ["broadband"],
                 model_metadata,
             )
             simulation_metrics.extend(rows)
             model_keys[key].append(case_id)
             print("Reference model:", case_id, flush=True)
-    write_csv(args.output / "metrics.csv", metrics)
-    write_csv(args.output / "acquisition.csv", inspections)
+    write_csv(args.output / F["metrics"], metrics)
+    write_csv(args.output / F["acquisition"], inspections)
     if simulation_metrics:
-        write_csv(args.output / "simulation_metrics.csv", simulation_metrics)
+        write_csv(args.output / F["simulation_metrics"], simulation_metrics)
     summary = dict(
         dataset_id=dataset["dataset_id"],
         dataset_version=dataset["version"],
+        dataset_root=str(args.dataset),
         dataset_manifest_sha256=sha256(args.dataset / "dataset.json"),
         verification=verification,
         condition_ids=[c["id"] for c in conditions],
@@ -301,16 +314,9 @@ def run(args):
         acquisition=inspections,
         simulation_metrics=simulation_metrics,
     )
-    (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (args.output / F["summary"]).write_text(json.dumps(summary, indent=2) + "\n")
     from bearing_estimation.visualization.dataset_analysis import plot_dataset, write_dataset_replay
 
     plot_dataset(args.output, conditions, dataset)
     write_dataset_replay(args.output, conditions)
-    template = files("bearing_estimation.visualization").joinpath("hardware_replay.html")
-    print(
-        "Saved dataset analysis:",
-        args.output,
-        "template bytes:",
-        len(template.read_bytes()),
-        flush=True,
-    )
+    print("Saved dataset analysis:", args.output, flush=True)

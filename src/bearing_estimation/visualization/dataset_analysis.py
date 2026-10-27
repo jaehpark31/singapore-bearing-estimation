@@ -9,11 +9,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from bearing_estimation.io.recordings import load_recorded_bearings
 from bearing_estimation.io.tables import read_csv
+from bearing_estimation.io.study_layout import NAMES as F, FIGURES, band_folder
 from bearing_estimation.visualization.hardware_replay import replay_payload
 
 
 def plot_dataset(output, conditions, dataset, figure_directory=None):
-    destination = figure_directory or output
+    destination = figure_directory or output / "figures"
     destination.mkdir(parents=True, exist_ok=True)
     fig, axes = plt.subplots(4, 2, figsize=(14, 13), constrained_layout=True)
     fig_maps, map_axes = plt.subplots(4, 2, figsize=(14, 13), constrained_layout=True)
@@ -21,8 +22,8 @@ def plot_dataset(output, conditions, dataset, figure_directory=None):
     spectra, delays = plt.subplots(1, 2, figsize=(15, 5), constrained_layout=True)
     band_means, band_spreads = [], []
     for index, c in enumerate(conditions):
-        folder = output / "conditions" / c["id"]
-        rows = read_csv(folder / "broadband" / "frames.csv")
+        folder = output / F["conditions"] / c["id"]
+        rows = read_csv(folder / band_folder("broadband") / F["frames"])
         times = np.array([float(r["source_center_s"]) for r in rows])
         angles = (np.array([float(r["estimated_deg"]) for r in rows]) + 180) % 360 - 180
         active = np.array([r["reference_active"] == "True" for r in rows])
@@ -38,7 +39,7 @@ def plot_dataset(output, conditions, dataset, figure_directory=None):
             ylabel="Azimuth vs nominal front (deg)",
             xlabel="Canonical source time (s)",
         )
-        with np.load(folder / "broadband" / "maps.npz") as data:
+        with np.load(folder / band_folder("broadband") / F["scores"]) as data:
             grid = (data["grid_deg"] + 180) % 360 - 180
             scores = data["scores"]
         order = np.argsort(grid)
@@ -55,8 +56,8 @@ def plot_dataset(output, conditions, dataset, figure_directory=None):
             ylabel="Candidate azimuth (deg)",
             ylim=(-180, 180),
         )
-        alignment = json.loads((folder / "alignment.json").read_text())
-        with np.load(folder / "alignment.npz") as data:
+        alignment = json.loads((folder / F["alignment"]).read_text())
+        with np.load(folder / F["alignment_evidence"]) as data:
             t, env = data["envelope_time_s"], data["recorded_band_envelope"]
             ref = data["reference_band_envelope"]
             ax = align_axes.flat[index]
@@ -83,7 +84,7 @@ def plot_dataset(output, conditions, dataset, figure_directory=None):
                 ylabel="Envelope / own peak",
                 ylim=(0, 1.1),
             )
-        with np.load(folder / "signal.npz") as data:
+        with np.load(folder / F["signal"]) as data:
             f, psd = data["frequencies_hz"], data["psd"].mean(axis=1)
             band = (f >= 300) & (f <= 4000)
             shape = 10 * np.log10(
@@ -98,7 +99,7 @@ def plot_dataset(output, conditions, dataset, figure_directory=None):
                 lw=0.8,
             )
         summaries = [
-            json.loads((folder / name / "summary.json").read_text())
+            json.loads((folder / band_folder(name) / F["band_summary"]).read_text())
             for name in ("broadband", "low", "mid", "high")
         ]
         band_means.append([s["nominal_deviation_mae_deg"] for s in summaries])
@@ -110,16 +111,16 @@ def plot_dataset(output, conditions, dataset, figure_directory=None):
     for ax in align_axes.flat[len(conditions) :]:
         ax.set_visible(False)
     fig.suptitle("Raw PRA, 300-4000 Hz | no smoothing | corner: NOMINAL front, not exact truth")
-    fig.savefig(destination / "bearing_overview.png", dpi=150)
+    fig.savefig(destination / FIGURES["tracks"], dpi=150)
     plt.close(fig)
     fig_maps.suptitle("SRP score maps / frame range (not probability) | source-active display")
-    fig_maps.savefig(destination / "srp_maps.png", dpi=150)
+    fig_maps.savefig(destination / FIGURES["maps"], dpi=150)
     plt.close(fig_maps)
     fig_align.suptitle(
         "Alignment review | 10 ms RMS envelopes | independently peak-normalized for display"
     )
     align_axes.flat[0].legend(fontsize=7)
-    fig_align.savefig(destination / "alignment_review.png", dpi=150)
+    fig_align.savefig(destination / FIGURES["alignment"], dpi=150)
     plt.close(fig_align)
     delays[0].set(
         xlim=(200, 5000),
@@ -135,7 +136,7 @@ def plot_dataset(output, conditions, dataset, figure_directory=None):
     )
     for ax in delays:
         ax.legend(ncol=2, fontsize=8)
-    spectra.savefig(destination / "signal_diagnostics.png", dpi=150)
+    spectra.savefig(destination / FIGURES["signal"], dpi=150)
     plt.close(spectra)
     heat, axs = plt.subplots(1, 2, figsize=(12, 6), constrained_layout=True)
     for ax, matrix, label in zip(
@@ -171,17 +172,19 @@ def plot_dataset(output, conditions, dataset, figure_directory=None):
     heat.suptitle(
         "Exploratory subbands | SAME broadband alignment and source-active frames | one take each"
     )
-    heat.savefig(destination / "frequency_bands.png", dpi=150)
+    heat.savefig(destination / FIGURES["bands"], dpi=150)
     plt.close(heat)
 
 
 def write_dataset_replay(output, conditions):
     payload = [
-        replay_payload(load_recorded_bearings(output / "conditions" / c["id"] / "broadband"))
+        replay_payload(
+            load_recorded_bearings(output / F["conditions"] / c["id"] / band_folder("broadband"))
+        )
         for c in conditions
     ]
     template = (
         files("bearing_estimation.visualization").joinpath("hardware_replay.html").read_text()
     )
     data = json.dumps(payload, ensure_ascii=False).replace("<", "\\u003c")
-    (output / "replay.html").write_text(template.replace("__RUN_DATA_JSON__", data))
+    (output / F["replay"]).write_text(template.replace("__RUN_DATA_JSON__", data))

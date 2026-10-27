@@ -1,0 +1,49 @@
+# 실측 작업
+
+현재 배치·수집 자료·수치 결과는 [실험 README](../studies/kaist-e3-cs-2nd-room0/2026-10-20/README.md)에 있습니다.
+이 문서는 **새 녹음을 만들 때 필요한 절차**만 다룹니다.
+
+## 취득
+
+UMA16의 마이크 면을 위로 수평 고정합니다. 정면은 USB 연결부 반대쪽이고,
+배열 로컬 +x가 정면, +y가 왼쪽, +z가 위입니다. 방 좌표·배열 중심과 yaw·스피커 구멍 위치를 m/°로 기록합니다.
+거리만으로 각도를 보정하거나 추정값에 맞춰 정답을 바꾸지 않습니다.
+
+```sh
+.venv/bin/python scripts/record_microphone.py --list
+.venv/bin/python scripts/record_microphone.py \
+  --device UMA16 --channels 16 --rate 48000 --seconds 15 \
+  --countdown 5 --wait-for-enter --playback \
+  --output outputs/recordings/2026-10-27_kaist-e3-cs-2nd-room0_corner-open-2m_take02
+```
+
+Enter → 5초 카운트다운 → **녹음 시작 표시 후 음원을 한 번 재생**합니다.
+출력은 원래 USB 채널 순서의 `recording.wav`, 당시 설정·레벨의 `report.json`,
+정규화 청취본, 자동 파형입니다. 수치 입력은 원본 WAV입니다.
+같은 폴더를 재사용하지 않습니다. `--background`는 별도 배경만 취득할 때 선택합니다.
+기존 실험의 추가 배경은 수집하지 않았으므로 새로 측정한 것으로 표시하지 않습니다.
+
+## 기록과 데이터셋
+
+`studies/<site>/<capture-date>/dataset/dataset.json`을 기준으로 음원 선택·단위·조건·원본 SHA-256을 관리합니다.
+반복 취득은 새 take ID를 쓰고, 기존 원본을 덮어쓰지 않습니다.
+채널 대응은 확인한 `calibration/geometry.json`을 재사용하며 같은 장치·펌웨어·원본 채널 경로의
+단순 USB 재연결마다 16개를 다시 검사하지 않습니다. 배열의 이동·회전은 방 안 pose에 기록합니다.
+
+초기 채널 대응은 각 물리 마이크에 가까이 놓은 음원으로 독립 확인했습니다.
+이는 감도·위상 교정과 구별합니다. 근거와 원본은 현재 study의 `dataset/calibration/`, `raw/channel_probes/`에 있습니다.
+측정하지 않은 값은 null로 두며, 대략적인 구석 각도와 handheld take를 정확도 정답으로 쓰지 않습니다.
+
+## 분석과 보관
+
+PRA SRP-PHAT, Hann 40 ms / hop 20 ms / 2° 격자 / 300–4,000 Hz가 현재 기본값입니다.
+수평 방위각만 계산하며 결과 시각은 프레임 중심입니다. 별도 선택 없이 시간 평활화를 적용하지 않습니다.
+`baseline`은 기존 custom 구현을 명시적으로 선택하는 이름입니다.
+
+`analyze-recorded-dataset`은 원본과 확인된 기하를 사용하고 원본 음원의 거친 정렬·활성 표시는
+오프라인 평가에만 씁니다. 위치·정답 각도는 추정기에 입력하지 않습니다.
+`plot-recorded-dataset`과 `replay-recordings`는 저장 결과를 읽어 추정을 재계산하지 않습니다.
+모든 재현 명령은 [현재 실험 README](../studies/kaist-e3-cs-2nd-room0/2026-10-20/README.md)에 있습니다.
+
+새 결과도 study에 저장된 결과와 **같은 폴더·파일 형식**입니다. 검토 후 폴더를 study의 `analysis/`에 옮기면 됩니다.
+GitHub와 로컬이 같은 경로를 사용하며 배포용 변환·심볼릭 링크는 만들지 않습니다.

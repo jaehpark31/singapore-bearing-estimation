@@ -23,7 +23,7 @@ Open `outputs/static/smoke-figures-001/summary.png`.
 
 ```sh
 bearing static --conditions configs/conditions_pilot.json --speech-glob 'data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac' --uma8-radius-mm 30 36 42 --output outputs/static/run-001
-bearing compare --expected reference_results/static/frames.csv --actual outputs/static/run-001/frames.csv
+bearing compare --expected reference_results/simulation/static/frames.csv --actual outputs/static/run-001/frames.csv
 bearing plot --run outputs/static/run-001 --kind summary --output outputs/static/figures-001
 ```
 
@@ -34,9 +34,9 @@ Use all 24 utterances; `--one-per-parent` selects only 8.
 
 ```sh
 bearing static --conditions configs/conditions_geometry_sensitivity.json --speech-glob 'data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac' --uma8-radius-mm 30 36 42 --uma8-angular-jitter-deg 0 5 10 --output outputs/geometry/sensitivity-001
-bearing compare --expected reference_results/geometry_sensitivity/frames.csv --actual outputs/geometry/sensitivity-001/frames.csv
+bearing compare --expected reference_results/simulation/geometry_sensitivity/frames.csv --actual outputs/geometry/sensitivity-001/frames.csv
 bearing static --conditions configs/conditions_geometry_sensitivity.json --speech-glob 'data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac' --uma8-radius-mm 30 36 42 --uma8-angular-jitter-deg 0 5 10 --estimator-use-nominal-ring --output outputs/geometry/mismatch-001
-bearing compare --expected reference_results/geometry_mismatch/frames.csv --actual outputs/geometry/mismatch-001/frames.csv
+bearing compare --expected reference_results/simulation/geometry_mismatch/frames.csv --actual outputs/geometry/mismatch-001/frames.csv
 ```
 
 Expect 9,600 rows per run. Sensitivity uses the perturbed coordinates for rendering and estimation.

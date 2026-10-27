@@ -23,7 +23,7 @@ Open `outputs/dynamic/map-001/time-map.png`. The figure selects one array/series
 
 ```sh
 bearing dynamic --conditions configs/conditions_dynamic.json --speech-glob 'data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac' --max-speakers 8 --rir-update-ms-override 25 --output outputs/dynamic/run-001
-bearing compare --expected reference_results/dynamic/frames.csv --actual outputs/dynamic/run-001/frames.csv
+bearing compare --expected reference_results/simulation/dynamic/frames.csv --actual outputs/dynamic/run-001/frames.csv
 ```
 
 Expect 11,920 rows. Read `condition_table.csv`, `scene_summary.csv`, `frames.csv`, `maps.npz`
@@ -33,7 +33,7 @@ and the manifests. Plot full runs with the same `plot --kind time-map` command a
 
 ```sh
 bearing dynamic --conditions configs/conditions_dynamic_diversity.json --speech-glob 'data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac' --max-speakers 8 --rir-update-ms-override 25 --output outputs/dynamic/diversity-001
-bearing compare --expected reference_results/dynamic_diversity/frames.csv --actual outputs/dynamic/diversity-001/frames.csv
+bearing compare --expected reference_results/simulation/dynamic_diversity/frames.csv --actual outputs/dynamic/diversity-001/frames.csv
 ```
 
 Expect 38,144 rows from 16 room/path/noise conditions, 8 speakers and 2 arrays.
@@ -46,7 +46,7 @@ Run the two clean conditions with two speakers. For 50 ms:
 
 ```sh
 bearing dynamic --conditions configs/conditions_dynamic.json --speech-glob 'data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac' --max-speakers 2 --condition-name B1_cart_clean_scripted_motion --condition-name B2_stationary_Go1_clean_height_proxy --rir-update-ms-override 50 --output outputs/dynamic/convergence-50ms-001
-bearing compare --expected reference_results/rir_interval/50ms/frames.csv --actual outputs/dynamic/convergence-50ms-001/frames.csv
+bearing compare --expected reference_results/simulation/rir_interval/50ms/frames.csv --actual outputs/dynamic/convergence-50ms-001/frames.csv
 ```
 
 Expect 1,192 rows. Replace 50 consistently with 100 or 25 to reproduce the other intervals.

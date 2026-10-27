@@ -23,7 +23,7 @@ from bearing_estimation.io.recordings import load_recorded_bearings
 
 
 class RecordedDatasetTests(unittest.TestCase):
-    def test_migration_retains_bytes_legacy_access_and_detects_tampering(self):
+    def test_import_keeps_originals_without_links_and_detects_tampering(self):
         with tempfile.TemporaryDirectory() as temporary:
             project = Path(temporary)
             source = project / "outputs" / "take"
@@ -43,15 +43,13 @@ class RecordedDatasetTests(unittest.TestCase):
                     )
                 ],
             )
-            root = project / "data" / "recorded" / "test" / "v1"
+            root = project / "studies" / "test" / "dataset"
             result = curate_recorded_dataset(spec, root, project)
             self.assertEqual(result["integrity"], "passed")
-            self.assertTrue(source.is_symlink())
+            self.assertFalse(source.is_symlink())
             self.assertEqual((source / "recording.wav").read_bytes(), wav)
             self.assertEqual((root / "raw/take/recording.wav").read_bytes(), wav)
-            self.assertTrue(
-                json.loads((root / "provenance/migration.json").read_text())["completed"]
-            )
+
             (root / "raw/take/recording.wav").write_bytes(b"changed recording samples")
             with self.assertRaisesRegex(ValueError, "mismatch|size-changed"):
                 verify_recorded_dataset(root)
@@ -62,7 +60,7 @@ class RecordedDatasetTests(unittest.TestCase):
             source = project / "outputs/take"
             source.mkdir(parents=True)
             (source / "recording.wav").write_bytes(b"audio")
-            root = project / "data/recorded/test/v1"
+            root = project / "studies/test/dataset"
             with self.assertRaisesRegex(ValueError, "geometry"):
                 curate_recorded_dataset(dict(geometry_source="missing.json"), root, project)
             self.assertFalse(source.is_symlink())
@@ -130,7 +128,7 @@ class RecordedDatasetTests(unittest.TestCase):
                 audio, reference, rate, geometry, scene, folder, ["broadband", "low"], metadata
             )
             self.assertEqual(len(summaries), 2)
-            loaded = load_recorded_bearings(folder / "broadband")
+            loaded = load_recorded_bearings(folder / "300-4000Hz")
             self.assertEqual(loaded["display_mask"], "reference_activity")
             self.assertFalse(loaded["power_available"])
             self.assertIsNone(loaded["manifest"]["scene"]["measured_bearing_deg"])

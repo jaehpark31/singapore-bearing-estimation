@@ -23,7 +23,7 @@ def configure_parser(parser):
 
 def replay_payload(series):
     manifest = series["manifest"]
-    preview = series["directory"] / "preview_mono.wav"
+    preview = series["paths"]["preview"]
     return dict(
         label=(
             "실측 녹음"
@@ -103,9 +103,11 @@ def plot_tracks(series_list, output):
     for column, series in enumerate(series_list):
         manifest = series["manifest"]
         times, angles, gate = series["time_s"], series["estimated_deg"], series["energy_gate"]
-        fixed = manifest.get("kind") == "fixed_bearing"
-        if fixed:
+        fixed = manifest["scene"].get("measured_bearing_deg") is not None
+        reference_active = series.get("display_mask") == "reference_activity"
+        if reference_active:
             times = np.array([float(row["source_center_s"]) for row in series["rows"]])
+        if fixed:
             angles = (angles - manifest["scene"]["measured_bearing_deg"] + 180) % 360 - 180
         axes[0, column].plot(times, break_wrap(angles), color="#b3b3b3", linewidth=0.6)
         axes[0, column].scatter(
@@ -113,7 +115,7 @@ def plot_tracks(series_list, output):
             angles[gate],
             s=9,
             color="#775EAF",
-            label="PRA; reference-active frames" if fixed else "PRA; energy gate passed",
+            label="PRA; reference-active frames" if reference_active else "PRA; energy gate passed",
         )
         label = manifest["label"]
         if not label.isascii() and cjk_font is None:
@@ -144,20 +146,16 @@ def plot_tracks(series_list, output):
         )
         axes[1, column].set(
             xlabel="Canonical source frame-centre time (s)"
-            if fixed
+            if reference_active
             else "Recording frame-centre time (s)",
             ylabel="Candidate relative to reported truth (deg)"
             if fixed
             else "Candidate azimuth (deg)",
             title="SRP map / frame range; reference-active display"
-            if fixed
+            if reference_active
             else "SRP map / frame range; energy-gated display",
         )
-    fig.suptitle(
-        "PRA SRP-PHAT | Fixed measured-pose pilot | No temporal smoothing | Placement uncertainty unquantified"
-        if all(item["manifest"].get("kind") == "fixed_bearing" for item in series_list)
-        else "PRA SRP-PHAT | Per-recording geometry and placement evidence; unmeasured takes remain qualitative"
-    )
+    fig.suptitle("PRA SRP-PHAT | Saved frames | No temporal smoothing", fontsize=11)
     fig.savefig(output, dpi=160)
     plt.close(fig)
 
@@ -182,12 +180,12 @@ def run(args):
         source_runs=[
             dict(
                 path=str(directory),
-                manifest_sha256=sha256(directory / "manifest.json"),
-                frames_sha256=sha256(directory / "frames.csv"),
-                maps_sha256=sha256(directory / "maps.npz"),
-                preview_sha256=sha256(directory / "preview_mono.wav"),
+                manifest_sha256=sha256(item["paths"]["metadata"]),
+                frames_sha256=sha256(item["paths"]["frames"]),
+                maps_sha256=sha256(item["paths"]["scores"]),
+                preview_sha256=sha256(item["paths"]["preview"]),
             )
-            for directory in args.runs
+            for directory, item in zip(args.runs, series)
         ],
         scope="Saved-frame replay with per-case evidence. Fixed measured-pose cases show reported truth with unquantified placement uncertainty; unmeasured handheld cases remain qualitative and excluded from calibration/accuracy. Embedded normalized mono previews; no external network resources.",
     )

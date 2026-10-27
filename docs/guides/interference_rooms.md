@@ -14,7 +14,7 @@ pose and absorption.
 
 ```sh
 bearing interferer --config configs/interferer_pilot.json --subset-manifest data/fixtures/librispeech_dev_clean_subset/manifest.json --output outputs/interferer/run-001
-bearing compare --expected reference_results/interference/frames.csv --actual outputs/interferer/run-001/frames.csv --fields clean_estimate_deg mixed_estimate_deg clean_target_error_deg mixed_target_error_deg mixed_interferer_error_deg mixed_srp_confidence
+bearing compare --expected reference_results/simulation/interference/frames.csv --actual outputs/interferer/run-001/frames.csv --fields clean_estimate_deg mixed_estimate_deg clean_target_error_deg mixed_target_error_deg mixed_interferer_error_deg mixed_srp_confidence
 bearing plot --run outputs/interferer/run-001 --kind summary --output outputs/interferer/figures-001
 ```
 
@@ -26,7 +26,7 @@ TIR is calibrated over target-active samples; it differs from independent-channe
 
 ```sh
 bearing room-shape --data data/fixtures/librispeech_dev_clean_subset --output outputs/room-shape/run-001
-bearing compare --expected reference_results/room_shape/frames.csv --actual outputs/room-shape/run-001/frames.csv
+bearing compare --expected reference_results/simulation/room_shape/frames.csv --actual outputs/room-shape/run-001/frames.csv
 ```
 
 Expect 480 rows: 2 rooms × 8 speakers × 2 arrays × 15 windows.

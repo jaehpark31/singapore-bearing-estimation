@@ -29,7 +29,7 @@ Expect 12 rows. Open `outputs/paired/frame-001/frame.png` for the first saved fr
 
 ```sh
 bearing paired-static --profile srp --output outputs/paired/srp-001
-bearing compare --expected reference_results/srp_static/frames.csv --actual outputs/paired/srp-001/frames.csv
+bearing compare --expected reference_results/simulation/srp_static/frames.csv --actual outputs/paired/srp-001/frames.csv
 bearing plot --run outputs/paired/srp-001 --kind conditions --method pra --output outputs/paired/pra-figures-001
 ```
 
@@ -40,7 +40,7 @@ Expect 3,072 rows. Comparison accepts the reference method labels `custom GCC–
 
 ```sh
 bearing paired-static --profile mel --output outputs/paired/mel-001
-bearing compare --expected reference_results/mel_static/frames.csv --actual outputs/paired/mel-001/frames.csv
+bearing compare --expected reference_results/simulation/mel_static/frames.csv --actual outputs/paired/mel-001/frames.csv
 bearing plot --run outputs/paired/mel-001 --kind conditions --method mel_soft --output outputs/paired/conditions-001
 ```
 

@@ -1,8 +1,0 @@
-{
-  "tests_passed": 39,
-  "lint": "passed",
-  "docs": "31 documents, passed",
-  "wheel": "outputs/dataset_build/20261024-final/singapore_bearing_estimation-0.1.0-py3-none-any.whl",
-  "wheel_sha256": "68f05835afe59ed0c1f925180baeea88175306f727da1bac0d02b94fcaed13ce",
-  "numerical_and_browser_validation": "outputs/dataset_validation/20261024-uma16-v1/validation.json"
-}
