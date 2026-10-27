@@ -1,0 +1,31 @@
+{
+  "checked_utc": "2026-10-20T06:49:56.702103+00:00",
+  "sample_rate_hz": 48000,
+  "channels": 16,
+  "frames": 480000,
+  "subtype": "PCM_24",
+  "finite_samples": true,
+  "all_channels_nonzero": true,
+  "channels_identical_to_channel_1": [],
+  "reported_stream_status": "",
+  "rms_dbfs_min_max": [
+    -74.90192110975626,
+    -74.49924573731528
+  ],
+  "max_clipped_fraction": 0.0,
+  "per_second_median_channel_rms_dbfs": [
+    -82.09888511403902,
+    -81.85706977709049,
+    -81.21966383012085,
+    -77.85188441861827,
+    -79.30196138186086,
+    -77.64280155590501,
+    -71.50775260168126,
+    -70.74630260892997,
+    -72.11049128391909,
+    -72.4562334088367
+  ],
+  "max_to_min_100ms_energy_db": 21.20501365945205,
+  "waveforms_visually_inspected": true,
+  "interpretation": "All 16 channels contain finite nonzero signals with time-varying common events, no clipping or reported stream error. Digital levels are low. Speech/noise labels, mapping, calibrated levels and localization performance are not established."
+}

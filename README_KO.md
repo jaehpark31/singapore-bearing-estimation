@@ -5,8 +5,11 @@ LibriSpeech 음성과 pyroomacoustics 방 음향 시뮬레이션으로 마이크
 계산하고 표·지도·그림·영상으로 재현할 수 있습니다.
 
 실물 실험의 현재 데이터셋·분석·과거 기록은 [작업 공간 안내](docs/workspace.md)에서
-찾을 수 있습니다. [자체 수집 데이터셋](data/recorded/uma16_room_20261020/v1/README.md)은
+찾을 수 있습니다. [자체 수집 데이터셋](data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/README.md)은
 녹음 원본과 배치·출처·체크섬을 분석 결과와 분리하여 관리합니다.
+장소는 **kaist-e3-cs-2nd-room0**, 수집일은 **2026-10-20**입니다.
+[10/24 분석·시각화 보관본](reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/README.md)에
+그림·3D 재생·프레임별 추정·시뮬레이션을 모았습니다. 오디오와 NPZ는 Git LFS로 받습니다.
 
 ## 빠른 실행
 

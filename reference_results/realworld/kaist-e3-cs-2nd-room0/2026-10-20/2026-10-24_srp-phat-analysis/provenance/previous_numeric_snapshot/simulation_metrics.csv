@@ -1,0 +1,13 @@
+frames,active_frames,alignment_valid,measured_truth_deg,nominal_direction_deg,active_circular_mean_deg,active_circular_std_deg,active_circular_variance,adjacent_change_median_deg,adjacent_change_p95_deg,adjacent_jump_over_15deg_fraction,nominal_deviation_mae_deg,nominal_deviation_p95_deg,nominal_deviation_over_15deg_fraction,measured_mae_deg,measured_p95_deg,measured_failure_over_15deg_fraction,case_id,band,band_low_hz,band_high_hz,alignment_pearson
+380,218,True,0.0,0,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,center_d1m_direct,broadband,300,4000,0.9954162947021188
+380,218,True,0.0,0,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,center_d1m_assumed_room,broadband,300,4000,0.9598208493650164
+380,218,True,0.0,0,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,center_d2m_direct,broadband,300,4000,0.9967141505588851
+380,218,True,0.0,0,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,center_d2m_assumed_room,broadband,300,4000,0.9248797009328258
+380,218,True,0.0,0,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,center_d3m_direct,broadband,300,4000,0.9996752583584977
+380,218,True,0.0,0,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,center_d3m_assumed_room,broadband,300,4000,0.9287840131478949
+380,218,True,,0,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,,corner_d1m_direct,broadband,300,4000,0.995416294493618
+380,218,True,,0,359.7064770263791,0.7578362557893427,8.746947145865658e-05,0.0,2.0,0.0,0.29357798165137616,2.0,0.0,,,,corner_d1m_assumed_room,broadband,300,4000,0.9465832711850904
+380,218,True,,0,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,,corner_d2m_direct,broadband,300,4000,0.9967141508065236
+380,218,True,,0,359.68916062137134,1.8192231534880268,0.0005039497506302837,0.0,4.0,0.0,0.8256880733944955,2.0,0.0,,,,corner_d2m_assumed_room,broadband,300,4000,0.9639737061493961
+380,218,True,,0,0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,,,corner_d4m_direct,broadband,300,4000,0.9978232295967886
+380,218,True,,0,359.15337871313136,4.071656920696559,0.002521847990316517,2.0,6.0,0.014150943396226415,1.963302752293578,4.0,0.01834862385321101,,,,corner_d4m_assumed_room,broadband,300,4000,0.9776461654929259

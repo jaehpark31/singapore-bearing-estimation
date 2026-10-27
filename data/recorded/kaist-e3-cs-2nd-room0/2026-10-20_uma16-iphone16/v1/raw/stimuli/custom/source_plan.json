@@ -1,0 +1,14 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=A7stBDO6FPc",
+  "title_from_youtube_oembed": "Help, Help Me! Sound effect from tiktok.",
+  "author_from_youtube_oembed": "GiraffePaparazzi",
+  "selection": "entire video, explicitly requested by user",
+  "duration_s_user_reported": 8,
+  "download_status": "canonical_wav_ready",
+  "playback_wav": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/playback_48k_mono_pad2s.wav",
+  "padding_before_s_planned": 2,
+  "padding_after_s_planned": 2,
+  "download_returncode": 0,
+  "actual_decoded_duration_s": 7.637333333333333,
+  "actual_playback_duration_s": 11.637333333333334
+}

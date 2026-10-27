@@ -1,8 +1,11 @@
 # UMA16 Room v1 · 2026-10-24 분석
 
+장소: **kaist-e3-cs-2nd-room0**. 10/27 장소 이름과 보관 경로를 정리했습니다.
+이 문서의 수집일·분석일·수치 결과는 그대로 유지합니다.
+
 10/20 수집한 최종 **8조건을 모두 분석**했습니다. 중앙 1 m 기존 결과를 재현하고,
 미분석 7조건의 취득 상태·정렬·PRA 방위각·주파수 대역·시뮬레이션 기준을 확인했습니다.
-데이터셋은 [uma16_room_20261020 v1.0.0](../../data/recorded/uma16_room_20261020/v1/README.md)입니다.
+데이터셋은 [uma16_room_20261020 v1.0.0](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/README.md)입니다.
 
 현재 데이터에서 가림 없는 중앙 1/2 m와 구석 1 m는 정면 근처에 안정적으로 모입니다.
 중앙 장애물 조건과 구석 2 m 이상은 큰 편차 또는 방향 전환이 나타났습니다.
@@ -10,17 +13,17 @@
 
 ## 결과와 볼거리
 
-- [8조건 3D 재생](../../outputs/dataset_analysis/20261024-uma16-v1-002/replay.html):
+- [8조건 3D 재생](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/kaist-e3-cs-2nd-room0_azimuth_playback.html):
   조건 선택·시간 이동·방 전체 보기·아크릴판 배치 표시·선택적 청취.
   서버 없이 HTML을 브라우저로 열 수 있습니다. Safari에서 실제 열기·조건 선택·무음 재생을 확인했습니다.
-- [프레임별 방위각](../../outputs/dataset_figures/20261024-uma16-v1/bearing_overview.png)
-- [SRP 지도](../../outputs/dataset_figures/20261024-uma16-v1/srp_maps.png)
-- [주파수 대역 비교](../../outputs/dataset_figures/20261024-uma16-v1/frequency_bands.png)
-- [정렬 검토](../../outputs/dataset_figures/20261024-uma16-v1/alignment_review.png)
-- [PSD·관측 채널 간 시간차](../../outputs/dataset_figures/20261024-uma16-v1/signal_diagnostics.png)
-- [전체 수치 요약](../../outputs/dataset_analysis/20261024-uma16-v1-002/summary.json),
-  [지표 CSV](../../outputs/dataset_analysis/20261024-uma16-v1-002/metrics.csv),
-  [취득 검사 CSV](../../outputs/dataset_analysis/20261024-uma16-v1-002/acquisition.csv).
+- [프레임별 방위각](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/figures/azimuth_tracks_all_eight_conditions.png)
+- [SRP 지도](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/figures/srp_phat_azimuth_score_maps.png)
+- [주파수 대역 비교](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/figures/frequency_band_azimuth_deviation_and_spread.png)
+- [정렬 검토](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/figures/recording_to_source_envelope_alignment.png)
+- [PSD·관측 채널 간 시간차](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/figures/recorded_spectra_and_gcc_phat_relative_delays.png)
+- [전체 수치 요약](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/recorded_dataset_analysis_summary.json),
+  [지표 CSV](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/pra_srp_phat_condition_and_frequency_metrics.csv),
+  [취득 검사 CSV](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/recording_quality_and_source_alignment.csv).
 
 ## 공통 분석 방법
 
@@ -131,29 +134,31 @@
 ‘같은 배열·스피커 위치에서 판이 없는 이상적 기준’입니다. 장애물을 포함한 재현 모델로
 부르지 않으며, 모델과 실측의 차이를 아크릴 하나의 영향이라고 해석하지 않습니다.
 
-[시뮬레이션 지표](../../outputs/dataset_analysis/20261024-uma16-v1-002/simulation_metrics.csv)와
-개별 FLOAT WAV·pose·분석 결과는 같은 run의 `simulations/`에 있습니다.
+[시뮬레이션 지표](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/unobstructed_reference_model_metrics.csv)와
+개별 FLOAT WAV·pose·분석 결과는 보관 묶음의 `simulated_unobstructed_references/`에 있습니다.
 
 ## 재현과 저장 구조
 
 ```sh
 .venv/bin/bearing recorded-dataset \
-  --dataset data/recorded/uma16_room_20261020/v1 \
+  --dataset data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1 \
   --output outputs/dataset_verification/check-002
 
 .venv/bin/bearing analyze-recorded-dataset \
-  --dataset data/recorded/uma16_room_20261020/v1 --include-simulations \
-  --output outputs/dataset_analysis/run-003
+  --dataset data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1 --include-simulations \
+  --output outputs/realworld_srp_phat/2026-10-27_kaist-e3-cs-2nd-room0_capture-2026-10-20_run-03
 
 .venv/bin/bearing plot-recorded-dataset \
-  --dataset data/recorded/uma16_room_20261020/v1 \
-  --analysis-run outputs/dataset_analysis/20261024-uma16-v1-002 \
-  --output outputs/dataset_figures/redraw-002
+  --dataset data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1 \
+  --analysis-run outputs/realworld_srp_phat/2026-10-24_kaist-e3-cs-2nd-room0_capture-2026-10-20_run-02 \
+  --output outputs/realworld_srp_phat_figures/2026-10-27_kaist-e3-cs-2nd-room0_saved-evidence-redraw
 ```
 
 각 run은 덮어쓰지 않고 새 ID를 사용합니다.
-분석의 `conditions/<condition-id>/<band>/`에 CSV·SRP 지도·요약을 보관하며, `broadband/`에는
-3D 재생용 메타데이터와 별도의 정규화 청취본이 있습니다. 그림만 수정할 때는 저장 수치에서
+로컬 실행은 `conditions/<condition-id>/<band>/`에 CSV·SRP 지도·요약을 저장합니다.
+GitHub 보관본은 `recorded_conditions/<condition-id>/300-4000Hz/`처럼 대역과 내용이
+드러나는 이름으로 정리했으며 원래 경로는 `publication_manifest.json`에 있습니다.
+별도의 정규화 청취본과 3D 메타데이터도 포함합니다. 그림만 수정할 때는 저장 수치에서
 `plot-recorded-dataset`으로 다시 그리며 추정을 재계산하지 않습니다.
 
 원본 125파일의 SHA-256과 이동 후 무결성을 확인했습니다.
@@ -168,6 +173,7 @@
 
 테스트 39개, Ruff 검사, 문서 링크 검사, wheel 빌드가 통과했습니다.
 그림 5종을 검토하고 주파수 그림의 축 글자 겹침을 수정했습니다. 수치 추정은 재계산하지 않았습니다.
-검증 기록은 [dataset_validation](../../outputs/dataset_validation/20261024-uma16-v1)에 있습니다.
-주요 수치의 Git 보관본은 [reference_results](../../reference_results/hardware_room_20261020_v1/README.md)에
-두었습니다. 원본 오디오는 Git 제외이며 별도 외부 백업을 생성한 상태는 아닙니다.
+검증 기록은 [보관된 검증 JSON](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/validation/numeric_and_browser_checks_2026-10-24.json)에 있습니다.
+주요 수치의 Git 보관본은 [reference_results](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/README.md)에
+두었습니다. 10/27부터 원본 오디오·모델 WAV·NPZ는 Git LFS로 보관합니다.
+받기와 검증 절차는 [관리 규칙](../naming_and_storage.md)을 참고하세요.

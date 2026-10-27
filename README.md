@@ -1,8 +1,11 @@
 # singapore-bearing-estimation
 
-For the local hardware collection, start with the [workspace map](docs/workspace.md),
-the [versioned recording dataset](data/recorded/uma16_room_20261020/v1/README.md),
+For the UMA16 collection at **kaist-e3-cs-2nd-room0** (recorded 2026-10-20), start with the [workspace map](docs/workspace.md),
+the [versioned recording dataset](data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/README.md),
 and the [hardware analysis report](docs/guides/hardware_analysis_2026-10-24.md).
+The [dated analysis and visualization bundle](reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/README.md)
+includes frame estimates, figures, standalone 3D playback and simulation references.
+Audio and NPZ evidence use Git LFS; see [storage and download instructions](docs/naming_and_storage.md).
 
 Microphone-array horizontal bearing estimation with LibriSpeech speech and pyroomacoustics
 room simulation. Run static and moving-source experiments, compare custom/PRA SRP and Mel

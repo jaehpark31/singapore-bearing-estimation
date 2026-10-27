@@ -1,5 +1,8 @@
 # 2026-10-20 실물 마이크 실험 기록
 
+실험 장소의 현재 이름은 **kaist-e3-cs-2nd-room0**입니다. 수집 후 사용자가 지정한 이름이며
+원래 수집 좌표·조건·채널 매핑·녹음 바이트를 변경하지 않았습니다.
+
 이 문서는 **10/20 수집 종료 당시** 상태입니다. 10/24 사용자 요청으로 분석을 재개했고,
 최신 상태는 [분석 보고서](hardware_analysis_2026-10-24.md), 데이터 위치는
 [작업 공간 안내](../workspace.md)를 기준으로 합니다. 아래 과거 경로는 호환 링크로 유지합니다.
@@ -41,9 +44,9 @@
 | 좌표·각도 | 사용자 보고와 배치 설명에 근거; 측정 불확실성은 정량화하지 않음 |
 
 실제 재생 파일:
-[playback_48k_mono_pad2s.wav](../../outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/playback_48k_mono_pad2s.wav).
+[playback_48k_mono_pad2s.wav](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/stimuli/custom/playback_48k_mono_pad2s.wav).
 원본 선택·변환·해시는 같은 폴더의
-[stimulus.json](../../outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/stimulus.json)에 있습니다.
+[stimulus.json](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/stimuli/custom/stimulus.json)에 있습니다.
 이후 시뮬레이션도 이 WAV를 사용하며 다시 정규화하거나 반복·절단하지 않습니다.
 
 ## 최종 실험·데이터 목록
@@ -54,14 +57,14 @@
 
 | 조건 | 배치 | 마이크–스피커 | 마이크–판 / 판–스피커 | 저장 폴더 | 분석 상태 |
 |---|---|---|---|---|---|
-| 1-a | 중앙, 가림 없음 | 1 m | — | [custom-front-1m-001](../../outputs/hardware_measurements/custom-front-1m-001) | 기존 분석·sim-to-real·3D 완료 |
-| 1-b | 중앙, 가림 없음 | 2 m | — | [custom-front-2m-001](../../outputs/hardware_measurements/custom-front-2m-001) | 미분석 |
-| 2-b | 중앙, 아크릴판 | 2 m | 1 m / 1 m | [custom-obstacle-2m-001](../../outputs/hardware_measurements/custom-obstacle-2m-001) | 미분석 |
-| 2-a | 중앙, 아크릴판 | 3 m | 1 m / 2 m | [custom-obstacle-3m-001](../../outputs/hardware_measurements/custom-obstacle-3m-001) | 미분석 |
-| 3-a | 구석, 가림 없음 | 1 m | — | [custom-corner-1m-001](../../outputs/hardware_measurements/custom-corner-1m-001) | 미분석 |
-| 3-b | 구석, 가림 없음 | 2 m | — | [custom-corner-2m-001](../../outputs/hardware_measurements/custom-corner-2m-001) | 미분석 |
-| 3-c | 구석, 아크릴판 | 2 m | 1 m / 1 m | [custom-corner-obstacle-2m-001](../../outputs/hardware_measurements/custom-corner-obstacle-2m-001) | 미분석 |
-| 3-d | 구석, 아크릴판 | 4 m | 3 m / 1 m | [custom-corner-obstacle-4m-001](../../outputs/hardware_measurements/custom-corner-obstacle-4m-001) | 미분석 |
+| 1-a | 중앙, 가림 없음 | 1 m | — | [custom-front-1m-001](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/recordings/center_open_d1m_take01) | 기존 분석·sim-to-real·3D 완료 |
+| 1-b | 중앙, 가림 없음 | 2 m | — | [custom-front-2m-001](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/recordings/center_open_d2m_take01) | 미분석 |
+| 2-b | 중앙, 아크릴판 | 2 m | 1 m / 1 m | [custom-obstacle-2m-001](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/recordings/center_panel_d2m_panel1m_take01) | 미분석 |
+| 2-a | 중앙, 아크릴판 | 3 m | 1 m / 2 m | [custom-obstacle-3m-001](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/recordings/center_panel_d3m_panel1m_take01) | 미분석 |
+| 3-a | 구석, 가림 없음 | 1 m | — | [custom-corner-1m-001](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/recordings/corner_open_d1m_take01) | 미분석 |
+| 3-b | 구석, 가림 없음 | 2 m | — | [custom-corner-2m-001](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/recordings/corner_open_d2m_take01) | 미분석 |
+| 3-c | 구석, 아크릴판 | 2 m | 1 m / 1 m | [custom-corner-obstacle-2m-001](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/recordings/corner_panel_d2m_panel1m_take01) | 미분석 |
+| 3-d | 구석, 아크릴판 | 4 m | 3 m / 1 m | [custom-corner-obstacle-4m-001](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/recordings/corner_panel_d4m_panel3m_take01) | 미분석 |
 
 수집 순서는 1-a → 1-b → 2-b → 2-a → 3-a → 3-b → 3-c → 3-d였습니다.
 시각은 `inventory.json`에 저장한 KST 호스트 녹음 요청 시각을 참고합니다.
@@ -114,11 +117,11 @@
 | 초기 onboarding | WAV 3개 | 10초 연결 시험 1개 + 30초 handheld 재생 시험 2개 |
 
 배경 원본:
-[hardware_background/custom-front-1m-001](../../outputs/hardware_background/custom-front-1m-001).
+[hardware_background/custom-front-1m-001](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/raw/background/center_take01).
 2 m 배경 폴더는 비어 있으므로 배경 데이터로 세지 않습니다.
 
 확정 매핑은 **USB n = 물리 MIC n**입니다.
-[확정 geometry.json](../../outputs/hardware_mapping/20261020T113651.005938Z-confirmed-usb-map/geometry.json)에
+[확정 geometry.json](../../data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1/calibration/geometry.json)에
 검토 근거를 보관했습니다. MIC16은 남은 음성 일부 구간을 검토하여 채널 식별에만 사용했습니다.
 이는 감도·위상 교정이나 방향 추정 정확도 검증과는 구별됩니다.
 같은 장치·펌웨어·원본 채널 경로라면 단순 USB 재연결마다 16개를 다시 검사하지 않습니다.
@@ -151,10 +154,10 @@
 스피커·방·소음·마이크 각 요소의 영향을 따로 분리한 결과도 아닙니다.
 주파수 대역별 방위각 실패 분석, 이동 음원·지연 평가는 아직 수행하지 않았습니다.
 
-- 최종 기존 비교: [20261020-custom-front-pair-003](../../outputs/hardware_comparison/20261020-custom-front-pair-003).
-- 3D 재생: [replay.html](../../outputs/hardware_replay/20261020-custom-front-comparison-002/replay.html).
-- 기존 완료 기록: [notes.md](../../outputs/hardware_session/20261020T125128.516487Z-custom-front-result/notes.md).
-- 기존 구현 검증 기록: [hardware_validation/20261020-fixed-comparison-001](../../outputs/hardware_validation/20261020-fixed-comparison-001).
+- 최종 기존 비교: [20261020-custom-front-pair-003](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/prior_pilot_2026-10-20/fixed_pose_sim_to_real_comparison).
+- 3D 재생: [replay.html](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/prior_pilot_2026-10-20/fixed_front_1m_azimuth_playback.html).
+- 기존 완료 기록: [notes.md](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/prior_pilot_2026-10-20/completion_notes.md).
+- 기존 구현 검증 기록: [hardware_validation/20261020-fixed-comparison-001](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/validation/pilot_code_and_browser_checks_2026-10-20.json).
   당시 테스트 36개·스타일·빌드·브라우저 확인 통과 기록이며 이번 정리에서 재실행하지 않았습니다.
 - 비교 폴더의 `pair-001/002/003`은 같은 take의 분석 개정본이며 서로 다른 실측 반복이 아닙니다.
 
@@ -165,6 +168,6 @@
 사용자가 따로 분석을 요청한 후 진행합니다. 녹음기의 자동 진단 파일은 보존합니다.
 
 최종 수집 상태와 메타데이터:
-[collection_plan.json](../../outputs/hardware_session/20261020T140652.522625Z-daily-collection-summary/collection_plan.json),
-[inventory.json](../../outputs/hardware_session/20261020T140652.522625Z-daily-collection-summary/inventory.json).
+[collection_plan.json](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/provenance/final_collection_plan.json),
+[inventory.json](../../reference_results/realworld/kaist-e3-cs-2nd-room0/2026-10-20/2026-10-24_srp-phat-analysis/provenance/collection_inventory.json).
 취득 명령과 조건별 절차는 [hardware_collection.md](hardware_collection.md)에 있습니다.

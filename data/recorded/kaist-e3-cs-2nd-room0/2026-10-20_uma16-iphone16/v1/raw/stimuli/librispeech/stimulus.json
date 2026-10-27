@@ -1,0 +1,19 @@
+{
+  "utterance_id": "1272-128104-0000",
+  "source_file": "data/fixtures/librispeech_dev_clean_subset/audio/1272/1272-128104-0000.flac",
+  "source_sha256": "4e25e22555cd16e90edb0a3b49fdcf1fe652b2a1250ab643634db33895c75b41",
+  "playback_wav": "outputs/hardware_session/20261020T063720.306806Z/stimulus/1272-128104-0000_48k_mono_pad3s.wav",
+  "playback_wav_sha256": "a78f6b68e99527634cd00086c4f6e85d205839b533a8b7172b4d7028428f9e84",
+  "sample_rate_hz": 48000,
+  "channels": 1,
+  "subtype": "PCM_24",
+  "preprocessing": "load_mono: rational resample, mean removal, peak normalization; gain 0.8; prepend/append 3 seconds of digital silence",
+  "digital_gain_after_peak_normalization": 0.8,
+  "peak_abs": 0.7999999523162842,
+  "duration_s": 11.855,
+  "speech_content_interval_in_playback_file_s": [
+    3,
+    8.855
+  ],
+  "note": "File time only, not microphone speech labels. Record alignment delay separately. No audio played during preparation."
+}

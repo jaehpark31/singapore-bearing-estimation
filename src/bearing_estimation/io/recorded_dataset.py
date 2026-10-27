@@ -7,6 +7,7 @@ import shutil
 from pathlib import Path
 
 from .files import sha256
+from .study_publication import verify_identity
 
 
 def contained(root, relative):
@@ -16,7 +17,7 @@ def contained(root, relative):
     return path
 
 
-def verify_recorded_dataset(root):
+def verify_recorded_dataset(root, allow_lfs_pointers=False):
     root = Path(root)
     manifest = json.loads((root / "dataset.json").read_text())
     if manifest.get("schema_version") != 1:
@@ -30,12 +31,11 @@ def verify_recorded_dataset(root):
     entries = manifest["files"]
     if len({item["path"] for item in entries}) != len(entries):
         raise ValueError("duplicate dataset file paths")
+    pointers = 0
     for item in entries:
         path = contained(root, item["path"])
-        if not path.is_file() or path.stat().st_size != item["bytes"]:
-            raise ValueError(f"missing or size-changed dataset file: {item['path']}")
-        if sha256(path) != item["sha256"]:
-            raise ValueError(f"dataset checksum mismatch: {item['path']}")
+        kind = verify_identity(path, item["sha256"], item["bytes"], allow_lfs_pointers)
+        pointers += kind == "lfs_pointer"
     indexed = {item["path"] for item in entries}
     for condition in conditions:
         for key in ("wav", "capture_report"):
@@ -47,6 +47,7 @@ def verify_recorded_dataset(root):
         conditions=len(conditions),
         files=len(entries),
         integrity="passed",
+        lfs_pointers=pointers,
     )
 
 

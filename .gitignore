@@ -9,6 +9,8 @@ __pycache__/
 .env
 outputs/
 data/raw/
-data/recorded/**/raw/
+# Historical local aliases; canonical data and published evidence are tracked.
+data/recorded/uma16_room_20261020/
+reference_results/hardware_room_20261020_v1
 build/
 dist/

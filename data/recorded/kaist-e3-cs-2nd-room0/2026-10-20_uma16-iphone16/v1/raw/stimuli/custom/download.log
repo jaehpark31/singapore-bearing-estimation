@@ -1,0 +1,13 @@
+[youtube] Extracting URL: https://www.youtube.com/watch?v=A7stBDO6FPc
+[youtube] A7stBDO6FPc: Downloading webpage
+[youtube] A7stBDO6FPc: Downloading visionos player API JSON
+[youtube] A7stBDO6FPc: Downloading m3u8 information
+[info] A7stBDO6FPc: Downloading 1 format(s): 251-20
+[info] Writing video metadata as JSON to: outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/source.info.json
+[download] Destination: outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/source.webm
+[download] Download completed
+
+Downloading yt-dlp (3.0MiB)
+ Downloaded yt-dlp
+Installed 1 package in 28ms
+WARNING: [youtube] No supported JavaScript runtime could be found. Only deno is enabled by default; to use another runtime add  --js-runtimes RUNTIME[:PATH]  to your command/config. YouTube extraction without a JS runtime has been deprecated, and some formats may be missing. See  https://github.com/yt-dlp/yt-dlp/wiki/EJS  for details on installing one

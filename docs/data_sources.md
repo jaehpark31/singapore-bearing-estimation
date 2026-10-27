@@ -50,8 +50,11 @@ geometric assumptions and code licensing are separate. See [NOTICE](../NOTICE.md
 
 Keep downloaded archives under ignored `data/raw/`. Curated field recordings are versioned under
 [`data/recorded/`](../data/recorded/README.md): track manifests, condition metadata and checksums,
-and keep the binary `raw/` subdirectories ignored. The original bytes are preserved, and new
-analysis runs remain in `outputs/dataset_analysis/<run-id>/`. Document origin, permission,
+and use Git LFS for binary audio in the `raw/` subdirectories. The original bytes are preserved.
+The location is `kaist-e3-cs-2nd-room0`, with collection date 2026-10-20; the existing dataset ID
+is retained for provenance. New runs remain in `outputs/realworld_srp_phat/<dated-run-id>/`,
+and selected numerical/visual evidence is frozen under `reference_results/realworld/`.
+Document origin, permission,
 IDs, hashes, format, calibration and clock alignment. Use a separate configuration and run ID.
 Before learned models, split speaker/room/trajectory/noise recordings between tuning and final
 evaluation. Keep the fixture unchanged and document the new dataset separately.

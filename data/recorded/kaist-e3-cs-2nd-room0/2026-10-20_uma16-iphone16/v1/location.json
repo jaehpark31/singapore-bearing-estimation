@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "site_id": "kaist-e3-cs-2nd-room0",
+  "name_assigned_by": "user",
+  "capture_date": "2026-10-20",
+  "legacy_dataset_id": "uma16_room_20261020",
+  "note": "Location naming annotation only; original dataset.json identity and registered file hashes retained"
+}

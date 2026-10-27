@@ -12,6 +12,7 @@ documents = (
     + list((ROOT / "reference_results").rglob("*.md"))
     + list((ROOT / "data" / "recorded").glob("README.md"))
     + list((ROOT / "data" / "recorded").glob("*/v*/README.md"))
+    + list((ROOT / "data" / "recorded").glob("*/*/v*/README.md"))
 )
 for document in documents:
     for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", document.read_text()):

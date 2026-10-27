@@ -1,0 +1,521 @@
+{
+  "schema_version": 1,
+  "record_type": "data_collection_plan_not_analysis",
+  "created_utc": "2026-10-20T14:06:52.522625+00:00",
+  "status": "all_eight_final_conditions_collected_analysis_paused_by_user",
+  "analysis_policy": "Explicit user instruction: acquisition and metadata registration only. Do not run signal inspection, localization, metrics, comparison, simulation or plot review for these new takes until requested. Recorder-native capture diagnostics are saved as usual.",
+  "room_dimensions_m": [
+    3.35,
+    7.0,
+    2.5
+  ],
+  "coordinate_order": "width x, depth y, height z; metres",
+  "array_front_reference": "opposite USB extension; +depth (+room y) for central conditions",
+  "geometry_file": "outputs/hardware_mapping/20261020T113651.005938Z-confirmed-usb-map/geometry.json",
+  "canonical_source_wav": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/playback_48k_mono_pad2s.wav",
+  "canonical_source_sha256": "87d2f8cfed1824a231fb0dbc33ae75fd8b6e705713409eaf7f1321769f77cc70",
+  "source_duration_s": 11.637333333333334,
+  "capture_settings": {
+    "channels": 16,
+    "sample_rate_hz": 48000,
+    "seconds": 15,
+    "countdown_s": 5,
+    "wait_for_enter": true,
+    "playback_count": 1,
+    "phone_volume_instruction": "Keep the same level as condition 1-a; approximately 70% was previously instructed, actual current level not newly reported",
+    "phone_pose_instruction": "Keep orientation and outlet height the same as the 1 m condition; fix phone in place",
+    "additional_background_policy": "Skip all further background-only captures by explicit user instruction; playback captures only"
+  },
+  "conditions": [
+    {
+      "id": "1-a",
+      "name": "room_center_straight_1m",
+      "status": "completed_as_reported_by_user_files_present",
+      "array_center_room_xyz_m": [
+        1.675,
+        3.5,
+        0.45
+      ],
+      "source_room_xyz_m": [
+        1.675,
+        4.5,
+        0.45
+      ],
+      "reported_distance_m": 1.0,
+      "obstacle": null,
+      "playback_directory": "outputs/hardware_measurements/custom-front-1m-001",
+      "background_directory": "outputs/hardware_background/custom-front-1m-001",
+      "file_registration": {
+        "files_present": {
+          "recording.wav": true,
+          "report.json": true,
+          "preview_mono_normalized.wav": true,
+          "waveforms.png": true
+        },
+        "capture_metadata": {
+          "host_capture_request_kst": "2026-10-20T21:23:43.193522+09:00",
+          "duration_s": 15.0,
+          "sample_rate_hz": 48000,
+          "channels": 16,
+          "frames": 720000,
+          "capture_mode": "manual_external_playback"
+        },
+        "new_signal_analysis_executed": false
+      },
+      "analysis_status": "completed_existing_fixed_pose_comparison"
+    },
+    {
+      "id": "1-b",
+      "name": "room_center_straight_2m",
+      "status": "completed_as_reported_by_user_files_present",
+      "array_center_room_xyz_m": [
+        1.675,
+        3.5,
+        0.45
+      ],
+      "array_yaw_deg": 90.0,
+      "source_room_xyz_m": [
+        1.675,
+        5.5,
+        0.45
+      ],
+      "source_position_basis": "Derived planned position: 2 m along confirmed array front +room y; physical placement to be performed by user",
+      "source_faces": "-depth toward array",
+      "planned_distance_m": 2.0,
+      "obstacle": null,
+      "playback_directory": "outputs/hardware_measurements/custom-front-2m-001",
+      "playback_command": ".venv/bin/python scripts/record_microphone.py --device UMA16 --channels 16 --rate 48000 --seconds 15 --countdown 5 --wait-for-enter --playback --output outputs/hardware_measurements/custom-front-2m-001",
+      "file_registration": {
+        "files_present": {
+          "recording.wav": true,
+          "report.json": true,
+          "preview_mono_normalized.wav": true,
+          "waveforms.png": true
+        },
+        "capture_metadata": {
+          "host_capture_request_kst": "2026-10-20T21:52:25.087123+09:00",
+          "duration_s": 15.0,
+          "sample_rate_hz": 48000,
+          "channels": 16,
+          "frames": 720000,
+          "capture_mode": "manual_external_playback"
+        },
+        "new_signal_analysis_executed": false
+      },
+      "background_status": "skipped_by_explicit_user_request",
+      "background_reuse": {
+        "file": "outputs/hardware_background/custom-front-1m-001/recording.wav",
+        "scope": "shared background reference from unobstructed central condition; not newly measured at 2 m"
+      },
+      "background_collection_policy": "skipped_by_user_for_remaining_collection",
+      "analysis_status": "not_analyzed_awaiting_explicit_user_request"
+    },
+    {
+      "id": "2-a",
+      "name": "room_center_obstacle_3m",
+      "status": "completed_as_reported_by_user_files_present",
+      "array_center_room_xyz_m": [
+        1.675,
+        3.5,
+        0.45
+      ],
+      "source_room_xyz_m": [
+        1.675,
+        6.5,
+        0.45
+      ],
+      "planned_distance_m": 3.0,
+      "obstacle": {
+        "reported_dimensions_m": [
+          1.8,
+          1.0
+        ],
+        "reported_dimension_names": [
+          "가로",
+          "세로"
+        ],
+        "center_width_coordinate_m": 1.675,
+        "depth_coordinate_m": 4.5,
+        "height_interpretation": "vertical height; standing on floor",
+        "bottom_height_m": 0.0,
+        "orientation": "broad face perpendicular to the array-source line along room depth",
+        "material": "acrylic",
+        "thickness_m": null,
+        "note": "User confirmed floor-standing width 1.80 m x height 1.00 m acrylic panel blocking the direct array-source line; collection only.",
+        "width_m": 1.8,
+        "height_m": 1.0,
+        "thickness_policy": "User reports negligible thickness; no measured thickness supplied",
+        "arrangement_confirmed_by_user": true,
+        "revised_spec_reported_depth_m": 4.0,
+        "fixed_distance_intent_reference_depth_m": 4.5,
+        "depth_clarification": "Resolved by user: keep 4.50 m; revised literal 4.00 m superseded",
+        "depth_confirmation": "User explicitly confirmed obstacle remains at room depth 4.50 m to fix microphone-obstacle distance at 1.00 m"
+      },
+      "background_collection_policy": "skipped_by_user_for_remaining_collection",
+      "source_position_basis": "Planned from fixed array at y=3.50 m plus user revised distance 3.00 m toward +depth",
+      "previously_planned_distance_m": 1.0,
+      "array_yaw_deg": 90.0,
+      "source_faces": "-depth toward array",
+      "playback_directory": "outputs/hardware_measurements/custom-obstacle-3m-001",
+      "mic_obstacle_distance_m": 1.0,
+      "obstacle_speaker_distance_m": 2.0,
+      "playback_command": ".venv/bin/python scripts/record_microphone.py --device UMA16 --channels 16 --rate 48000 --seconds 15 --countdown 5 --wait-for-enter --playback --output outputs/hardware_measurements/custom-obstacle-3m-001",
+      "file_registration": {
+        "files_present": {
+          "recording.wav": true,
+          "report.json": true,
+          "preview_mono_normalized.wav": true,
+          "waveforms.png": true
+        },
+        "capture_metadata": {
+          "host_capture_request_kst": "2026-10-20T22:12:49.277633+09:00",
+          "duration_s": 15.0,
+          "sample_rate_hz": 48000,
+          "channels": 16,
+          "frames": 720000,
+          "capture_mode": "manual_external_playback"
+        },
+        "new_signal_analysis_executed": false
+      },
+      "analysis_status": "not_analyzed_awaiting_explicit_user_request"
+    },
+    {
+      "id": "2-b",
+      "name": "room_center_obstacle_2m",
+      "status": "completed_as_reported_by_user_files_present",
+      "array_center_room_xyz_m": [
+        1.675,
+        3.5,
+        0.45
+      ],
+      "source_room_xyz_m": [
+        1.675,
+        5.5,
+        0.45
+      ],
+      "planned_distance_m": 2.0,
+      "obstacle": {
+        "reported_dimensions_m": [
+          1.8,
+          1.0
+        ],
+        "reported_dimension_names": [
+          "가로",
+          "세로"
+        ],
+        "center_width_coordinate_m": 1.675,
+        "depth_coordinate_m": 4.5,
+        "height_interpretation": "vertical height; standing on floor",
+        "bottom_height_m": 0.0,
+        "orientation": "broad face perpendicular to the array-source line along room depth",
+        "material": "acrylic",
+        "thickness_m": null,
+        "width_m": 1.8,
+        "height_m": 1.0,
+        "thickness_policy": "User reports negligible thickness; no measured thickness supplied",
+        "arrangement_confirmed_by_user": true,
+        "note": "User confirmed floor-standing width 1.80 m x height 1.00 m acrylic panel blocking the direct array-source line; collection only."
+      },
+      "array_yaw_deg": 90.0,
+      "source_faces": "-depth toward array; keep source fixed at existing 2 m setup",
+      "playback_directory": "outputs/hardware_measurements/custom-obstacle-2m-001",
+      "playback_command": ".venv/bin/python scripts/record_microphone.py --device UMA16 --channels 16 --rate 48000 --seconds 15 --countdown 5 --wait-for-enter --playback --output outputs/hardware_measurements/custom-obstacle-2m-001",
+      "background_collection_policy": "skipped_by_user_for_remaining_collection",
+      "file_registration": {
+        "files_present": {
+          "recording.wav": true,
+          "report.json": true,
+          "preview_mono_normalized.wav": true,
+          "waveforms.png": true
+        },
+        "capture_metadata": {
+          "host_capture_request_kst": "2026-10-20T22:05:01.222478+09:00",
+          "duration_s": 15.0,
+          "sample_rate_hz": 48000,
+          "channels": 16,
+          "frames": 720000,
+          "capture_mode": "manual_external_playback"
+        },
+        "new_signal_analysis_executed": false
+      },
+      "analysis_status": "not_analyzed_awaiting_explicit_user_request"
+    },
+    {
+      "id": "3-a",
+      "name": "corner_array",
+      "status": "completed_as_reported_by_user_files_present",
+      "array_planar_coordinates_reported_m": [
+        3.3,
+        0.5
+      ],
+      "speaker_planar_coordinates_reported_m": [
+        2.6,
+        0.7
+      ],
+      "reported_distance_m": 1.0,
+      "distance_from_reported_coordinates_m": 0.7280109889280516,
+      "array_yaw_deg": 135.0,
+      "height_m_carried_plan": 0.45,
+      "notes": [
+        "Reported coordinates imply approx 0.728 m, differing from stated 1 m. Do not change either silently.",
+        "Clarify whether array coordinates mean its center: x=3.30 leaves 0.05 m to a 3.35 m wall, less than the 0.063 m half-width of the 4x4 microphone grid.",
+        "Resolve coordinates/distance/orientation when reaching condition 3; do not block condition 1-b."
+      ],
+      "background_collection_policy": "skipped_by_user_for_remaining_collection",
+      "obstacle_planned": null,
+      "setup_instruction": "Remove acrylic panel, retain current corner array pose, place bottom speaker outlet 1 m in rotated array front, microphone and speaker height 0.45 m, preserve prior playback WAV and volume. Playback capture only.",
+      "array_center_room_xyz_m_confirmed": [
+        3.0500000000000003,
+        0.3,
+        0.45
+      ],
+      "source_room_xyz_m_confirmed": null,
+      "distance_priority_user_selection": "Use 1 m distance; original speaker coordinates are no longer authoritative",
+      "playback_directory": "outputs/hardware_measurements/custom-corner-1m-001",
+      "target_distance_m": 1.0,
+      "actual_distance_m_confirmed": null,
+      "array_rotation_reported": {
+        "angle_deg": 45.0,
+        "direction": "left",
+        "reference": "previous array front +room depth",
+        "measurement_method": null,
+        "room_yaw_deg_confirmed": null
+      },
+      "near_wall_placement_reported": {
+        "wall_description": "leftmost wall",
+        "approximate_gap_m": 0.3,
+        "gap_reference_center_or_edge": "array center",
+        "wall_room_coordinate": "x=3.35 m",
+        "array_depth_y_m_confirmed": 0.3,
+        "source_wording": "방 제일 왼쪽 벽 부근에 한 30센치 반지름 간격 두고 배치"
+      },
+      "initial_spec_coordinates_superseded": true,
+      "bearing_truth_deg": null,
+      "source_position_relative_to_rotated_front": "User confirmed 1 m in new array front",
+      "pose_uncertainty_policy": "Store reported/derived pose with its provenance and uncertainty; do not label derived speaker xy as an independent measurement. No analysis requested.",
+      "playback_command": ".venv/bin/python scripts/record_microphone.py --device UMA16 --channels 16 --rate 48000 --seconds 15 --countdown 5 --wait-for-enter --playback --output outputs/hardware_measurements/custom-corner-1m-001",
+      "array_center_room_xyz_m_reported_or_derived": [
+        3.0500000000000003,
+        0.3,
+        0.45
+      ],
+      "source_room_xyz_m_derived": [
+        2.342893218813453,
+        1.0071067811865475,
+        0.45
+      ],
+      "nominal_array_local_azimuth_deg": 0.0,
+      "bearing_truth_policy": "Nominal front 0 deg from user placement; no exact bearing truth assigned or used for analysis during acquisition. Position/angle uncertainty unquantified.",
+      "pose_evidence": {
+        "array_center": "Derived x=3.35-0.30=3.05 m from approximate user wall clearance; user y=0.30 m; common prior height=0.45 m",
+        "array_yaw": "Derived 90 deg (+depth) + user-reported 45 deg left turn = 135 deg from room +x",
+        "speaker_xy": "Derived from reported array center + 1 m in reported new front. Not an independent x/y wall-distance measurement.",
+        "speaker_faces": "toward array, nominal room yaw 315 deg",
+        "uncertainty": "Wall clearance described as approximate; angle and distance uncertainty not quantified"
+      },
+      "file_registration": {
+        "files_present": {
+          "recording.wav": true,
+          "report.json": true,
+          "preview_mono_normalized.wav": true,
+          "waveforms.png": true
+        },
+        "capture_metadata": {
+          "host_capture_request_kst": "2026-10-20T22:22:24.877963+09:00",
+          "duration_s": 15.0,
+          "sample_rate_hz": 48000,
+          "channels": 16,
+          "frames": 720000,
+          "capture_mode": "manual_external_playback"
+        },
+        "new_signal_analysis_executed": false
+      },
+      "analysis_status": "not_analyzed_awaiting_explicit_user_request"
+    },
+    {
+      "id": "3-b",
+      "name": "corner_array_front_2m_no_obstacle",
+      "status": "completed_as_reported_by_user_files_present",
+      "array_center_room_xyz_m_reported_or_derived": [
+        3.0500000000000003,
+        0.3,
+        0.45
+      ],
+      "array_yaw_deg": 135.0,
+      "source_room_xyz_m_derived": [
+        1.6357864376269053,
+        1.7142135623730952,
+        0.45
+      ],
+      "source_room_xyz_m_independently_measured": null,
+      "target_distance_m": 2.0,
+      "nominal_array_local_azimuth_deg": 0.0,
+      "bearing_truth_deg": null,
+      "pose_evidence": "Same approximate user-reported corner array pose as 3-a. Source xy derived by extending new front to target 2 m; not an independent wall-distance measurement.",
+      "obstacle_planned": null,
+      "height_m_carried_plan": 0.45,
+      "playback_directory": "outputs/hardware_measurements/custom-corner-2m-001",
+      "playback_command": ".venv/bin/python scripts/record_microphone.py --device UMA16 --channels 16 --rate 48000 --seconds 15 --countdown 5 --wait-for-enter --playback --output outputs/hardware_measurements/custom-corner-2m-001",
+      "background_collection_policy": "skipped_by_user_for_remaining_collection",
+      "setup_instruction": "Do not move or rotate array. Move phone from 1 m to 2 m along same front ray. Same phone orientation toward array, source outlet height 0.45 m, canonical WAV and playback volume.",
+      "file_registration": {
+        "files_present": {
+          "recording.wav": true,
+          "report.json": true,
+          "preview_mono_normalized.wav": true,
+          "waveforms.png": true
+        },
+        "capture_metadata": {
+          "host_capture_request_kst": "2026-10-20T22:28:27.643085+09:00",
+          "duration_s": 15.0,
+          "sample_rate_hz": 48000,
+          "channels": 16,
+          "frames": 720000,
+          "capture_mode": "manual_external_playback"
+        },
+        "new_signal_analysis_executed": false
+      },
+      "analysis_status": "not_analyzed_awaiting_explicit_user_request"
+    },
+    {
+      "id": "3-c",
+      "name": "corner_array_front_2m_midpoint_obstacle",
+      "status": "completed_as_reported_by_user_files_present",
+      "array_center_room_xyz_m_reported_or_derived": [
+        3.0500000000000003,
+        0.3,
+        0.45
+      ],
+      "array_yaw_deg": 135.0,
+      "source_room_xyz_m_derived": [
+        1.6357864376269053,
+        1.7142135623730952,
+        0.45
+      ],
+      "target_distance_m": 2.0,
+      "obstacle": {
+        "material": "acrylic",
+        "width_m": 1.8,
+        "height_m": 1.0,
+        "bottom_height_m": 0.0,
+        "thickness_m": null,
+        "thickness_policy": "Negligible by user instruction, not measured",
+        "planar_center_room_xy_m_derived": [
+          2.342893218813453,
+          1.0071067811865475
+        ],
+        "orientation_planned": "Broad face perpendicular to the current rotated microphone-speaker line",
+        "distance_from_array_m": 1.0,
+        "distance_from_speaker_m": 1.0,
+        "status": "user_reported_collection_complete_under_final_planned_setup; exact_pose_not_independently_measured"
+      },
+      "background_collection_policy": "skipped_by_user_for_remaining_collection",
+      "note": "User revised sequence to source distances 2 m then 1.5 m, keeping obstacle 1 m in array front for both. No analysis or background recording.",
+      "playback_directory": "outputs/hardware_measurements/custom-corner-obstacle-2m-001",
+      "playback_command": ".venv/bin/python scripts/record_microphone.py --device UMA16 --channels 16 --rate 48000 --seconds 15 --countdown 5 --wait-for-enter --playback --output outputs/hardware_measurements/custom-corner-obstacle-2m-001",
+      "file_presence_at_plan_revision": {
+        "recording.wav": false,
+        "report.json": false
+      },
+      "file_registration": {
+        "files_present": {
+          "recording.wav": true,
+          "report.json": true,
+          "preview_mono_normalized.wav": true,
+          "waveforms.png": true
+        },
+        "capture_metadata": {
+          "host_capture_request_kst": "2026-10-20T22:33:49.096981+09:00",
+          "duration_s": 15.0,
+          "sample_rate_hz": 48000,
+          "channels": 16,
+          "frames": 720000,
+          "capture_mode": "manual_external_playback"
+        },
+        "new_signal_analysis_executed": false
+      },
+      "analysis_status": "not_analyzed_awaiting_explicit_user_request"
+    },
+    {
+      "id": "3-d",
+      "name": "corner_array_front_4m_obstacle_at_3m",
+      "status": "completed_as_reported_by_user_files_present",
+      "array_center_room_xyz_m_reported_or_derived": [
+        3.0500000000000003,
+        0.3,
+        0.45
+      ],
+      "array_yaw_deg": 135.0,
+      "source_room_xyz_m_derived": [
+        0.22157287525381042,
+        3.12842712474619,
+        0.45
+      ],
+      "target_distance_m": 4.0,
+      "obstacle": {
+        "material": "acrylic",
+        "width_m": 1.8,
+        "height_m": 1.0,
+        "bottom_height_m": 0.0,
+        "thickness_m": null,
+        "thickness_policy": "Negligible by user instruction, not measured",
+        "planar_center_room_xy_m_derived": [
+          0.9286796564403579,
+          2.4213203435596427
+        ],
+        "orientation_planned": "Broad face perpendicular to the current rotated microphone-speaker line",
+        "distance_from_array_m": 3.0,
+        "distance_from_speaker_m": 1.0,
+        "status": "user_reported_collection_complete_under_final_planned_setup; exact_pose_not_independently_measured",
+        "distance_basis": "User revised source distance 4 m and panel-source gap 1 m; panel lies between array and source, hence array-panel distance 3 m."
+      },
+      "background_collection_policy": "skipped_by_user_for_remaining_collection",
+      "note": "User replaces 1.5 m source / obstacle at 1 m plan with source at 4 m and panel-source gap 1 m. Panel must move to 3 m from array; previous fixed-obstacle policy no longer applies to 3-d. No analysis or background capture.",
+      "source_room_xyz_m_independently_measured": null,
+      "bearing_truth_deg": null,
+      "nominal_array_local_azimuth_deg": 0.0,
+      "pose_evidence": "Source and panel coordinates derived along same approximate reported array front; not independently measured positions or exact bearing truth.",
+      "setup_instruction": "Retain array corner pose. Place speaker outlet 4 m in array front, height 0.45 m facing array; panel centered on same ray at 3 m, broad face perpendicular to ray, floor-standing as before. Same WAV and volume.",
+      "playback_directory": "outputs/hardware_measurements/custom-corner-obstacle-4m-001",
+      "playback_command": ".venv/bin/python scripts/record_microphone.py --device UMA16 --channels 16 --rate 48000 --seconds 15 --countdown 5 --wait-for-enter --playback --output outputs/hardware_measurements/custom-corner-obstacle-4m-001",
+      "previously_planned_distances_m": [
+        1.0,
+        1.5
+      ],
+      "file_registration": {
+        "files_present": {
+          "recording.wav": true,
+          "report.json": true,
+          "preview_mono_normalized.wav": true,
+          "waveforms.png": true
+        },
+        "capture_metadata": {
+          "host_capture_request_kst": "2026-10-20T22:47:58.162553+09:00",
+          "duration_s": 15.0,
+          "sample_rate_hz": 48000,
+          "channels": 16,
+          "frames": 720000,
+          "capture_mode": "manual_external_playback"
+        },
+        "new_signal_analysis_executed": false
+      },
+      "analysis_status": "not_analyzed_awaiting_explicit_user_request"
+    }
+  ],
+  "old_unmeasured_handheld_takes_remain_excluded": true,
+  "parent_fixed_session": "outputs/hardware_session/20261020T121529.148082Z-custom-front-fixed/session.json",
+  "previous_collection_plan": "outputs/hardware_session/20261020T133545.775472Z-corner-obstacle-4m-revision/collection_plan.json",
+  "collection_order": [
+    "1-a",
+    "1-b",
+    "2-b",
+    "2-a",
+    "3-a",
+    "3-b",
+    "3-c",
+    "3-d"
+  ],
+  "order_change_reason": "User revises 3-d to microphone-source 4 m, panel-source 1 m; panel at 3 m from array. Earlier 3-c remains unchanged.",
+  "background_reference_note": "Existing central 1 m background remains preserved. No new obstacle/corner background is requested or represented as measured.",
+  "analysis_resume_rule": "Do not analyze the seven new conditions, simulate them, or review their waveforms until the user explicitly asks. This summary only checks file existence, capture metadata and previously generated results."
+}

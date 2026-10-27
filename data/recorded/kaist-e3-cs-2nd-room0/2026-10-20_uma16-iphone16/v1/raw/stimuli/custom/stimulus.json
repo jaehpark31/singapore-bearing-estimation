@@ -1,0 +1,47 @@
+{
+  "kind": "canonical_custom_playback_and_simulation_source",
+  "source_url": "https://www.youtube.com/watch?v=A7stBDO6FPc",
+  "source_title": "Help, Help Me! Sound effect from tiktok.",
+  "source_author": "GiraffePaparazzi",
+  "selection": "entire video/audio as explicitly requested by user; no cropping or tiling",
+  "video_duration_s_metadata": 8,
+  "downloaded": {
+    "file": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/source.webm",
+    "sha256": "eeb13a01f01a242cefe7b3f5793c1175fd7b790c9ff391ff86e05eff6579a1d1",
+    "format_id": "251-20",
+    "audio_codec": "opus"
+  },
+  "decoded": {
+    "file": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/source_decoded.wav",
+    "sha256": "9d1c478e4c62b76e88ad8d45e8b25597fac31ef25c7644813aaa002c844aa025",
+    "sample_rate_hz": 48000,
+    "channels": 2,
+    "frames": 366592,
+    "duration_s": 7.637333333333333,
+    "peak_abs": 0.9781671762466431
+  },
+  "preprocessing": "Decode full downloaded stream; mean across input channels, rational resample if needed, remove DC, peak normalization, digital gain 0.8 exactly once; prepend/append 2 s digital silence; write PCM_24 WAV.",
+  "canonical_wav": "outputs/hardware_stimulus/20261020T114919.938856Z-custom-source/playback_48k_mono_pad2s.wav",
+  "canonical_sha256": "87d2f8cfed1824a231fb0dbc33ae75fd8b6e705713409eaf7f1321769f77cc70",
+  "sample_rate_hz": 48000,
+  "channels": 1,
+  "subtype": "PCM_24",
+  "frames": 558592,
+  "duration_s": 11.637333333333334,
+  "padding_before_s": 2,
+  "padding_after_s": 2,
+  "content_interval_s": [
+    2,
+    9.637333333333334
+  ],
+  "peak_abs": 0.7999999523162842,
+  "gain_after_peak_normalization": 0.8,
+  "simulation_input_policy": "Read this canonical WAV PCM unchanged. Do not run load_mono again, renormalize, tile, crop or substitute another YouTube stream.",
+  "capture_plan": {
+    "seconds": 15,
+    "countdown_s": 5,
+    "playback_count": 1,
+    "manual_response_allowance_s": 3.362666666666666
+  },
+  "scope": "Shared source waveform. Does not model iPhone speaker response, real room response or microphone transfer functions."
+}
