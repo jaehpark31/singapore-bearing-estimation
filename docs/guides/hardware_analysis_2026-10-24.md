@@ -150,7 +150,7 @@
 
 .venv/bin/bearing plot-recorded-dataset \
   --dataset data/recorded/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/v1 \
-  --analysis-run outputs/realworld_srp_phat/2026-10-24_kaist-e3-cs-2nd-room0_capture-2026-10-20_run-02 \
+  --analysis-run outputs/realworld_srp_phat/2026-10-27_kaist-e3-cs-2nd-room0_capture-2026-10-20_run-03 \
   --output outputs/realworld_srp_phat_figures/2026-10-27_kaist-e3-cs-2nd-room0_saved-evidence-redraw
 ```
 
