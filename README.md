@@ -1,65 +1,56 @@
 # Singapore bearing estimation
 
-실물 UMA16 녹음과 pyroomacoustics 시뮬레이션으로 **수평 방위각**을 추정하는 Python 3.12 프로젝트입니다.
-새 실측 분석의 기본 추정기는 pyroomacoustics SRP-PHAT(`pra`)입니다.
+마이크 배열의 다채널 신호로 **수평 방위각**을 추정하고, 시뮬레이션과 실물 녹음에서 결과를 비교하는 연구용 Python 프로젝트입니다.
+방의 반사·잡음·배열 기하·음원의 움직임이 추정에 미치는 영향을 재현 가능한 실험으로 살펴봅니다.
 
-## 인계받았다면 여기서 시작
+## 주요 기능
 
-현재 실측은 **kaist-e3-cs-2nd-room0 · 2026-10-20**입니다.
-[데이터·수집 사양](data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/README.md)과 [분석·그림·3D 재생](results/realworld/kaist-e3-cs-2nd-room0/2026-10-24_srp-phat_distance-obstacle-comparison/README.md)을 구분해 보관합니다.
-데이터는 출처·수집일·장치·조건·원본 해시를, 분석은 **어떤 데이터로 / 무슨 작업을 / 언제 / 왜 했는지**를 기록합니다.
+- **시뮬레이션:** pyroomacoustics로 방·배열·음원 배치를 구성하고, 정적·이동 음원과 잡음·간섭 조건을 실험합니다.
+- **추정기 비교:** pyroomacoustics SRP-PHAT, 기존 custom SRP-PHAT, Mel 가중 방식의 결과를 같은 입력에서 비교합니다. 실측 분석의 기본 추정기는 pyroomacoustics 구현(`pra`)입니다.
+- **실측 분석:** UMA16 다채널 WAV와 채널 기하를 사용해 방위각·주파수 대역별 경향을 분석하고, 그림과 3D 재생 화면으로 확인합니다. 3D 화면에서도 추정 대상은 수평 방위각입니다.
+
+## 저장소 구성
 
 ```text
+src/bearing_estimation/  # 추정기·음향 모델·실험 실행·평가·입출력·시각화
+tests/                  # 수치 계산과 데이터 입출력 검증
+configs/                # 실험 조건과 처리 설정
+scripts/                # 하드웨어 녹음·무결성 검사·전체 재현 도구
 data/
-  realworld/<장소>/<수집일>_<녹음장치>-<음원장치>/
-    README.md               # 출처·녹음 사양·배치·수집 조건
-    dataset.json, raw/, calibration/
-  simulation/<입력자료명>/   # 출처·선택 규칙·원본 해시를 가진 고정 시뮬레이션 입력
+  simulation/           # 출처·선택 규칙·해시를 기록한 시뮬레이션 입력
+  realworld/            # 장소·수집일·장치별 원본 녹음과 수집 사양
 results/
-  realworld/<장소>/<분석일>_<작업>_<목적>/
-    README.md               # 입력 데이터 링크·분석 목적·설정·해석·재현 명령
-    analysis_manifest.json  # 입력 ID·버전·해시, 분석 기록, 결과 체크섬
-    figures/, azimuth_playback.html
-  simulation/<실험명>/       # 기존 시뮬레이션 수치·설정 기록
-src/bearing_estimation/     # 수치 커널·실험 실행·평가·입출력·시각화
-tests/                     # 정확성·입출력·원본 보존 검사
-configs/                   # 시뮬레이션 실험 설정
-outputs/                   # 새 실행의 임시 작업 공간, Git 제외
+  simulation/           # 보관된 시뮬레이션 결과
+  realworld/            # 장소·분석일·작업·목적별 실측 분석과 시각화
+docs/                   # 설치·실험·설정·구현 안내
+outputs/                # 새 실행 결과, Git 제외
 ```
 
-`realworld`는 직접 수집한 실측, `simulation`은 시뮬레이션용 입력·독립 시뮬레이션 결과입니다.
-실측 분석에 포함된 비교용 합성 모델은 해당 분석의 `simulated_unobstructed_references/`에 표시합니다.
-새 시뮬레이션 결과도 `<분석일>_<작업>_<목적>`으로 이름을 짓고 입력·seed·설정·목적을 기록합니다.
+데이터의 출처·사양은 각 데이터 폴더의 README와 manifest에, 분석의 입력·목적·설정·해석은 각 결과 폴더에 기록합니다.
+새 실행은 `outputs/<실험>/<새 run-id>/`에 만들고, 검토한 결과는 `results/`에 보관합니다.
 
-## 설치·확인
+## 빠른 시작
 
-Git LFS를 설치한 뒤 이 브랜치를 받습니다. 오디오·NPZ는 LFS로, 설명·CSV·그림·HTML은 일반 Git으로 보관합니다.
+Python **3.12**, macOS 또는 Linux 환경에서 저장소 루트를 기준으로 실행합니다.
 
 ```sh
-git clone --branch task/uma16-realworld-preflight https://github.com/jaehpark31/singapore-bearing-estimation.git
-cd singapore-bearing-estimation
-git lfs install
-git lfs pull
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -c requirements.lock -e '.[dev]'
-python scripts/check_integrity.py
-python -m unittest discover -s tests -v
+bearing verify-data
+
+bearing paired-static --profile srp --max-speakers 1 --limit-conditions 1 --snr-db 20 --frames-per-case 2 --output outputs/quickstart/run-001
+bearing plot --run outputs/quickstart/run-001 --kind summary --output outputs/quickstart/figures-001
 ```
 
-데이터를 나중에 받으려면 `GIT_LFS_SKIP_SMUDGE=1 git clone ...`을 사용합니다.
-그 상태에서는 `python scripts/check_integrity.py --allow-lfs-pointers`로 파일 ID만 확인할 수 있습니다.
-실제 분석 전에는 `git lfs pull`이 필요합니다. 상세 설치·문제 해결은 [환경 설정](docs/onboarding.md)을 봅니다.
+고정된 LibriSpeech 입력으로 custom/PRA SRP-PHAT의 작은 비교 실험을 실행합니다.
+결과 그림은 `outputs/quickstart/figures-001/summary.png`입니다. 다시 실행할 때는 새 출력 폴더명을 사용합니다.
+실측 오디오와 대용량 분석 파일은 **Git LFS**로 관리하며, 사용 전 `git lfs install`과 `git lfs pull`이 필요합니다.
 
-## 개발·새 실험
+## 문서
 
-- 실측 데이터의 분석·결과 해석: [거리·장애물 분석](results/realworld/kaist-e3-cs-2nd-room0/2026-10-24_srp-phat_distance-obstacle-comparison/README.md)
-- 새 하드웨어 취득과 기록 규칙: [실측 작업](docs/hardware.md)
-- 코드 책임과 수치 규약: [아키텍처](docs/architecture.md)
-- 기존 시뮬레이션 재현: [실험 목록](docs/experiment_catalog.md), [전체 재현](docs/reproduction.md)
-- 마이크 공식 자료: [UMA-8 / UMA16 매뉴얼](docs/hardware/README.md)
-
-새 실행은 `outputs/<실험>/<새 run-id>/`에 만듭니다. 검토한 분석 폴더를 `results/realworld/` 또는
-`results/simulation/`에 같은 형식 그대로 보관합니다. 원본 수정은 새 데이터 버전,
-반복 취득은 새 take, 분석 변경은 새 run으로 구분합니다.
-과거 실행·실패 결과는 Git 이력으로 확인하며 현재 작업 폴더에 복사본을 계속 쌓지 않습니다.
+- [설치·환경 설정](docs/onboarding.md) · [입력 데이터와 출처](docs/data_sources.md)
+- [실험 목록](docs/experiment_catalog.md) · [결과 재현](docs/reproduction.md) · [시각화](docs/visualization.md)
+- [실물 마이크 녹음·분석](docs/hardware.md) · [UMA 매뉴얼](docs/hardware/README.md)
+- [아키텍처](docs/architecture.md) · [설정](docs/configuration.md) · [한계](docs/limitations.md)
+- [진행 상황과 실험 기록](progress.md)
