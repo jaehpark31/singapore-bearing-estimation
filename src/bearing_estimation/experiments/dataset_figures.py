@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 from bearing_estimation.io.files import sha256
-from bearing_estimation.io.study_layout import NAMES as F
+from bearing_estimation.io.analysis_layout import NAMES as F
 from bearing_estimation.visualization.dataset_analysis import plot_dataset
 
 

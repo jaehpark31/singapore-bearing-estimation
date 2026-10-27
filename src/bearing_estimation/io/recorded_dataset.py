@@ -51,10 +51,10 @@ def verify_recorded_dataset(root, allow_lfs_pointers=False):
 
 
 def curate_recorded_dataset(spec, root, project):
-    """Import intact capture folders into a new study, without aliases or moving inputs."""
+    """Import intact captures into data/realworld, without aliases or moving inputs."""
     project, root = Path(project).resolve(), Path(root).resolve()
-    if not root.is_relative_to(project / "studies") or root.exists():
-        raise ValueError("dataset must be a NEW directory under studies/")
+    if not root.is_relative_to(project / "data/realworld") or root.exists():
+        raise ValueError("dataset must be a NEW directory under data/realworld/")
     geometry = contained(project, spec["geometry_source"])
     if not geometry.is_file():
         raise ValueError("confirmed geometry source is missing")

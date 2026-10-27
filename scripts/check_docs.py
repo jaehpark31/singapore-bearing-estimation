@@ -9,8 +9,8 @@ errors = []
 documents = (
     list(ROOT.glob("*.md"))
     + list((ROOT / "docs").rglob("*.md"))
-    + list((ROOT / "reference_results").rglob("*.md"))
-    + list((ROOT / "studies").rglob("*.md"))
+    + list((ROOT / "data").rglob("*.md"))
+    + list((ROOT / "results").rglob("*.md"))
 )
 for document in documents:
     for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", document.read_text()):

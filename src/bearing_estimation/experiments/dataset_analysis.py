@@ -1,6 +1,7 @@
 """Analyze a verified recording dataset with common settings and explicit pose evidence."""
 
 import json
+from datetime import datetime
 from pathlib import Path
 import numpy as np
 import soundfile as sf
@@ -16,7 +17,7 @@ from bearing_estimation.io.files import sha256
 from bearing_estimation.io.recorded_dataset import contained, verify_recorded_dataset
 from bearing_estimation.io.recordings import read_recording, read_channel_geometry
 from bearing_estimation.io.tables import write_csv
-from bearing_estimation.io.study_layout import NAMES as F, band_folder
+from bearing_estimation.io.analysis_layout import NAMES as F, band_folder
 
 BANDS = {"broadband": (300, 4000), "low": (300, 1000), "mid": (1000, 2000), "high": (2000, 4000)}
 
@@ -25,6 +26,11 @@ def configure_parser(parser):
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--conditions", nargs="+")
     parser.add_argument("--include-simulations", action="store_true")
+    parser.add_argument(
+        "--purpose",
+        default="Compare horizontal bearing behavior across recorded placement, distance and obstacle conditions.",
+        help="Research question recorded in the summary and analysis manifest",
+    )
     parser.add_argument("--output", type=Path, required=True)
 
 
@@ -300,6 +306,9 @@ def run(args):
     if simulation_metrics:
         write_csv(args.output / F["simulation_metrics"], simulation_metrics)
     summary = dict(
+        analysis_date=datetime.now().astimezone().date().isoformat(),
+        analysis_task="srp-phat-distance-obstacle-comparison",
+        analysis_purpose=args.purpose,
         dataset_id=dataset["dataset_id"],
         dataset_version=dataset["version"],
         dataset_root=str(args.dataset),

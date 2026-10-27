@@ -6,6 +6,6 @@
     ".ruff_cache": true
   },
   "search.exclude": {
-    "studies/**/dataset/raw/**": true
+    "data/realworld/**/raw/**": true
   }
 }

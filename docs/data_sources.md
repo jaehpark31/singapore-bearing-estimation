@@ -1,6 +1,6 @@
 # Inputs, attribution and restoration
 
-## LibriSpeech fixture
+## Fixed LibriSpeech simulation inputs
 
 The repository contains an unchanged 24-utterance selection from OpenSLR SLR12 LibriSpeech
 `dev-clean`, 8 speakers × 3 utterances, original 16 kHz mono FLAC, about 3 MiB.
@@ -8,7 +8,7 @@ The repository contains an unchanged 24-utterance selection from OpenSLR SLR12 L
 - Credit: **LibriSpeech (c) 2014 by Vassil Panayotov**.
 - Source: <https://www.openslr.org/12/>.
 - License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- Original notice: `data/fixtures/librispeech_dev_clean_subset/LICENSE.TXT`.
+- Original notice: `data/simulation/librispeech_dev_clean_subset/LICENSE.TXT`.
 - Manifest: archive URL/MD5, exact members, utterance/speaker IDs, file SHA-256, format and selection.
 
 The subset balanced the official speaker sex labels and selected the first three
@@ -20,7 +20,7 @@ bearing verify-data
 ```
 
 Expect 24 utterances, 8 speakers, passed. See [onboarding](onboarding.md#3-verify-the-inputs)
-for installation. The fixture itself is unchanged. Simulation preprocessing creates
+for installation. The fixed subset itself is unchanged. Simulation preprocessing creates
 resampled/excerpted/normalized waveforms and records the input hashes and effective settings.
 
 ## Restore missing speech files
@@ -46,15 +46,21 @@ UMA-16 uses the project's documented geometric coordinates. UMA-8 acoustic-port 
 RAW channel mapping are unverified: the seven-microphone ring remains a proxy. Input fixture,
 geometric assumptions and code licensing are separate. See [NOTICE](../NOTICE.md).
 
-## New data
+## Real-world recordings and new inputs
 
-Keep downloaded archives under ignored `data/raw/`. Curated field recordings are versioned under
-[`studies/<site>/<capture-date>/`](../studies/kaist-e3-cs-2nd-room0/2026-10-20/README.md):
-each study contains its description, `dataset/` and retained `analysis/` results.
-Binary audio and NPZ use Git LFS. Input manifests preserve original bytes and selection.
-New runs start under `outputs/<experiment>/<run-id>/` and use the same result format;
-reviewed runs are moved into the study without an export or alias layer.
-Document origin, permission,
-IDs, hashes, format, calibration and clock alignment. Use a separate configuration and run ID.
-Before learned models, split speaker/room/trajectory/noise recordings between tuning and final
-evaluation. Keep the fixture unchanged and document the new dataset separately.
+The [2026-10-20 UMA16 collection](../data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/README.md) records the actual room,
+source provenance, acquisition specifications, eight conditions and calibration limits.
+Curated field recordings live under `data/realworld/<site>/<capture-date>_<devices>/`.
+Keep collection specifications with the inputs; preserve registered originals and hashes.
+The dataset ID/version remain stable across a folder rename. Historical `original_path` fields
+record where capture occurred; current registered `path`/`wav` fields are dataset-relative.
+
+Analyses live separately under `results/realworld/<site>/<analysis-date>_<task>_<purpose>/`.
+Their manifests identify the exact input dataset/version/root/hash and analysis date/task/purpose.
+Independent simulations use `data/simulation/` for pinned inputs and `results/simulation/` for results.
+Reviewed results retain the same native format produced under `outputs/<experiment>/<run-id>/`.
+
+Keep downloaded source archives under ignored `data/raw/`. Document origin, permission,
+IDs, hashes, format, calibration and clock alignment for each new dataset. Use a separate
+configuration and run ID. Before learned models, split speaker/room/trajectory/noise recordings
+between tuning and final evaluation. Keep the existing fixed LibriSpeech subset unchanged.

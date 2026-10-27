@@ -19,7 +19,7 @@ from bearing_estimation.visualization.style import break_wrap
 
 class PipelineTests(unittest.TestCase):
     def test_real_speech_rir_and_all_estimator_contracts(self):
-        fixture = Path(__file__).parents[1] / "data/fixtures/librispeech_dev_clean_subset/audio"
+        fixture = Path(__file__).parents[1] / "data/simulation/librispeech_dev_clean_subset/audio"
         speech = load_mono(sorted(fixture.glob("**/*.flac"))[0], 48000)[:96000]
         geometries = [uma16_v2_documented(), uma8_proxy(36, seed=17)]
         rendered, _ = render_shared_shoebox(
@@ -67,7 +67,7 @@ class PipelineTests(unittest.TestCase):
                 FrameEstimator(geometry, method).predict(np.full((7, 1920), np.nan))
 
     def test_restoration_preserves_all_pinned_audio_and_rejects_changed_archive(self):
-        fixture = Path(__file__).parents[1] / "data/fixtures/librispeech_dev_clean_subset"
+        fixture = Path(__file__).parents[1] / "data/simulation/librispeech_dev_clean_subset"
         manifest = json.loads((fixture / "manifest.json").read_text())
         with tempfile.TemporaryDirectory() as temporary:
             base = Path(temporary)

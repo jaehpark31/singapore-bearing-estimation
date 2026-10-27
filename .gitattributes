@@ -1,14 +1,14 @@
-# Keep reference results, audio and manufacturer PDFs byte-stable across platforms.
-reference_results/** -text whitespace=cr-at-eol
-data/fixtures/** -text
+# Keep saved evidence, audio and manufacturer PDFs byte-stable across platforms.
+results/** -text whitespace=cr-at-eol
+data/simulation/** -text
 docs/hardware/official/** -text
 *.py text eol=lf
 *.md text eol=lf
 *.yml text eol=lf
-studies/** -text whitespace=cr-at-eol
-studies/**/dataset/raw/**/*.wav filter=lfs diff=lfs merge=lfs -text
-studies/**/dataset/raw/**/*.flac filter=lfs diff=lfs merge=lfs -text
-studies/**/dataset/raw/**/*.webm filter=lfs diff=lfs merge=lfs -text
-studies/**/dataset/raw/stimuli/**/*.info.json filter=lfs diff=lfs merge=lfs -text
-studies/**/analysis/**/*.wav filter=lfs diff=lfs merge=lfs -text
-studies/**/analysis/**/*.npz filter=lfs diff=lfs merge=lfs -text
+data/realworld/** -text whitespace=cr-at-eol
+data/realworld/**/raw/**/*.wav filter=lfs diff=lfs merge=lfs -text
+data/realworld/**/raw/**/*.flac filter=lfs diff=lfs merge=lfs -text
+data/realworld/**/raw/**/*.webm filter=lfs diff=lfs merge=lfs -text
+data/realworld/**/raw/stimuli/**/*.info.json filter=lfs diff=lfs merge=lfs -text
+results/realworld/**/*.wav filter=lfs diff=lfs merge=lfs -text
+results/realworld/**/*.npz filter=lfs diff=lfs merge=lfs -text

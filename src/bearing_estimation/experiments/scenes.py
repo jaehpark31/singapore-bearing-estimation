@@ -216,7 +216,7 @@ def run(args):
 def configure_parser(parser):
     parser.add_argument("--config", type=Path, default=Path("configs/scenes.json"))
     parser.add_argument(
-        "--data", type=Path, default=Path("data/fixtures/librispeech_dev_clean_subset")
+        "--data", type=Path, default=Path("data/simulation/librispeech_dev_clean_subset")
     )
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--suite", choices=["mel", "pra"], default="mel")

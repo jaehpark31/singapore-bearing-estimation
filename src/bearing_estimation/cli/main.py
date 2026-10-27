@@ -49,13 +49,13 @@ def parser():
         command.set_defaults(handler=module.run)
     command = sub.add_parser("verify-data", help="Check every fixture hash and native audio format")
     command.add_argument(
-        "--data", type=Path, default=Path("data/fixtures/librispeech_dev_clean_subset")
+        "--data", type=Path, default=Path("data/simulation/librispeech_dev_clean_subset")
     )
     command = sub.add_parser(
         "restore-data", help="Restore the pinned fixture from a local dev-clean archive"
     )
     command.add_argument(
-        "--data", type=Path, default=Path("data/fixtures/librispeech_dev_clean_subset")
+        "--data", type=Path, default=Path("data/simulation/librispeech_dev_clean_subset")
     )
     command.add_argument("--archive", type=Path, required=True)
     command = sub.add_parser("compare", help="Compare numeric CSV evidence, excluding timings")
@@ -127,7 +127,7 @@ def main(argv=None):
             project = Path.cwd().resolve()
             if not output.is_relative_to(project / "outputs"):
                 raise ValueError(
-                    "Use a new outputs/<experiment>/<run> directory; source/data/reference_results are protected"
+                    "Use a new outputs/<experiment>/<run> directory; source/data/results are protected"
                 )
             if output.exists() and any(output.iterdir()):
                 raise ValueError("Output directory is not empty; choose a new run ID")

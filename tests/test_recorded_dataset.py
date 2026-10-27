@@ -43,7 +43,7 @@ class RecordedDatasetTests(unittest.TestCase):
                     )
                 ],
             )
-            root = project / "studies" / "test" / "dataset"
+            root = project / "data/realworld/test/session"
             result = curate_recorded_dataset(spec, root, project)
             self.assertEqual(result["integrity"], "passed")
             self.assertFalse(source.is_symlink())
@@ -60,7 +60,7 @@ class RecordedDatasetTests(unittest.TestCase):
             source = project / "outputs/take"
             source.mkdir(parents=True)
             (source / "recording.wav").write_bytes(b"audio")
-            root = project / "studies/test/dataset"
+            root = project / "data/realworld/test/session"
             with self.assertRaisesRegex(ValueError, "geometry"):
                 curate_recorded_dataset(dict(geometry_source="missing.json"), root, project)
             self.assertFalse(source.is_symlink())

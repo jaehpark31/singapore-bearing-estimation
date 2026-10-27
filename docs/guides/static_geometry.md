@@ -12,7 +12,7 @@ Arrays include UMA-16 and assumed seven-microphone rings. See [configuration](..
 ## Quick example
 
 ```sh
-bearing static --conditions configs/conditions_smoke.json --speech-glob 'data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac' --max-speech-files 1 --limit-conditions 1 --max-frames-per-case 2 --uma8-radius-mm 36 --output outputs/static/smoke-001
+bearing static --conditions configs/conditions_smoke.json --speech-glob 'data/simulation/librispeech_dev_clean_subset/audio/**/*.flac' --max-speech-files 1 --limit-conditions 1 --max-frames-per-case 2 --uma8-radius-mm 36 --output outputs/static/smoke-001
 bearing plot --run outputs/static/smoke-001 --kind summary --output outputs/static/smoke-figures-001
 ```
 
@@ -22,8 +22,8 @@ Open `outputs/static/smoke-figures-001/summary.png`.
 ## Full static comparison
 
 ```sh
-bearing static --conditions configs/conditions_pilot.json --speech-glob 'data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac' --uma8-radius-mm 30 36 42 --output outputs/static/run-001
-bearing compare --expected reference_results/simulation/static/frames.csv --actual outputs/static/run-001/frames.csv
+bearing static --conditions configs/conditions_pilot.json --speech-glob 'data/simulation/librispeech_dev_clean_subset/audio/**/*.flac' --uma8-radius-mm 30 36 42 --output outputs/static/run-001
+bearing compare --expected results/simulation/static/frames.csv --actual outputs/static/run-001/frames.csv
 bearing plot --run outputs/static/run-001 --kind summary --output outputs/static/figures-001
 ```
 
@@ -33,10 +33,10 @@ Use all 24 utterances; `--one-per-parent` selects only 8.
 ## Array geometry
 
 ```sh
-bearing static --conditions configs/conditions_geometry_sensitivity.json --speech-glob 'data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac' --uma8-radius-mm 30 36 42 --uma8-angular-jitter-deg 0 5 10 --output outputs/geometry/sensitivity-001
-bearing compare --expected reference_results/simulation/geometry_sensitivity/frames.csv --actual outputs/geometry/sensitivity-001/frames.csv
-bearing static --conditions configs/conditions_geometry_sensitivity.json --speech-glob 'data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac' --uma8-radius-mm 30 36 42 --uma8-angular-jitter-deg 0 5 10 --estimator-use-nominal-ring --output outputs/geometry/mismatch-001
-bearing compare --expected reference_results/simulation/geometry_mismatch/frames.csv --actual outputs/geometry/mismatch-001/frames.csv
+bearing static --conditions configs/conditions_geometry_sensitivity.json --speech-glob 'data/simulation/librispeech_dev_clean_subset/audio/**/*.flac' --uma8-radius-mm 30 36 42 --uma8-angular-jitter-deg 0 5 10 --output outputs/geometry/sensitivity-001
+bearing compare --expected results/simulation/geometry_sensitivity/frames.csv --actual outputs/geometry/sensitivity-001/frames.csv
+bearing static --conditions configs/conditions_geometry_sensitivity.json --speech-glob 'data/simulation/librispeech_dev_clean_subset/audio/**/*.flac' --uma8-radius-mm 30 36 42 --uma8-angular-jitter-deg 0 5 10 --estimator-use-nominal-ring --output outputs/geometry/mismatch-001
+bearing compare --expected results/simulation/geometry_mismatch/frames.csv --actual outputs/geometry/mismatch-001/frames.csv
 ```
 
 Expect 9,600 rows per run. Sensitivity uses the perturbed coordinates for rendering and estimation.

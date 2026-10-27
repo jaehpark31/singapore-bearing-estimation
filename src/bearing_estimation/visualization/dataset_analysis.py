@@ -9,7 +9,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from bearing_estimation.io.recordings import load_recorded_bearings
 from bearing_estimation.io.tables import read_csv
-from bearing_estimation.io.study_layout import NAMES as F, FIGURES, band_folder
+from bearing_estimation.io.analysis_layout import NAMES as F, FIGURES, band_folder
 from bearing_estimation.visualization.hardware_replay import replay_payload
 
 

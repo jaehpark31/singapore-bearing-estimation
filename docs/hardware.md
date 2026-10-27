@@ -1,6 +1,7 @@
 # 실측 작업
 
-현재 배치·수집 자료·수치 결과는 [실험 README](../studies/kaist-e3-cs-2nd-room0/2026-10-20/README.md)에 있습니다.
+현재 배치·수집 자료는 [데이터 README](../data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/README.md)에,
+수치·시각화는 [분석 README](../results/realworld/kaist-e3-cs-2nd-room0/2026-10-24_srp-phat_distance-obstacle-comparison/README.md)에 있습니다.
 이 문서는 **새 녹음을 만들 때 필요한 절차**만 다룹니다.
 
 ## 취득
@@ -25,13 +26,14 @@ Enter → 5초 카운트다운 → **녹음 시작 표시 후 음원을 한 번 
 
 ## 기록과 데이터셋
 
-`studies/<site>/<capture-date>/dataset/dataset.json`을 기준으로 음원 선택·단위·조건·원본 SHA-256을 관리합니다.
+`data/realworld/<site>/<수집일>_<녹음장치>-<음원장치>/dataset.json`을 기준으로
+음원 선택·단위·조건·원본 SHA-256을 관리합니다. 같은 위치의 README에는 수집 출처와 사양을 씁니다.
 반복 취득은 새 take ID를 쓰고, 기존 원본을 덮어쓰지 않습니다.
 채널 대응은 확인한 `calibration/geometry.json`을 재사용하며 같은 장치·펌웨어·원본 채널 경로의
 단순 USB 재연결마다 16개를 다시 검사하지 않습니다. 배열의 이동·회전은 방 안 pose에 기록합니다.
 
 초기 채널 대응은 각 물리 마이크에 가까이 놓은 음원으로 독립 확인했습니다.
-이는 감도·위상 교정과 구별합니다. 근거와 원본은 현재 study의 `dataset/calibration/`, `raw/channel_probes/`에 있습니다.
+이는 감도·위상 교정과 구별합니다. 근거와 원본은 해당 데이터의 `calibration/`, `raw/channel_probes/`에 있습니다.
 측정하지 않은 값은 null로 두며, 대략적인 구석 각도와 handheld take를 정확도 정답으로 쓰지 않습니다.
 
 ## 분석과 보관
@@ -43,7 +45,9 @@ PRA SRP-PHAT, Hann 40 ms / hop 20 ms / 2° 격자 / 300–4,000 Hz가 현재 기
 `analyze-recorded-dataset`은 원본과 확인된 기하를 사용하고 원본 음원의 거친 정렬·활성 표시는
 오프라인 평가에만 씁니다. 위치·정답 각도는 추정기에 입력하지 않습니다.
 `plot-recorded-dataset`과 `replay-recordings`는 저장 결과를 읽어 추정을 재계산하지 않습니다.
-모든 재현 명령은 [현재 실험 README](../studies/kaist-e3-cs-2nd-room0/2026-10-20/README.md)에 있습니다.
+모든 재현 명령은 [분석 README](../results/realworld/kaist-e3-cs-2nd-room0/2026-10-24_srp-phat_distance-obstacle-comparison/README.md)에 있습니다.
 
-새 결과도 study에 저장된 결과와 **같은 폴더·파일 형식**입니다. 검토 후 폴더를 study의 `analysis/`에 옮기면 됩니다.
-GitHub와 로컬이 같은 경로를 사용하며 배포용 변환·심볼릭 링크는 만들지 않습니다.
+새 결과도 저장된 결과와 같은 폴더·파일 형식입니다.
+`--purpose '분석 목적'`을 지정하면 입력 데이터 ID·버전·경로·해시와 분석일·작업·목적이 결과 기록에 남습니다.
+검토 후 폴더를 `results/realworld/<site>/<분석일>_<작업>_<목적>/`에 옮기고,
+그 안의 README에 입력 데이터 링크·설정·해석·재현 명령을 적습니다. 분석일은 폴더 정리일과 구별합니다.

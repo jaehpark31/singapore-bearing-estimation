@@ -82,14 +82,18 @@ the original phase is retained. The weights use observed audio, not truth/activi
 
 ## Storage and extension
 
-Real-world studies live under `studies/<site>/<capture-date>/`, with `dataset/` and
-`analysis/<analysis-date>_srp-phat/`. `io.recorded_dataset` imports unchanged capture
+Recorded inputs live under `data/realworld/<site>/<capture-date>_<devices>/`, with collection
+specifications beside the original files. Analyses live separately under
+`results/realworld/<site>/<analysis-date>_<task>_<purpose>/`; each analysis manifest links
+the exact input dataset ID, version, root and SHA-256 and records its date, task and purpose.
+Simulation inputs and independent simulation results use `data/simulation/` and `results/simulation/`.
+`io.recorded_dataset` imports unchanged capture
 files without moving inputs or creating aliases, and verifies every registered SHA-256.
 `evaluation.dataset_recording` aligns the canonical source once per take and uses the
 same broadband activity mask across analysis bands, without passing pose to the estimator.
 `analyze-recorded-dataset` orchestrates the batch; `plot-recorded-dataset` redraws saved
 evidence without recomputing bearings. Corner-pose accuracy remains null when only an
-approximate placement was reported. `io.study_layout` defines one format for calculation,
+approximate placement was reported. `io.analysis_layout` defines one format for calculation,
 retention, plotting and replay; no export transformation is required. See the [project entry](../README.md).
 
 `maps.npz` uses `[CSV record, candidate]`; `srp_maps.npz` stores one `[frame, candidate]` array

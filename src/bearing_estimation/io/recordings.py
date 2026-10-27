@@ -60,7 +60,7 @@ def load_recorded_bearings(directory: Path):
     from .tables import read_csv
 
     directory = Path(directory)
-    from .study_layout import NAMES
+    from .analysis_layout import NAMES
 
     study_format = (directory / NAMES["metadata"]).is_file()
     names = (

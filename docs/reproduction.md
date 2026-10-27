@@ -9,7 +9,7 @@ This example reproduces the Mel comparison and generates its condition heatmap:
 
 ```sh
 bearing paired-static --profile mel --output outputs/reproduction/mel-001
-bearing compare --expected reference_results/simulation/mel_static/frames.csv --actual outputs/reproduction/mel-001/frames.csv
+bearing compare --expected results/simulation/mel_static/frames.csv --actual outputs/reproduction/mel-001/frames.csv
 bearing plot --run outputs/reproduction/mel-001 --kind conditions --method mel_soft --output outputs/reproduction/mel-figures-001
 ```
 

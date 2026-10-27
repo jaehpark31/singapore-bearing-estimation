@@ -15,7 +15,7 @@ from bearing_estimation.io.files import sha256
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = "data/fixtures/librispeech_dev_clean_subset/audio/**/*.flac"
+DATA = "data/simulation/librispeech_dev_clean_subset/audio/**/*.flac"
 
 
 def run_command(arguments):
@@ -51,12 +51,10 @@ def validate_existing(output):
         ("paired-mel", "mel_static"),
     ]
     for name, source in pairs:
-        compare(
-            name, f"reference_results/simulation/{source}/frames.csv", output / name / "frames.csv"
-        )
+        compare(name, f"results/simulation/{source}/frames.csv", output / name / "frames.csv")
     compare(
         "interferer",
-        "reference_results/simulation/interference/frames.csv",
+        "results/simulation/interference/frames.csv",
         output / "interferer/frames.csv",
         fields=[
             "clean_estimate_deg",
@@ -71,7 +69,7 @@ def validate_existing(output):
         if folder.is_dir():
             compare(
                 "mel-scene/" + folder.name,
-                f"reference_results/simulation/mel_scenes/{folder.name}/frames.csv",
+                f"results/simulation/mel_scenes/{folder.name}/frames.csv",
                 folder / "frames.csv",
             )
     for folder in sorted((output / "scenes-pra").iterdir()):
@@ -79,7 +77,7 @@ def validate_existing(output):
             continue
         compare(
             "pra-scene/" + folder.name,
-            f"reference_results/simulation/pra_scenes/{folder.name}/frames.csv",
+            f"results/simulation/pra_scenes/{folder.name}/frames.csv",
             folder / "frames.csv",
             fields=["estimated_deg", "truth_deg"],
         )
@@ -88,13 +86,13 @@ def validate_existing(output):
         if folder.exists():
             compare(
                 f"convergence-{interval}ms",
-                f"reference_results/simulation/rir_interval/{interval}ms/frames.csv",
+                f"results/simulation/rir_interval/{interval}ms/frames.csv",
                 folder / "frames.csv",
             )
     if (output / "temporal").exists():
         compare(
             "temporal",
-            "reference_results/simulation/temporal/frames.csv",
+            "results/simulation/temporal/frames.csv",
             output / "temporal/frames.csv",
             keys=["scene", "frame_index", "history_maps"],
             fields=["estimated_deg", "truth_deg", "error_deg"],
@@ -173,14 +171,14 @@ def main():
                 "--config",
                 "configs/interferer_pilot.json",
                 "--subset-manifest",
-                "data/fixtures/librispeech_dev_clean_subset/manifest.json",
+                "data/simulation/librispeech_dev_clean_subset/manifest.json",
                 "--output",
                 output / "interferer",
             ],
             [
                 "room-shape",
                 "--data",
-                "data/fixtures/librispeech_dev_clean_subset",
+                "data/simulation/librispeech_dev_clean_subset",
                 "--output",
                 output / "room-shape",
             ],

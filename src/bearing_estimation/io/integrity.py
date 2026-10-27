@@ -30,7 +30,7 @@ def verify_identity(path, expected_sha256, expected_bytes, allow_lfs_pointers=Fa
 
 def index_analysis(output, dataset):
     """Index the same result folder used by calculation, review and sharing."""
-    from .study_layout import NAMES
+    from .analysis_layout import NAMES
 
     output, dataset = Path(output), Path(dataset)
     metadata = json.loads((dataset / "dataset.json").read_text())
@@ -48,11 +48,14 @@ def index_analysis(output, dataset):
     ]
     manifest = dict(
         schema_version=1,
-        kind="recorded_study_analysis",
+        kind="recorded_dataset_analysis",
         site_id=site,
         capture_date=metadata.get("collection_date_kst"),
         analysis_date=summary.get("analysis_date", datetime.now().astimezone().date().isoformat()),
+        analysis_task=summary.get("analysis_task"),
+        analysis_purpose=summary.get("analysis_purpose"),
         dataset_id=metadata["dataset_id"],
+        dataset_version=metadata.get("version"),
         dataset_root=str(dataset),
         dataset_manifest_sha256=sha256(dataset / "dataset.json"),
         files=entries,
@@ -78,7 +81,7 @@ def verify_analysis(root, allow_lfs_pointers=False):
             contained(root, entry["path"]), entry["sha256"], entry["bytes"], allow_lfs_pointers
         )
         counts[kind] += 1
-    from .study_layout import NAMES
+    from .analysis_layout import NAMES
 
     sources = {
         "dataset_root": {e["path"]: e["sha256"] for e in data.get("files", [])},
@@ -86,6 +89,8 @@ def verify_analysis(root, allow_lfs_pointers=False):
     }
     for path in root.rglob(NAMES["metadata"]):
         metadata = json.loads(path.read_text())
+        if metadata.get("dataset_root") != manifest["dataset_root"]:
+            raise ValueError(f"bearing metadata refers to a different dataset root: {path}")
         expected = sources.get(metadata.get("source_recording_base"), {}).get(
             metadata["source_recording"]
         )
