@@ -36,7 +36,16 @@ def align_source(audio, reference, rate, reference_interval_s):
 
 
 def estimate_dataset_band(
-    audio, reference, rate, geometry, alignment, band_hz, window_ms=40, hop_ms=20, grid_deg=2
+    audio,
+    reference,
+    rate,
+    geometry,
+    alignment,
+    band_hz,
+    window_ms=40,
+    hop_ms=20,
+    grid_deg=2,
+    frame_indices=None,
 ):
     """All bands share the broadband alignment AND source-activity mask.
 
@@ -70,14 +79,27 @@ def estimate_dataset_band(
     if powers.max() <= 0:
         raise ValueError("canonical source has zero broadband power")
     active = powers >= powers.max() * 0.01
+    indices = np.arange(len(starts)) if frame_indices is None else np.asarray(frame_indices)
+    if (
+        indices.ndim != 1
+        or not len(indices)
+        or indices.dtype.kind not in "iu"
+        or np.any(indices < 0)
+        or np.any(indices >= len(starts))
+        or np.any(indices[1:] <= indices[:-1])
+    ):
+        raise ValueError(
+            "frame indices must be distinct increasing integers inside the source grid"
+        )
     model = FrameEstimator(geometry, "pra", rate, size, grid_deg, band_hz)
     rows, maps = [], []
-    for index, start in enumerate(starts):
+    for index in indices:
+        start = starts[index]
         before = perf_counter()
         result = model.predict(audio[start : start + size].T)
         rows.append(
             dict(
-                frame_index=index,
+                frame_index=int(index),
                 frame_start_s=float(start / rate),
                 frame_center_s=float((start + size / 2) / rate),
                 source_center_s=float((ref_starts[index] + size / 2) / rate),

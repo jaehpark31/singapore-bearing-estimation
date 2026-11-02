@@ -1,0 +1,5 @@
+case_id,pose_id,scene,horizontal_distance_m,azimuth_deg,height_offset_m,elevation_deg,slant_distance_m,model,noise_seed,snr_db,measured_snr_db,alignment_pearson,frames,active_frames,mae_deg,p95_error_deg,failure_over_15deg_fraction,within_10deg_fraction,circular_bias_deg,circular_std_deg,delta_mae_deg,delta_circular_std_deg,delta_failure_over_15deg_fraction
+p0000_direct_clean_clean,p0000,site_center,1.0,0.0,0.0,0.0,1.0,direct_clean,,,,0.9954162947086856,16,16,0.0,0.0,0.0,1.0,0.0,-0.0,0.0,0.0,0.0
+p0000_room_clean_clean,p0000,site_center,1.0,0.0,0.0,0.0,1.0,room_clean,,,,0.9598208010074971,16,16,0.0,0.0,0.0,1.0,0.0,-0.0,0.0,0.0,0.0
+p0001_direct_clean_clean,p0001,site_center,2.0,0.0,0.0,0.0,2.0,direct_clean,,,,0.9967141505780276,16,16,0.0,0.0,0.0,1.0,0.0,-0.0,0.0,0.0,0.0
+p0001_room_clean_clean,p0001,site_center,2.0,0.0,0.0,0.0,2.0,room_clean,,,,0.9248796878247008,16,16,0.0,0.0,0.0,1.0,0.0,-0.0,0.0,0.0,0.0

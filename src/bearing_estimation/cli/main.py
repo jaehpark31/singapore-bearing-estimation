@@ -26,6 +26,8 @@ def parser():
         recorded_dataset,
         dataset_analysis,
         dataset_figures,
+        height_sensitivity,
+        height_figures,
     )
 
     for name, module in [
@@ -43,6 +45,8 @@ def parser():
         ("recorded-dataset", recorded_dataset),
         ("analyze-recorded-dataset", dataset_analysis),
         ("plot-recorded-dataset", dataset_figures),
+        ("height-sensitivity", height_sensitivity),
+        ("plot-height-sensitivity", height_figures),
     ]:
         command = sub.add_parser(name, help=(module.__doc__ or "").splitlines()[0])
         module.configure_parser(command)

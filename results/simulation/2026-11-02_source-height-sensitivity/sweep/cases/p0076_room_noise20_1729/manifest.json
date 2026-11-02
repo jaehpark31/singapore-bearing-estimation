@@ -1,0 +1,155 @@
+{
+  "summary": {
+    "case_id": "p0076_room_noise20_1729",
+    "pose_id": "p0076",
+    "scene": "site_center",
+    "horizontal_distance_m": 2.0,
+    "azimuth_deg": 45.0,
+    "height_offset_m": 0.25,
+    "elevation_deg": 7.125016348901797,
+    "slant_distance_m": 2.0155644370746373,
+    "model": "room_noise20",
+    "noise_seed": 1729,
+    "snr_db": 20,
+    "measured_snr_db": 20.0,
+    "alignment_pearson": 0.9465572298723064,
+    "frames": 16,
+    "active_frames": 16,
+    "mae_deg": 4.5,
+    "p95_error_deg": 12.0,
+    "failure_over_15deg_fraction": 0.0625,
+    "within_10deg_fraction": 0.9375,
+    "circular_bias_deg": -0.32161382467453886,
+    "circular_std_deg": 9.874369549037667
+  },
+  "acoustic_pose": {
+    "room_dimensions_m": [
+      3.35,
+      7.0,
+      2.5
+    ],
+    "array_center_room_m": [
+      1.675,
+      3.5,
+      0.45
+    ],
+    "array_yaw_deg": 90.0,
+    "source_position_room_m": [
+      0.2607864376269051,
+      4.914213562373095,
+      0.7
+    ],
+    "microphones_room_m": [
+      [
+        1.6540000000000001,
+        3.437,
+        0.45
+      ],
+      [
+        1.612,
+        3.437,
+        0.45
+      ],
+      [
+        1.6540000000000001,
+        3.479,
+        0.45
+      ],
+      [
+        1.612,
+        3.479,
+        0.45
+      ],
+      [
+        1.6540000000000001,
+        3.521,
+        0.45
+      ],
+      [
+        1.612,
+        3.521,
+        0.45
+      ],
+      [
+        1.6540000000000001,
+        3.563,
+        0.45
+      ],
+      [
+        1.612,
+        3.563,
+        0.45
+      ],
+      [
+        1.738,
+        3.563,
+        0.45
+      ],
+      [
+        1.696,
+        3.563,
+        0.45
+      ],
+      [
+        1.738,
+        3.521,
+        0.45
+      ],
+      [
+        1.696,
+        3.521,
+        0.45
+      ],
+      [
+        1.738,
+        3.479,
+        0.45
+      ],
+      [
+        1.696,
+        3.479,
+        0.45
+      ],
+      [
+        1.738,
+        3.437,
+        0.45
+      ],
+      [
+        1.696,
+        3.437,
+        0.45
+      ]
+    ],
+    "source_distance_m": 2.0155644370746373,
+    "source_horizontal_distance_m": 1.9999999999999998,
+    "source_horizontal_azimuth_local_deg": 45.0,
+    "source_elevation_deg": 7.125016348901797,
+    "coordinate_convention": "Room xyz right-handed; +z up. Array yaw counterclockwise from room +x; array local +x front, +y left.",
+    "sample_rate_hz": 48000,
+    "speed_of_sound_m_s": 343.0,
+    "absorption_energy_uniform": 0.4,
+    "max_reflection_order": 8,
+    "source_samples": 558592,
+    "output_samples": 566720,
+    "randomness": "None; deterministic image source model, no randomized images or added noise",
+    "waveform_policy": "Original mono PCM retained without resampling, peak normalization, tiling or cropping; full convolution tails kept",
+    "acoustic_assumptions": "Shoebox walls, uniform energy absorption, air absorption, ideal omnidirectional source and microphones. No phone or microphone transfer-function model, no background noise.",
+    "timing_note": "RIR propagation and fractional-delay filtering add global delay; align the simulated recording to the same canonical source before comparing frame times."
+  },
+  "alignment": {
+    "first": 97920,
+    "last": 464512,
+    "first_ref": 96000,
+    "last_ref": 462592,
+    "pearson": 0.9465572298723064,
+    "passes_heuristic": true
+  },
+  "model": {
+    "name": "room_noise20",
+    "absorption": 0.4,
+    "max_order": 8,
+    "snr_db": 20
+  },
+  "source_sha256": "87d2f8cfed1824a231fb0dbc33ae75fd8b6e705713409eaf7f1321769f77cc70"
+}

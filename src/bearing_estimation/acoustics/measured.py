@@ -85,7 +85,7 @@ def render_measured_room(
     room = pra.ShoeBox(
         pose["room_dimensions_m"],
         fs=sample_rate_hz,
-        materials=pra.Material(energy_absorption=absorption),
+        materials=pra.Material(energy_absorption=float(absorption)),
         max_order=max_order,
         air_absorption=True,
         use_rand_ism=False,

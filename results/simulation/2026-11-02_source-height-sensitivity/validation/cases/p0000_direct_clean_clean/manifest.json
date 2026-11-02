@@ -1,0 +1,155 @@
+{
+  "summary": {
+    "case_id": "p0000_direct_clean_clean",
+    "pose_id": "p0000",
+    "scene": "controlled",
+    "horizontal_distance_m": 0.5,
+    "azimuth_deg": 30.0,
+    "height_offset_m": 0.0,
+    "elevation_deg": 0.0,
+    "slant_distance_m": 0.5000000000000002,
+    "model": "direct_clean",
+    "noise_seed": null,
+    "snr_db": null,
+    "measured_snr_db": null,
+    "alignment_pearson": 0.9979533377064589,
+    "frames": 16,
+    "active_frames": 16,
+    "mae_deg": 0.0,
+    "p95_error_deg": 0.0,
+    "failure_over_15deg_fraction": 0.0,
+    "within_10deg_fraction": 1.0,
+    "circular_bias_deg": 0.0,
+    "circular_std_deg": -0.0
+  },
+  "acoustic_pose": {
+    "room_dimensions_m": [
+      8.0,
+      7.0,
+      3.5
+    ],
+    "array_center_room_m": [
+      4.0,
+      3.5,
+      1.25
+    ],
+    "array_yaw_deg": 0.0,
+    "source_position_room_m": [
+      4.43301270189222,
+      3.75,
+      1.25
+    ],
+    "microphones_room_m": [
+      [
+        3.937,
+        3.521,
+        1.25
+      ],
+      [
+        3.937,
+        3.563,
+        1.25
+      ],
+      [
+        3.979,
+        3.521,
+        1.25
+      ],
+      [
+        3.979,
+        3.563,
+        1.25
+      ],
+      [
+        4.021,
+        3.521,
+        1.25
+      ],
+      [
+        4.021,
+        3.563,
+        1.25
+      ],
+      [
+        4.063,
+        3.521,
+        1.25
+      ],
+      [
+        4.063,
+        3.563,
+        1.25
+      ],
+      [
+        4.063,
+        3.437,
+        1.25
+      ],
+      [
+        4.063,
+        3.479,
+        1.25
+      ],
+      [
+        4.021,
+        3.437,
+        1.25
+      ],
+      [
+        4.021,
+        3.479,
+        1.25
+      ],
+      [
+        3.979,
+        3.437,
+        1.25
+      ],
+      [
+        3.979,
+        3.479,
+        1.25
+      ],
+      [
+        3.937,
+        3.437,
+        1.25
+      ],
+      [
+        3.937,
+        3.479,
+        1.25
+      ]
+    ],
+    "source_distance_m": 0.5000000000000002,
+    "source_horizontal_distance_m": 0.5000000000000002,
+    "source_horizontal_azimuth_local_deg": 29.999999999999986,
+    "source_elevation_deg": 0.0,
+    "coordinate_convention": "Room xyz right-handed; +z up. Array yaw counterclockwise from room +x; array local +x front, +y left.",
+    "sample_rate_hz": 48000,
+    "speed_of_sound_m_s": 343.0,
+    "absorption_energy_uniform": 1.0,
+    "max_reflection_order": 0,
+    "source_samples": 558592,
+    "output_samples": 558756,
+    "randomness": "None; deterministic image source model, no randomized images or added noise",
+    "waveform_policy": "Original mono PCM retained without resampling, peak normalization, tiling or cropping; full convolution tails kept",
+    "acoustic_assumptions": "Shoebox walls, uniform energy absorption, air absorption, ideal omnidirectional source and microphones. No phone or microphone transfer-function model, no background noise.",
+    "timing_note": "RIR propagation and fractional-delay filtering add global delay; align the simulated recording to the same canonical source before comparing frame times."
+  },
+  "alignment": {
+    "first": 96000,
+    "last": 462592,
+    "first_ref": 96000,
+    "last_ref": 462592,
+    "pearson": 0.9979533377064589,
+    "passes_heuristic": true
+  },
+  "model": {
+    "name": "direct_clean",
+    "absorption": 1,
+    "max_order": 0,
+    "snr_db": null
+  },
+  "source_sha256": "87d2f8cfed1824a231fb0dbc33ae75fd8b6e705713409eaf7f1321769f77cc70"
+}

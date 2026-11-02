@@ -100,6 +100,17 @@ retention, plotting and replay; no export transformation is required. See the [p
 per method plus the grid. Result loading checks dimensions, finite scores, temporal order and
 CSV/map peak consistency before drawing or averaging.
 
+`height-sensitivity` uses the unchanged canonical hardware playback and confirmed
+USB geometry with static vertical source sweeps. `geometry.height` constructs
+fixed-horizontal poses, `acoustics.measured` renders complete RIR convolutions,
+and `evaluation.height` applies source-clock paired noise and circular metrics.
+`estimate_dataset_band` optionally selects explicit increasing source frame
+indices; its default still estimates every content frame. Height selection is
+made once from canonical source activity, before any rendering or prediction.
+`plot-height-sensitivity` reads saved evidence and can compare exact zero-height
+site poses with retained real maps; it does not establish real height sensitivity.
+See the [study guide](guides/height_sensitivity.md) for controls and limitations.
+
 To add a method, implement its frame/map output in `estimators`, register its label and numerical
 checks, add a paired experiment configuration, then compare identical inputs. To add a trajectory,
 extend the declarative geometry model and validate containment/pose/time. See [configuration](configuration.md).

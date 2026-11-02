@@ -4,6 +4,12 @@
 수치·시각화는 [분석 README](../results/realworld/kaist-e3-cs-2nd-room0/2026-10-24_srp-phat_distance-obstacle-comparison/README.md)에 있습니다.
 이 문서는 새 녹음의 취득·기록과 오프라인 분석 절차를 다룹니다.
 
+## 높이 민감도 실측
+
+높이 변화의 첫 측정은 [9 take 실측 절차](guides/height_capture.md)를 따릅니다.
+기존 UMA16v2·iPhone 16과 같은 방에서 장애물 없이 시작하며, 계획과 실제
+측정값은 구분해 기록합니다.
+
 ## 취득
 
 UMA16의 마이크 면을 위로 수평 고정합니다. 정면은 USB 연결부 반대쪽이고,

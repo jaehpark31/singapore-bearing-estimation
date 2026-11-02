@@ -1,0 +1,10 @@
+{
+  "numerical_run": "outputs/height-sensitivity/2026-11-02_sweep-002",
+  "numerical_manifest_sha256": "534546a58c6ae9e5985b831d4948d75eadfcbffcb5ae65c580428b1dbda2b188",
+  "baseline_comparison": {
+    "analysis_run": "results/realworld/kaist-e3-cs-2nd-room0/2026-10-24_srp-phat_distance-obstacle-comparison",
+    "analysis_manifest_sha256": "de78f8c9e7ef63c92f74e94ae90452533ff82e52fc6e16bb1b592d10ec45c09f",
+    "compared_cases": 16
+  },
+  "scope": "Ideal omnidirectional source/mics, fixed horizontal array, deterministic shoebox RIRs. Assumed absorption, not measured RT60. No phone/board response, scattering or diffraction. A site-pose baseline match cannot validate height transfer to real recordings"
+}
