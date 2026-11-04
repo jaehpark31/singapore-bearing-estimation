@@ -1,0 +1,7 @@
+{
+  "kind": "height_capture_first_comparison_figures",
+  "numerical_run": "outputs/height-realworld/analysis-2026-11-03-001/numerical",
+  "numerical_manifest_sha256": "0b099875812b1add1a36976c9132a511eab425dbd23919bdad9a619bcc4f58d4",
+  "numerical_run_record_sha256": "1c2296af56318a86dd62d559f5460e2231fd929ab4e09036d65339311232f93f",
+  "policy": "Saved estimates only; no estimator calls, smoothing, normalization of original audio, or frame re-selection."
+}

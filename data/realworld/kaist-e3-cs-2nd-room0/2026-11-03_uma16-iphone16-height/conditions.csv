@@ -1,0 +1,10 @@
+take_id,sequence,repeat,height_offset_m,horizontal_distance_m,nominal_azimuth_deg,planned_source_local_x_m,planned_source_local_y_m,planned_source_local_z_m,measured_truth_deg,wav
+near30_h000_take01,1,1,0.0,0.5,30.0,0.43301270189221935,0.24999999999999997,0.0,,raw/recordings/near30_h000_take01/recording.wav
+near30_h500_take01,2,1,0.5,0.5,30.0,0.43301270189221935,0.24999999999999997,0.5,,raw/recordings/near30_h500_take01/recording.wav
+near30_h1000_take01,3,1,1.0,0.5,30.0,0.43301270189221935,0.24999999999999997,1.0,,raw/recordings/near30_h1000_take01/recording.wav
+near30_h1000_take02,4,2,1.0,0.5,30.0,0.43301270189221935,0.24999999999999997,1.0,,raw/recordings/near30_h1000_take02/recording.wav
+near30_h000_take02,5,2,0.0,0.5,30.0,0.43301270189221935,0.24999999999999997,0.0,,raw/recordings/near30_h000_take02/recording.wav
+near30_h500_take02,6,2,0.5,0.5,30.0,0.43301270189221935,0.24999999999999997,0.5,,raw/recordings/near30_h500_take02/recording.wav
+near30_h500_take03,7,3,0.5,0.5,30.0,0.43301270189221935,0.24999999999999997,0.5,,raw/recordings/near30_h500_take03/recording.wav
+near30_h1000_take03,8,3,1.0,0.5,30.0,0.43301270189221935,0.24999999999999997,1.0,,raw/recordings/near30_h1000_take03/recording.wav
+near30_h000_take03,9,3,0.0,0.5,30.0,0.43301270189221935,0.24999999999999997,0.0,,raw/recordings/near30_h000_take03/recording.wav

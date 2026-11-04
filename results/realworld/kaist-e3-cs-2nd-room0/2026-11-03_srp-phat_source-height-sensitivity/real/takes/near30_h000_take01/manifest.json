@@ -1,0 +1,57 @@
+{
+  "kind": "height_capture_bearing",
+  "take": {
+    "sequence": 1,
+    "take_id": "near30_h000_take01",
+    "repeat": 1,
+    "height_offset_m": 0.0,
+    "horizontal_distance_m": 0.5,
+    "nominal_azimuth_deg": 30.0,
+    "planned_source_local_x_m": 0.43301270189221935,
+    "planned_source_local_y_m": 0.24999999999999997,
+    "planned_source_local_z_m": 0.0,
+    "capture_directory": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take01"
+  },
+  "input": {
+    "wav": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take01/recording.wav",
+    "sha256": "5ad2c258cae03f9f004fcf454778706bbc31c74a38b2455cfa88f662be7ddea9",
+    "capture_report_sha256": "79d5b3387c4fbe02c30ac082286808319ce13b1533e046395d46811c593bd103"
+  },
+  "alignment": {
+    "first": 120480,
+    "last": 487072,
+    "first_ref": 96000,
+    "last_ref": 462592,
+    "pearson": 0.8207688130677814,
+    "passes_heuristic": true
+  },
+  "summary": {
+    "take_id": "near30_h000_take01",
+    "sequence": 1,
+    "repeat": 1,
+    "planned_height_offset_m": 0.0,
+    "planned_horizontal_distance_m": 0.5,
+    "alignment_pearson": 0.8207688130677814,
+    "frames": 380,
+    "active_frames": 218,
+    "alignment_valid": true,
+    "measured_truth_deg": null,
+    "nominal_direction_deg": 30.0,
+    "active_circular_mean_deg": 30.31189678868175,
+    "active_circular_std_deg": 0.8205663221471925,
+    "active_circular_variance": 0.00010254862641578821,
+    "adjacent_change_median_deg": 0.0,
+    "adjacent_change_p95_deg": 2.0,
+    "adjacent_jump_over_15deg_fraction": 0.0,
+    "nominal_deviation_mae_deg": 0.3853211009174312,
+    "nominal_deviation_p95_deg": 2.0,
+    "nominal_deviation_over_15deg_fraction": 0.0,
+    "measured_mae_deg": null,
+    "measured_p95_deg": null,
+    "measured_failure_over_15deg_fraction": null,
+    "adjacent_active_pairs": 212,
+    "adjacent_jump_over_15deg_count": 0,
+    "active_mean_offset_from_nominal_deg": 0.31189678868173587
+  },
+  "truth_policy": "No independent per-take measured xy; report nominal 30-degree deviations only."
+}

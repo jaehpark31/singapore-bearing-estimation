@@ -111,6 +111,21 @@ made once from canonical source activity, before any rendering or prediction.
 site poses with retained real maps; it does not establish real height sensitivity.
 See the [study guide](guides/height_sensitivity.md) for controls and limitations.
 
+`compare-height-recordings` pairs a saved height capture analysis with a full-active
+height simulation at the same nominal room/array/source poses. `io.height_comparison`
+checks input hashes, settings, maps and identical canonical source times;
+`evaluation.height_comparison` excludes inactive time gaps from adjacent-jump counts.
+The experiment runner writes paired metrics and calls the separate offline HTML
+serializer/template in `visualization`. Playback never runs an estimator and never
+interpolates across inactive source intervals. See the [comparison guide](guides/height_comparison.md).
+
+`analyze-height-recordings` reads the registered retained height dataset through
+`io.height_capture`, which reconstructs current input paths from dataset-relative
+records rather than historical capture commands. `evaluation.height_capture`
+computes take summaries and equal-take height aggregates. `plot-height-recordings`
+uses separate saved-evidence orchestration and visualization. The reproduction
+script calls these installed commands and compares full frames and raw maps.
+
 To add a method, implement its frame/map output in `estimators`, register its label and numerical
 checks, add a paired experiment configuration, then compare identical inputs. To add a trajectory,
 extend the declarative geometry model and validate containment/pose/time. See [configuration](configuration.md).

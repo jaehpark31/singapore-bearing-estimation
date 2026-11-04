@@ -59,3 +59,9 @@ Omit `--video` for GIF only, or omit `--animate` for a still. `--frame` selects 
 
 Figures use Matplotlib, GIF uses Pillow, and MP4 uses FFmpeg. The exporter verifies GIF timing/size
 and decodes MP4 after encoding. Room rays illustrate selected reflection paths.
+
+## 높이별 실측과 시뮬레이션 비교
+
+`bearing compare-height-recordings`로 공통 활성 음원 시각의 점수 지도와 방위각을
+좌우로 동기화하는 단일 오프라인 HTML을 생성합니다.
+입력·실행·표시 정책은 [높이별 비교 가이드](guides/height_comparison.md)를 참고합니다.

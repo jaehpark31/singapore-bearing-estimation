@@ -1,0 +1,10 @@
+sequence,take_id,repeat,height_offset_m,horizontal_distance_m,nominal_azimuth_deg,planned_source_local_x_m,planned_source_local_y_m,planned_source_local_z_m,capture_directory
+1,near30_h000_take01,1,0.0,0.5,30.0,0.43301270189221935,0.24999999999999997,0.0,outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take01
+2,near30_h500_take01,1,0.5,0.5,30.0,0.43301270189221935,0.24999999999999997,0.5,outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take01
+3,near30_h1000_take01,1,1.0,0.5,30.0,0.43301270189221935,0.24999999999999997,1.0,outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take01
+4,near30_h1000_take02,2,1.0,0.5,30.0,0.43301270189221935,0.24999999999999997,1.0,outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take02
+5,near30_h000_take02,2,0.0,0.5,30.0,0.43301270189221935,0.24999999999999997,0.0,outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take02
+6,near30_h500_take02,2,0.5,0.5,30.0,0.43301270189221935,0.24999999999999997,0.5,outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take02
+7,near30_h500_take03,3,0.5,0.5,30.0,0.43301270189221935,0.24999999999999997,0.5,outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take03
+8,near30_h1000_take03,3,1.0,0.5,30.0,0.43301270189221935,0.24999999999999997,1.0,outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take03
+9,near30_h000_take03,3,0.0,0.5,30.0,0.43301270189221935,0.24999999999999997,0.0,outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take03

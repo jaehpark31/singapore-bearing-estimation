@@ -64,3 +64,12 @@ Keep downloaded source archives under ignored `data/raw/`. Document origin, perm
 IDs, hashes, format, calibration and clock alignment for each new dataset. Use a separate
 configuration and run ID. Before learned models, split speaker/room/trajectory/noise recordings
 between tuning and final evaluation. Keep the existing fixed LibriSpeech subset unchanged.
+
+## Source-height capture (2026-11-03)
+
+The [height dataset](../data/realworld/kaist-e3-cs-2nd-room0/2026-11-03_uma16-iphone16-height/README.md) preserves nine original 16-channel takes,
+collection records, the unchanged canonical stimulus and confirmed channel geometry.
+Dataset `uma16_height_20261103` v1.0.0 has 43 registered files and no separate background.
+Exact per-take source coordinates and uncertainties remain unmeasured; target coordinates are not promoted to truth.
+The [retained analysis](../results/realworld/kaist-e3-cs-2nd-room0/2026-11-03_srp-phat_source-height-sensitivity/README.md) links the data manifest and reproduction report.
+Use `scripts/reproduce_height.py` or the installed height CLI; historical outputs paths in original capture/run records are provenance only.

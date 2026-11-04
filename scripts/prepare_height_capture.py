@@ -71,7 +71,6 @@ def prepare_session(output, config, device="UMA16"):
     plan["session_root"] = str(relative)
     plan["device_selector"] = device
     plan["status"] = "planned_not_recorded"
-    plan["background_directory"] = str(relative / "captures/background_take01")
     for take in takes:
         take["capture_directory"] = str(relative / "captures" / take["take_id"])
     settings = plan["capture_settings"]
@@ -95,8 +94,6 @@ def prepare_session(output, config, device="UMA16"):
         "set -euo pipefail",
         "test -f pyproject.toml || { echo '저장소 루트에서 실행하세요.'; exit 2; }",
         ".venv/bin/python scripts/record_microphone.py --list",
-        "printf '%s\\n' '배경 녹음: 재생하지 않고 배치를 유지합니다.'",
-        shlex.join(common + ["--background", "--output", plan["background_directory"]]),
     ]
     for index, take in enumerate(takes, 1):
         message = f"{index}/{len(takes)} | {take['take_id']} | 상대 높이 {take['height_offset_m']:g} m. 재배치하고 measurements.csv에 실제 위치를 기록하세요."
@@ -125,7 +122,7 @@ def prepare_session(output, config, device="UMA16"):
     (output / "README.md").write_text(
         "# 높이 민감도 실측 세션\n\n"
         "장소: kaist-e3-cs-2nd-room0. 기존 UMA16v2·iPhone 16, 장애물 없음.\n"
-        "수평거리 0.5 m·로컬 +30°, 상대 높이 0/0.5/1 m × 3회와 배경 1회.\n\n"
+        "수평거리 0.5 m·로컬 +30°, 상대 높이 0/0.5/1 m × 3회, 총 9 take.\n\n"
         "take_order.csv는 계획이며 measurements.csv에 실제 위치·자세·음량을 기록합니다.\n"
         "목표 좌표는 측정된 정답이 아닙니다. 배열면 높이 H를 확인하고 음원은\n"
         "H, H+0.5, H+1 m에 둡니다. 수평 위치와 폰 자세·음량은 유지합니다.\n\n"
@@ -134,7 +131,7 @@ def prepare_session(output, config, device="UMA16"):
         "전체 절차는 저장소의 docs/guides/height_capture.md를 참고합니다.\n\n"
         "저장소 루트에서 다음 명령을 실행합니다. 각 녹음은 Enter 후 시작합니다.\n\n"
         f"```sh\nbash {shlex.quote(str(relative / 'capture_commands.sh'))}\n```\n\n"
-        "먼저 배경을 녹음하고, 첫 재생 take의 품질을 확인한 뒤 계속합니다.\n"
+        "첫 재생 take의 품질을 확인한 뒤 계속합니다.\n"
         "녹음 시작 표시 후 iPhone에서 원본 WAV를 한 번 재생합니다.\n"
         "이미 녹음한 경로에서는 중단됩니다. 재개할 때는 명령 파일의 미실행\n"
         "명령만 사용하고 재녹음은 새 take ID를 씁니다. recording.wav가 수치 입력입니다.\n"

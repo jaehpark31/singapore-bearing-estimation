@@ -23,7 +23,7 @@ bearing = "bearing_estimation.cli.main:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-"bearing_estimation.visualization" = ["hardware_replay.html"]
+"bearing_estimation.visualization" = ["hardware_replay.html", "height_comparison.html"]
 
 [tool.ruff]
 line-length = 100

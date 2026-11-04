@@ -12,3 +12,4 @@ data/realworld/**/raw/**/*.webm filter=lfs diff=lfs merge=lfs -text
 data/realworld/**/raw/stimuli/**/*.info.json filter=lfs diff=lfs merge=lfs -text
 results/realworld/**/*.wav filter=lfs diff=lfs merge=lfs -text
 results/realworld/**/*.npz filter=lfs diff=lfs merge=lfs -text
+results/realworld/kaist-e3-cs-2nd-room0/2026-11-03_srp-phat_source-height-sensitivity/comparison/index.html filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "original_output_session_absent": true,
+  "registered_dataset": {
+    "dataset_id": "uma16_height_20261103",
+    "version": "1.0.0",
+    "conditions": 9,
+    "files": 43,
+    "integrity": "passed",
+    "lfs_pointers": 0
+  },
+  "current_input_paths_all_under_data": true,
+  "html_redraw_after_cleanup_bitwise_equal": true,
+  "html_sha256": "ff5f7a70c1dc665339a77a5cdb7b40079f4e23d24811c7eb95cc175f60d51824"
+}

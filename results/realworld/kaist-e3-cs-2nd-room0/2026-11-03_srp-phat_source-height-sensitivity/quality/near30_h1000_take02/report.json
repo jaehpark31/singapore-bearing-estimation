@@ -1,0 +1,25 @@
+{
+  "take_id": "near30_h1000_take02",
+  "recording": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take02/recording.wav",
+  "recording_sha256": "77fb2a8589c0f1cf1674067c92671175a369102a261126634bb433a64b6e0c6a",
+  "source_sha256": "87d2f8cfed1824a231fb0dbc33ae75fd8b6e705713409eaf7f1321769f77cc70",
+  "sample_rate_hz": 48000,
+  "channels": 16,
+  "duration_s": 15.0,
+  "finite": true,
+  "clipped_samples": 0,
+  "portaudio_status": "",
+  "alignment": {
+    "first": 156000,
+    "last": 522592,
+    "first_ref": 96000,
+    "last_ref": 462592,
+    "pearson": 0.777963894957032,
+    "passes_heuristic": true
+  },
+  "aligned_content_interval_s": [
+    3.25,
+    10.887333333333334
+  ],
+  "note": "Coarse 10 ms envelope alignment; not sample-accurate delay or a bearing-accuracy validation. No separate background used."
+}

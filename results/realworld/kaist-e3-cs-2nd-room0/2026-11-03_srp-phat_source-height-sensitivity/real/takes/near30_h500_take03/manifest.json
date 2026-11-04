@@ -1,0 +1,57 @@
+{
+  "kind": "height_capture_bearing",
+  "take": {
+    "sequence": 7,
+    "take_id": "near30_h500_take03",
+    "repeat": 3,
+    "height_offset_m": 0.5,
+    "horizontal_distance_m": 0.5,
+    "nominal_azimuth_deg": 30.0,
+    "planned_source_local_x_m": 0.43301270189221935,
+    "planned_source_local_y_m": 0.24999999999999997,
+    "planned_source_local_z_m": 0.5,
+    "capture_directory": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take03"
+  },
+  "input": {
+    "wav": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take03/recording.wav",
+    "sha256": "4cab20aa7f2302f37126eb95d738e84f1fbc4096218e552b0970d51fa512bdb4",
+    "capture_report_sha256": "92b931908f68df3ae0edfe6bef204f3a056e80b79a039a566b132f164adda417"
+  },
+  "alignment": {
+    "first": 108000,
+    "last": 474592,
+    "first_ref": 96000,
+    "last_ref": 462592,
+    "pearson": 0.8113020087843501,
+    "passes_heuristic": true
+  },
+  "summary": {
+    "take_id": "near30_h500_take03",
+    "sequence": 7,
+    "repeat": 3,
+    "planned_height_offset_m": 0.5,
+    "planned_horizontal_distance_m": 0.5,
+    "alignment_pearson": 0.8113020087843501,
+    "frames": 380,
+    "active_frames": 218,
+    "alignment_valid": true,
+    "measured_truth_deg": null,
+    "nominal_direction_deg": 30.0,
+    "active_circular_mean_deg": 24.91749188021709,
+    "active_circular_std_deg": 1.3141785308372897,
+    "active_circular_variance": 0.00026301248032767344,
+    "adjacent_change_median_deg": 1.0,
+    "adjacent_change_p95_deg": 2.0,
+    "adjacent_jump_over_15deg_fraction": 0.0,
+    "nominal_deviation_mae_deg": 5.08256880733945,
+    "nominal_deviation_p95_deg": 6.2999999999999545,
+    "nominal_deviation_over_15deg_fraction": 0.0,
+    "measured_mae_deg": null,
+    "measured_p95_deg": null,
+    "measured_failure_over_15deg_fraction": null,
+    "adjacent_active_pairs": 212,
+    "adjacent_jump_over_15deg_count": 0,
+    "active_mean_offset_from_nominal_deg": -5.082508119782915
+  },
+  "truth_policy": "No independent per-take measured xy; report nominal 30-degree deviations only."
+}

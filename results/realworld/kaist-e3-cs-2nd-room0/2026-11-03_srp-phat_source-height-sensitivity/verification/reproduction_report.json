@@ -1,0 +1,459 @@
+{
+  "status": "passed",
+  "reference": "results/realworld/kaist-e3-cs-2nd-room0/2026-11-03_srp-phat_source-height-sensitivity",
+  "output": "outputs/reproduction/height-2026-11-03-001",
+  "numerical_tolerance": 0,
+  "compared_frame_records": 4728,
+  "real_take_count": 9,
+  "simulation_case_count": 6,
+  "raw_maps_bitwise_equal": true,
+  "checks": [
+    {
+      "kind": "real",
+      "id": "near30_h000_take01",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 380,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 380,
+      "subset": false
+    },
+    {
+      "kind": "real",
+      "id": "near30_h000_take02",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 380,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 380,
+      "subset": false
+    },
+    {
+      "kind": "real",
+      "id": "near30_h000_take03",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 380,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 380,
+      "subset": false
+    },
+    {
+      "kind": "real",
+      "id": "near30_h1000_take01",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 380,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 380,
+      "subset": false
+    },
+    {
+      "kind": "real",
+      "id": "near30_h1000_take02",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 380,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 380,
+      "subset": false
+    },
+    {
+      "kind": "real",
+      "id": "near30_h1000_take03",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 380,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 380,
+      "subset": false
+    },
+    {
+      "kind": "real",
+      "id": "near30_h500_take01",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 380,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 380,
+      "subset": false
+    },
+    {
+      "kind": "real",
+      "id": "near30_h500_take02",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 380,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 380,
+      "subset": false
+    },
+    {
+      "kind": "real",
+      "id": "near30_h500_take03",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 380,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 380,
+      "subset": false
+    },
+    {
+      "kind": "simulation",
+      "id": "p0000_direct_clean_clean",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 218,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 218,
+      "subset": false
+    },
+    {
+      "kind": "simulation",
+      "id": "p0000_room_clean_clean",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 218,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 218,
+      "subset": false
+    },
+    {
+      "kind": "simulation",
+      "id": "p0001_direct_clean_clean",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 218,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 218,
+      "subset": false
+    },
+    {
+      "kind": "simulation",
+      "id": "p0001_room_clean_clean",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 218,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 218,
+      "subset": false
+    },
+    {
+      "kind": "simulation",
+      "id": "p0002_direct_clean_clean",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 218,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 218,
+      "subset": false
+    },
+    {
+      "kind": "simulation",
+      "id": "p0002_room_clean_clean",
+      "raw_maps_bitwise_equal": true,
+      "status": "passed",
+      "compared_records": 218,
+      "keys": [
+        "frame_index"
+      ],
+      "fields": [
+        "estimated_deg",
+        "frame_center_s",
+        "source_center_s",
+        "band_rms_dbfs",
+        "source_band_rms_dbfs"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "estimated_deg": 0.0,
+        "frame_center_s": 0.0,
+        "source_center_s": 0.0,
+        "band_rms_dbfs": 0.0,
+        "source_band_rms_dbfs": 0.0
+      },
+      "expected_records": 218,
+      "subset": false
+    },
+    {
+      "name": "take_summary",
+      "status": "passed",
+      "compared_records": 9,
+      "keys": [
+        "take_id"
+      ],
+      "fields": [
+        "active_circular_mean_deg",
+        "active_circular_std_deg",
+        "delta_mean_direction_deg",
+        "adjacent_jump_over_15deg_count"
+      ],
+      "atol": 0,
+      "maximum_absolute_difference": {
+        "active_circular_mean_deg": 0.0,
+        "active_circular_std_deg": 0.0,
+        "delta_mean_direction_deg": 0.0,
+        "adjacent_jump_over_15deg_count": 0.0
+      },
+      "expected_records": 9,
+      "subset": false
+    },
+    {
+      "name": "height_summary",
+      "status": "passed",
+      "compared_records": 3,
+      "fields": [
+        "independent_takes",
+        "equal_take_weight_mean_direction_deg",
+        "take_mean_offset_min_deg",
+        "take_mean_offset_max_deg",
+        "delta_mean_direction_min_deg",
+        "delta_mean_direction_max_deg",
+        "mean_within_take_circular_std_deg",
+        "adjacent_jump_over_15deg_count"
+      ],
+      "numerical_tolerance": 0,
+      "numerical_height_keys": true
+    }
+  ],
+  "input_dataset_manifest_sha256": "737470e8ff192ebb4647d1ceee2ec6246cdf575c14b972c0a6a97304b2e378e8",
+  "note": "Independent calculation from registered retained inputs. Timing/host paths and renderer styling are excluded from numerical equality; numerical height keys 0 and 0.0 are equivalent."
+}

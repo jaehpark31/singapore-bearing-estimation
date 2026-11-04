@@ -1,0 +1,538 @@
+{
+  "dataset_id": "uma16_height_20261103",
+  "version": "1.0.0",
+  "site_id": "kaist-e3-cs-2nd-room0",
+  "collection_date_kst": "2026-11-03",
+  "description": "First fixed-horizontal source-height comparison: nominal 0.5 m, +30 deg, heights 0/0.5/1 m, three repositioned takes each; no separate background",
+  "room_dimensions_m": [
+    3.35,
+    7.0,
+    2.5
+  ],
+  "coordinate_units": "metres; room x width, y depth, z up; array local +x front, +y left, +z up",
+  "acquisition": {
+    "device": "UMA16v2",
+    "source_device": "iPhone 16",
+    "sample_rate_hz": 48000,
+    "channels": 16,
+    "format": "PCM_24",
+    "duration_s": 15,
+    "array_face": "up",
+    "front": "opposite USB",
+    "microphone_plane_height_m": 0.45,
+    "channel_order": "original USB",
+    "background_collected": false,
+    "volume_target_approx_percent": 70,
+    "volume_per_take_verified": false
+  },
+  "stimulus": {
+    "wav": "raw/stimuli/custom/playback_48k_mono_pad2s.wav",
+    "sha256": "87d2f8cfed1824a231fb0dbc33ae75fd8b6e705713409eaf7f1321769f77cc70",
+    "content_interval_s": [
+      2,
+      9.637333333333334
+    ],
+    "source_dataset_id": "uma16_room_20261020",
+    "source_dataset_version": "1.0.0",
+    "source_dataset_manifest_sha256": "951bdc812c201fbb84502f6dc01038127f25ba387ce2422b2ed79a9a026ef54d",
+    "source_dataset_wav": "raw/stimuli/custom/playback_48k_mono_pad2s.wav",
+    "origin_url": "https://www.youtube.com/watch?v=A7stBDO6FPc",
+    "rights_status": "third-party source; redistribution rights not established; local research collection",
+    "policy": "Same canonical 48 kHz mono PCM, unchanged including original padding; no resampling or normalization"
+  },
+  "height_study": {
+    "planned_array_center_room_m": [
+      1.675,
+      3.5,
+      0.45
+    ],
+    "planned_array_yaw_deg": 90,
+    "measured_array_plane_height_m": 0.45,
+    "actual_playback_volume": null,
+    "actual_phone_orientation": null,
+    "schedule": "Counterbalanced height order in three blocks; independently reposition every take; first and last heights zero",
+    "analysis": {
+      "method": "pra",
+      "band_hz": [
+        300,
+        4000
+      ],
+      "frame_samples": 1920,
+      "hop_samples": 960,
+      "grid_deg": 2,
+      "activity": "full source-active interval for each take",
+      "temporal_smoothing": false,
+      "truth_policy": "Measured local xy determines truth if available; otherwise nominal deviation only",
+      "unit_of_replication": "independently repositioned take",
+      "first_outputs": [
+        "take-level mean direction",
+        "circular spread",
+        "large-jump counts",
+        "change from zero-height baseline"
+      ]
+    },
+    "measurement_file": "collection/measurements.csv",
+    "original_capture_plan": "collection/capture_plan.json",
+    "scope": "One room, one stimulus, 0.5 m horizontal range; heights are target conditions, exact per-take xyz and uncertainty were not independently measured; take is replication unit"
+  },
+  "conditions": [
+    {
+      "id": "near30_h000_take01",
+      "sequence": 1,
+      "repeat": 1,
+      "height_offset_m": 0.0,
+      "horizontal_distance_m": 0.5,
+      "nominal_azimuth_deg": 30.0,
+      "planned_source_local_xyz_m": [
+        0.43301270189221935,
+        0.24999999999999997,
+        0.0
+      ],
+      "measured_truth_deg": null,
+      "pose_evidence": "User followed nominal fixed-horizontal setup; array plane height 0.45 m confirmed; per-take source xy/z and uncertainty not independently recorded",
+      "wav": "raw/recordings/near30_h000_take01/recording.wav",
+      "capture_report": "raw/recordings/near30_h000_take01/report.json"
+    },
+    {
+      "id": "near30_h500_take01",
+      "sequence": 2,
+      "repeat": 1,
+      "height_offset_m": 0.5,
+      "horizontal_distance_m": 0.5,
+      "nominal_azimuth_deg": 30.0,
+      "planned_source_local_xyz_m": [
+        0.43301270189221935,
+        0.24999999999999997,
+        0.5
+      ],
+      "measured_truth_deg": null,
+      "pose_evidence": "User followed nominal fixed-horizontal setup; array plane height 0.45 m confirmed; per-take source xy/z and uncertainty not independently recorded",
+      "wav": "raw/recordings/near30_h500_take01/recording.wav",
+      "capture_report": "raw/recordings/near30_h500_take01/report.json"
+    },
+    {
+      "id": "near30_h1000_take01",
+      "sequence": 3,
+      "repeat": 1,
+      "height_offset_m": 1.0,
+      "horizontal_distance_m": 0.5,
+      "nominal_azimuth_deg": 30.0,
+      "planned_source_local_xyz_m": [
+        0.43301270189221935,
+        0.24999999999999997,
+        1.0
+      ],
+      "measured_truth_deg": null,
+      "pose_evidence": "User followed nominal fixed-horizontal setup; array plane height 0.45 m confirmed; per-take source xy/z and uncertainty not independently recorded",
+      "wav": "raw/recordings/near30_h1000_take01/recording.wav",
+      "capture_report": "raw/recordings/near30_h1000_take01/report.json"
+    },
+    {
+      "id": "near30_h1000_take02",
+      "sequence": 4,
+      "repeat": 2,
+      "height_offset_m": 1.0,
+      "horizontal_distance_m": 0.5,
+      "nominal_azimuth_deg": 30.0,
+      "planned_source_local_xyz_m": [
+        0.43301270189221935,
+        0.24999999999999997,
+        1.0
+      ],
+      "measured_truth_deg": null,
+      "pose_evidence": "User followed nominal fixed-horizontal setup; array plane height 0.45 m confirmed; per-take source xy/z and uncertainty not independently recorded",
+      "wav": "raw/recordings/near30_h1000_take02/recording.wav",
+      "capture_report": "raw/recordings/near30_h1000_take02/report.json"
+    },
+    {
+      "id": "near30_h000_take02",
+      "sequence": 5,
+      "repeat": 2,
+      "height_offset_m": 0.0,
+      "horizontal_distance_m": 0.5,
+      "nominal_azimuth_deg": 30.0,
+      "planned_source_local_xyz_m": [
+        0.43301270189221935,
+        0.24999999999999997,
+        0.0
+      ],
+      "measured_truth_deg": null,
+      "pose_evidence": "User followed nominal fixed-horizontal setup; array plane height 0.45 m confirmed; per-take source xy/z and uncertainty not independently recorded",
+      "wav": "raw/recordings/near30_h000_take02/recording.wav",
+      "capture_report": "raw/recordings/near30_h000_take02/report.json"
+    },
+    {
+      "id": "near30_h500_take02",
+      "sequence": 6,
+      "repeat": 2,
+      "height_offset_m": 0.5,
+      "horizontal_distance_m": 0.5,
+      "nominal_azimuth_deg": 30.0,
+      "planned_source_local_xyz_m": [
+        0.43301270189221935,
+        0.24999999999999997,
+        0.5
+      ],
+      "measured_truth_deg": null,
+      "pose_evidence": "User followed nominal fixed-horizontal setup; array plane height 0.45 m confirmed; per-take source xy/z and uncertainty not independently recorded",
+      "wav": "raw/recordings/near30_h500_take02/recording.wav",
+      "capture_report": "raw/recordings/near30_h500_take02/report.json"
+    },
+    {
+      "id": "near30_h500_take03",
+      "sequence": 7,
+      "repeat": 3,
+      "height_offset_m": 0.5,
+      "horizontal_distance_m": 0.5,
+      "nominal_azimuth_deg": 30.0,
+      "planned_source_local_xyz_m": [
+        0.43301270189221935,
+        0.24999999999999997,
+        0.5
+      ],
+      "measured_truth_deg": null,
+      "pose_evidence": "User followed nominal fixed-horizontal setup; array plane height 0.45 m confirmed; per-take source xy/z and uncertainty not independently recorded",
+      "wav": "raw/recordings/near30_h500_take03/recording.wav",
+      "capture_report": "raw/recordings/near30_h500_take03/report.json"
+    },
+    {
+      "id": "near30_h1000_take03",
+      "sequence": 8,
+      "repeat": 3,
+      "height_offset_m": 1.0,
+      "horizontal_distance_m": 0.5,
+      "nominal_azimuth_deg": 30.0,
+      "planned_source_local_xyz_m": [
+        0.43301270189221935,
+        0.24999999999999997,
+        1.0
+      ],
+      "measured_truth_deg": null,
+      "pose_evidence": "User followed nominal fixed-horizontal setup; array plane height 0.45 m confirmed; per-take source xy/z and uncertainty not independently recorded",
+      "wav": "raw/recordings/near30_h1000_take03/recording.wav",
+      "capture_report": "raw/recordings/near30_h1000_take03/report.json"
+    },
+    {
+      "id": "near30_h000_take03",
+      "sequence": 9,
+      "repeat": 3,
+      "height_offset_m": 0.0,
+      "horizontal_distance_m": 0.5,
+      "nominal_azimuth_deg": 30.0,
+      "planned_source_local_xyz_m": [
+        0.43301270189221935,
+        0.24999999999999997,
+        0.0
+      ],
+      "measured_truth_deg": null,
+      "pose_evidence": "User followed nominal fixed-horizontal setup; array plane height 0.45 m confirmed; per-take source xy/z and uncertainty not independently recorded",
+      "wav": "raw/recordings/near30_h000_take03/recording.wav",
+      "capture_report": "raw/recordings/near30_h000_take03/report.json"
+    }
+  ],
+  "schema_version": 1,
+  "geometry": "calibration/geometry.json",
+  "files": [
+    {
+      "path": "raw/recordings/near30_h000_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take01/preview_mono_normalized.wav",
+      "role": "height_playback_recording",
+      "bytes": 2160044,
+      "sha256": "9bc783288d68abb9abbcaa0ba3c6318e3d8824e4737794aecb62320bf5960620"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take01/recording.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take01/recording.wav",
+      "role": "height_playback_recording",
+      "bytes": 34560044,
+      "sha256": "5ad2c258cae03f9f004fcf454778706bbc31c74a38b2455cfa88f662be7ddea9"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take01/report.json",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take01/report.json",
+      "role": "height_playback_recording",
+      "bytes": 2146,
+      "sha256": "79d5b3387c4fbe02c30ac082286808319ce13b1533e046395d46811c593bd103"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take01/waveforms.png",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take01/waveforms.png",
+      "role": "height_playback_recording",
+      "bytes": 252896,
+      "sha256": "f3ee92bd0a5336fd3818405c753d90940bedf01b7d5ccb268019233231180d57"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take01/preview_mono_normalized.wav",
+      "role": "height_playback_recording",
+      "bytes": 2160044,
+      "sha256": "a064e06e1ec843f7935692abc95bcfe26490bc0905fbd482d93438ba6727143d"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take01/recording.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take01/recording.wav",
+      "role": "height_playback_recording",
+      "bytes": 34560044,
+      "sha256": "6ba100b7bd81a883282f4b93e0cbd6282fb80b6c93884759046feb20fd43c5c6"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take01/report.json",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take01/report.json",
+      "role": "height_playback_recording",
+      "bytes": 2155,
+      "sha256": "c7e29497b7710c6222d4a44f52e345e8aa085328b03280999a2661a0f09f7b52"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take01/waveforms.png",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take01/waveforms.png",
+      "role": "height_playback_recording",
+      "bytes": 264690,
+      "sha256": "8b6062854dfa96801a9d95b7d835cf705cebf57508915a39223dbaf6ce3de8ef"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take01/preview_mono_normalized.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take01/preview_mono_normalized.wav",
+      "role": "height_playback_recording",
+      "bytes": 2160044,
+      "sha256": "ceeeadc8cfee5585284d40e6ebbdae8b8a2c611f0bea14e7f7510d8bf4754aae"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take01/recording.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take01/recording.wav",
+      "role": "height_playback_recording",
+      "bytes": 34560044,
+      "sha256": "6040a6e2463be3f96f8ca57b6a92942b37af60fea02756ac9d0dd0dd6fab2503"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take01/report.json",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take01/report.json",
+      "role": "height_playback_recording",
+      "bytes": 2158,
+      "sha256": "555a1f30afd0db753724606a0ef8c64d84128b7f1a918ab30c19aa20303fd0f7"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take01/waveforms.png",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take01/waveforms.png",
+      "role": "height_playback_recording",
+      "bytes": 257560,
+      "sha256": "a856a9c9ce9b00946b4deb72c5beb3ba95387aec2847d683d17db8ffef428d9c"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take02/preview_mono_normalized.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take02/preview_mono_normalized.wav",
+      "role": "height_playback_recording",
+      "bytes": 2160044,
+      "sha256": "a7bef3d50c346e88f3ac237923166467aae05ee7ccee8571d0f1e18d1abc8d44"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take02/recording.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take02/recording.wav",
+      "role": "height_playback_recording",
+      "bytes": 34560044,
+      "sha256": "77fb2a8589c0f1cf1674067c92671175a369102a261126634bb433a64b6e0c6a"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take02/report.json",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take02/report.json",
+      "role": "height_playback_recording",
+      "bytes": 2152,
+      "sha256": "7ba317a518b98fe52b54c871dd0afb69c57164e91d599079d6dd28069b2b4607"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take02/waveforms.png",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take02/waveforms.png",
+      "role": "height_playback_recording",
+      "bytes": 261101,
+      "sha256": "8077c13099088128073649318b6a93dcd3e11911f7bbcfa65e0c963dc0871162"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take02/preview_mono_normalized.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take02/preview_mono_normalized.wav",
+      "role": "height_playback_recording",
+      "bytes": 2160044,
+      "sha256": "1b945a54981a4b88317e7e7b7e3a7f156a24f3b611d35bb8d6169ad23fa5419c"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take02/recording.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take02/recording.wav",
+      "role": "height_playback_recording",
+      "bytes": 34560044,
+      "sha256": "e016247a5b1afae759be7a681fbe4966ffa832172010fd0196b6e9e4aca51e0d"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take02/report.json",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take02/report.json",
+      "role": "height_playback_recording",
+      "bytes": 2146,
+      "sha256": "ee66da92b633133edfb2193d0de965602cf390661bccdd17341cf4954b8e4756"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take02/waveforms.png",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take02/waveforms.png",
+      "role": "height_playback_recording",
+      "bytes": 240490,
+      "sha256": "63441cfb9c2665ae6e8676e67ab87a32aca447f96a9ee86460f213d7cc491892"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take02/preview_mono_normalized.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take02/preview_mono_normalized.wav",
+      "role": "height_playback_recording",
+      "bytes": 2160044,
+      "sha256": "2fa19c861b8cdcd95ea22957522d85373a1ba1caccf4cd1ce9bd987bb90791f9"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take02/recording.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take02/recording.wav",
+      "role": "height_playback_recording",
+      "bytes": 34560044,
+      "sha256": "db613aa9cc9e2d1e3c7fb32bf5540ce7944e1cc6f958a97d936d8d25ae806207"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take02/report.json",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take02/report.json",
+      "role": "height_playback_recording",
+      "bytes": 2149,
+      "sha256": "6e45a9a1a81d5a25cf127e695308dd787d3d0c1f061ccbd09976c66068f34c8c"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take02/waveforms.png",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take02/waveforms.png",
+      "role": "height_playback_recording",
+      "bytes": 265040,
+      "sha256": "d8967c0bcc6c756d3cc45e0c0ee688b19a7c3a6ca55e38044e17191199c8b578"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take03/preview_mono_normalized.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take03/preview_mono_normalized.wav",
+      "role": "height_playback_recording",
+      "bytes": 2160044,
+      "sha256": "582bd08f25fe71a3c1c40fff88c8d935fc08822d107cee3ef9469a03194d5e34"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take03/recording.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take03/recording.wav",
+      "role": "height_playback_recording",
+      "bytes": 34560044,
+      "sha256": "4cab20aa7f2302f37126eb95d738e84f1fbc4096218e552b0970d51fa512bdb4"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take03/report.json",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take03/report.json",
+      "role": "height_playback_recording",
+      "bytes": 2150,
+      "sha256": "92b931908f68df3ae0edfe6bef204f3a056e80b79a039a566b132f164adda417"
+    },
+    {
+      "path": "raw/recordings/near30_h500_take03/waveforms.png",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h500_take03/waveforms.png",
+      "role": "height_playback_recording",
+      "bytes": 270136,
+      "sha256": "2bc25ca51b2f7a3c4857a71c9032b54f8aae6468bc1f654bd6e3bb9293f5911e"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take03/preview_mono_normalized.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take03/preview_mono_normalized.wav",
+      "role": "height_playback_recording",
+      "bytes": 2160044,
+      "sha256": "5431773720d894bf975853fa2d11c2b9f6dd241993a6c30ebcd9bd67c00fbe93"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take03/recording.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take03/recording.wav",
+      "role": "height_playback_recording",
+      "bytes": 34560044,
+      "sha256": "d187f4e8921f0a62a034f4d67f1918d30706dae4f540ecf6764a9aa801337071"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take03/report.json",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take03/report.json",
+      "role": "height_playback_recording",
+      "bytes": 2151,
+      "sha256": "8e94baeb8c9247750d85f639da14114ca3e3b0b5cd7121003e3204e1d4984b01"
+    },
+    {
+      "path": "raw/recordings/near30_h1000_take03/waveforms.png",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h1000_take03/waveforms.png",
+      "role": "height_playback_recording",
+      "bytes": 262827,
+      "sha256": "1d7e9889f09068dd36d72dcca4c8f76acf95a8d1251a51c0d8e8c48f48e81bac"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take03/preview_mono_normalized.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take03/preview_mono_normalized.wav",
+      "role": "height_playback_recording",
+      "bytes": 2160044,
+      "sha256": "0811ce55d0abfcf93215ecc2449a9655ba2a33d97ed750d3c72baad4bcbd0b13"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take03/recording.wav",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take03/recording.wav",
+      "role": "height_playback_recording",
+      "bytes": 34560044,
+      "sha256": "1b57db72bbc824598e5bf83a2d819de269d6cda7ea98813e61cf0e16bfc01727"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take03/report.json",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take03/report.json",
+      "role": "height_playback_recording",
+      "bytes": 2146,
+      "sha256": "5234673217abb2d199b7ef05163d3e887400b35d242275c57ac52c7da28afd0a"
+    },
+    {
+      "path": "raw/recordings/near30_h000_take03/waveforms.png",
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take03/waveforms.png",
+      "role": "height_playback_recording",
+      "bytes": 256431,
+      "sha256": "d23c34ab4359d7c2eb67041df88f6ebae3ad097587ff84bc5a13136cd107ed6b"
+    },
+    {
+      "path": "collection/README.md",
+      "original_path": "outputs/retention/height-2026-11-03-001/collection/README.md",
+      "role": "original_session_collection_record",
+      "bytes": 1588,
+      "sha256": "048752577413f7c7fa127e607e797dfcc87b88a9f5e02e8be7408ddecd585b77"
+    },
+    {
+      "path": "collection/capture_commands.sh",
+      "original_path": "outputs/retention/height-2026-11-03-001/collection/capture_commands.sh",
+      "role": "original_session_collection_record",
+      "bytes": 3582,
+      "sha256": "bf25927b778ef3efb4aab2ff4b24a3793af28dce8848148590b69ff57cc60bb2"
+    },
+    {
+      "path": "collection/capture_plan.json",
+      "original_path": "outputs/retention/height-2026-11-03-001/collection/capture_plan.json",
+      "role": "original_session_collection_record",
+      "bytes": 6574,
+      "sha256": "3d8485ee2f2e636cb8c92b8f305399d9397ff2cccb43c26b483d9db58d9a1133"
+    },
+    {
+      "path": "collection/measurements.csv",
+      "original_path": "outputs/retention/height-2026-11-03-001/collection/measurements.csv",
+      "role": "original_session_collection_record",
+      "bytes": 747,
+      "sha256": "fbcf1ba639e15533a90f76622cb7bc37a90ed0289f32f2b242b6dff2e3078e71"
+    },
+    {
+      "path": "collection/take_order.csv",
+      "original_path": "outputs/retention/height-2026-11-03-001/collection/take_order.csv",
+      "role": "original_session_collection_record",
+      "bytes": 1595,
+      "sha256": "073bfc54c84d20a899f9fbff4bbb1a9f9c680fd47672ebfd44f226dcab2a6caa"
+    },
+    {
+      "path": "raw/stimuli/custom/playback_48k_mono_pad2s.wav",
+      "original_path": "outputs/retention/height-2026-11-03-001/stimuli/playback_48k_mono_pad2s.wav",
+      "role": "canonical_playback_copied_unchanged",
+      "bytes": 1675820,
+      "sha256": "87d2f8cfed1824a231fb0dbc33ae75fd8b6e705713409eaf7f1321769f77cc70"
+    },
+    {
+      "path": "calibration/geometry.json",
+      "original_path": "data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/calibration/geometry.json",
+      "role": "confirmed_channel_geometry",
+      "bytes": 7000,
+      "sha256": "76c8954536b27d32c85a76c7706567da4b312a6885a8cbe66869a040f89703a4"
+    }
+  ]
+}

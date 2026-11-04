@@ -1,0 +1,21 @@
+{
+  "dataset": {
+    "dataset_id": "uma16_height_20261103",
+    "version": "1.0.0",
+    "conditions": 9,
+    "files": 43,
+    "integrity": "passed",
+    "lfs_pointers": 19
+  },
+  "analysis": {
+    "site_id": "kaist-e3-cs-2nd-room0",
+    "files": 106,
+    "verified_bytes": 72,
+    "lfs_pointer": 34
+  },
+  "pointer_files": {
+    "dataset": 19,
+    "analysis": 34
+  },
+  "note": "Local copy with exact expected Git LFS pointers; original retained bytes left unchanged."
+}

@@ -1,0 +1,57 @@
+{
+  "kind": "height_capture_bearing",
+  "take": {
+    "sequence": 5,
+    "take_id": "near30_h000_take02",
+    "repeat": 2,
+    "height_offset_m": 0.0,
+    "horizontal_distance_m": 0.5,
+    "nominal_azimuth_deg": 30.0,
+    "planned_source_local_x_m": 0.43301270189221935,
+    "planned_source_local_y_m": 0.24999999999999997,
+    "planned_source_local_z_m": 0.0,
+    "capture_directory": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take02"
+  },
+  "input": {
+    "wav": "outputs/height-realworld/2026-11-03-session-001/captures/near30_h000_take02/recording.wav",
+    "sha256": "e016247a5b1afae759be7a681fbe4966ffa832172010fd0196b6e9e4aca51e0d",
+    "capture_report_sha256": "ee66da92b633133edfb2193d0de965602cf390661bccdd17341cf4954b8e4756"
+  },
+  "alignment": {
+    "first": 169440,
+    "last": 536032,
+    "first_ref": 96000,
+    "last_ref": 462592,
+    "pearson": 0.8321265420058971,
+    "passes_heuristic": true
+  },
+  "summary": {
+    "take_id": "near30_h000_take02",
+    "sequence": 5,
+    "repeat": 2,
+    "planned_height_offset_m": 0.0,
+    "planned_horizontal_distance_m": 0.5,
+    "alignment_pearson": 0.8321265420058971,
+    "frames": 380,
+    "active_frames": 218,
+    "alignment_valid": true,
+    "measured_truth_deg": null,
+    "nominal_direction_deg": 30.0,
+    "active_circular_mean_deg": 30.128413659526814,
+    "active_circular_std_deg": 0.7306938210809938,
+    "active_circular_variance": 8.131636395780628e-05,
+    "adjacent_change_median_deg": 0.0,
+    "adjacent_change_p95_deg": 2.0,
+    "adjacent_jump_over_15deg_fraction": 0.0,
+    "nominal_deviation_mae_deg": 0.25688073394495414,
+    "nominal_deviation_p95_deg": 2.0,
+    "nominal_deviation_over_15deg_fraction": 0.0,
+    "measured_mae_deg": null,
+    "measured_p95_deg": null,
+    "measured_failure_over_15deg_fraction": null,
+    "adjacent_active_pairs": 212,
+    "adjacent_jump_over_15deg_count": 0,
+    "active_mean_offset_from_nominal_deg": 0.12841365952681372
+  },
+  "truth_policy": "No independent per-take measured xy; report nominal 30-degree deviations only."
+}

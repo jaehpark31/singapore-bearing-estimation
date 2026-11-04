@@ -1,0 +1,15 @@
+{
+  "environment": "Node VM with mocked DOM/canvas; not browser interaction or visual QA",
+  "scriptSyntax": "passed",
+  "conditionCombinations": 18,
+  "embeddedSeries": 15,
+  "framesPerSeries": 218,
+  "rawMapPeaks": "passed",
+  "inactiveGaps": "passed",
+  "previousNext": "passed",
+  "playbackPauseResumeAndEnd": "passed",
+  "linkedRawScoreInspection": "passed",
+  "canvasCommands": 245099,
+  "canvasFiniteCoordinatesAtWidths340And600": "passed",
+  "browserRendering": "not verified: computer-use browser host unavailable"
+}

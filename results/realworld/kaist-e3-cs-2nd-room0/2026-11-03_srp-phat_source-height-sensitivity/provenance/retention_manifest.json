@@ -1,0 +1,568 @@
+{
+  "schema_version": 1,
+  "retained_date_kst": "2026-11-03",
+  "policy": "Original numerical runs, raw maps, final inspected figures, quality evidence and original provenance copied byte-for-byte. Historical paths inside original manifests are execution provenance, not current lookup paths. Current reproduction starts from registered data and installed CLI.",
+  "files": [
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/analyze.py",
+      "retained_path": "real/analyze.py",
+      "bytes": 9973,
+      "sha256": "1188b5b606b6e74ed9e7fb94a8967810ec0bca91c609fe37b743adb93fc316cf"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/capture_plan_snapshot.json",
+      "retained_path": "real/capture_plan_snapshot.json",
+      "bytes": 6316,
+      "sha256": "03f398d0c4470330ecf574ea7f729ac17ff97d2d3301ee024b48b59228b227c7"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/height_summary.csv",
+      "retained_path": "real/height_summary.csv",
+      "bytes": 590,
+      "sha256": "a1be36b9301069486c8b9851b25db8a82f82ce22215fde16261dc88b74c72e97"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/manifest.json",
+      "retained_path": "real/manifest.json",
+      "bytes": 12979,
+      "sha256": "0b099875812b1add1a36976c9132a511eab425dbd23919bdad9a619bcc4f58d4"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/measurements_snapshot.csv",
+      "retained_path": "real/measurements_snapshot.csv",
+      "bytes": 747,
+      "sha256": "fbcf1ba639e15533a90f76622cb7bc37a90ed0289f32f2b242b6dff2e3078e71"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/run.json",
+      "retained_path": "real/run.json",
+      "bytes": 13219,
+      "sha256": "1c2296af56318a86dd62d559f5460e2231fd929ab4e09036d65339311232f93f"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/take_summary.csv",
+      "retained_path": "real/take_summary.csv",
+      "bytes": 2999,
+      "sha256": "741c16fd5daf9b88d79913710d84d8430a55d29ee576867582dd33bfa68b404a"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take01/alignment.npz",
+      "retained_path": "real/takes/near30_h000_take01/alignment.npz",
+      "bytes": 29170,
+      "sha256": "9168facec904ee5c7e510687b3597af5251c8601f134a8243d628c99a1dae6a1"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take01/frames.csv",
+      "retained_path": "real/takes/near30_h000_take01/frames.csv",
+      "bytes": 34979,
+      "sha256": "f28388c1905591b2277d5ec1b05a1514c5cf6e558a38a8cb915bde8b2c3cdae7"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take01/manifest.json",
+      "retained_path": "real/takes/near30_h000_take01/manifest.json",
+      "bytes": 2070,
+      "sha256": "1b779129f08628d95647b9e947f48c860c898ca72142c95bbbc53c2c93e276b5"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take01/maps.npz",
+      "retained_path": "real/takes/near30_h000_take01/maps.npz",
+      "bytes": 512162,
+      "sha256": "ca75ec0ddbff323c4f88c335eb619e55476bfc2c6dbab4e034b2bd5f1abc295a"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take02/alignment.npz",
+      "retained_path": "real/takes/near30_h000_take02/alignment.npz",
+      "bytes": 29169,
+      "sha256": "1e175fe82f0f28fd91eecb089d49ac87dbc0a8d69c0cdaef44a13f4fcf334ef2"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take02/frames.csv",
+      "retained_path": "real/takes/near30_h000_take02/frames.csv",
+      "bytes": 35147,
+      "sha256": "9e779d77e7e0eb135a325d88f74b93cf0c13ec12b630aaa0acf9e65c0149cd52"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take02/manifest.json",
+      "retained_path": "real/takes/near30_h000_take02/manifest.json",
+      "bytes": 2071,
+      "sha256": "836422cdcae6efc73f281ac3909c056e8075f5e17679d10547af7325c069335d"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take02/maps.npz",
+      "retained_path": "real/takes/near30_h000_take02/maps.npz",
+      "bytes": 512400,
+      "sha256": "5f0093671464a0349905961be056c156967ac9dea4cad1f150c6415bbb0c7828"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take03/alignment.npz",
+      "retained_path": "real/takes/near30_h000_take03/alignment.npz",
+      "bytes": 29136,
+      "sha256": "c815b48576aca9dd467d33db7c912acd2fdc2e6fe2c7e773bc712941ff7cd32b"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take03/frames.csv",
+      "retained_path": "real/takes/near30_h000_take03/frames.csv",
+      "bytes": 34951,
+      "sha256": "41d6b43e19e019ba820b628bb752499b73fcde71b8acc65b1749968c561a3ecd"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take03/manifest.json",
+      "retained_path": "real/takes/near30_h000_take03/manifest.json",
+      "bytes": 2071,
+      "sha256": "c49531e180a4ea477e14993bf5c5baa5d598403d98a83b903841db15594869a7"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h000_take03/maps.npz",
+      "retained_path": "real/takes/near30_h000_take03/maps.npz",
+      "bytes": 512295,
+      "sha256": "4da7bc76037609b5951830763911694419777046bfe62678f5a9ed70ea04b358"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take01/alignment.npz",
+      "retained_path": "real/takes/near30_h1000_take01/alignment.npz",
+      "bytes": 29147,
+      "sha256": "e6ffb99d458275187646cf98d0a191ec193a347591f79a09f2a282fcb4c437de"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take01/frames.csv",
+      "retained_path": "real/takes/near30_h1000_take01/frames.csv",
+      "bytes": 35468,
+      "sha256": "f0468def8c5deb671f95c9ca7cda40489dd633a3aef382c3962a42771c3a2ecf"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take01/manifest.json",
+      "retained_path": "real/takes/near30_h1000_take01/manifest.json",
+      "bytes": 2104,
+      "sha256": "e2eb902d2f135f1055509747b7683053cb067b00d8e1c17335bccb159b2d729e"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take01/maps.npz",
+      "retained_path": "real/takes/near30_h1000_take01/maps.npz",
+      "bytes": 509966,
+      "sha256": "c3383c1c7ee1b9ffee6374bade6b22763afabc5229831819f78c46b8b048d6d0"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take02/alignment.npz",
+      "retained_path": "real/takes/near30_h1000_take02/alignment.npz",
+      "bytes": 29171,
+      "sha256": "22d3b1c40c1fffe8ed72d845408f6696d20e6fe2b0e6f70010bcb1e548294178"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take02/frames.csv",
+      "retained_path": "real/takes/near30_h1000_take02/frames.csv",
+      "bytes": 35149,
+      "sha256": "dc1016652a236c15f2c3edf735839c6544b21ecc46c1ca185e80e1c4f86e3534"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take02/manifest.json",
+      "retained_path": "real/takes/near30_h1000_take02/manifest.json",
+      "bytes": 2103,
+      "sha256": "b40685426a25fa9d1204ba249363a8ef0de88aa3f0ed62642f2a80afe027d331"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take02/maps.npz",
+      "retained_path": "real/takes/near30_h1000_take02/maps.npz",
+      "bytes": 510647,
+      "sha256": "bca4cf794217488bc121608b5f16df4598baf491179a266a04af756c9f51dbd7"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take03/alignment.npz",
+      "retained_path": "real/takes/near30_h1000_take03/alignment.npz",
+      "bytes": 29111,
+      "sha256": "9fe873720e33067401a2c203a1424443b63b3fbcad60be68e48841ce2b7ac003"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take03/frames.csv",
+      "retained_path": "real/takes/near30_h1000_take03/frames.csv",
+      "bytes": 34972,
+      "sha256": "7224a65848b2f84fc4a2d545fef27694ba152dcf28e0f73cd0784c51c7a1099d"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take03/manifest.json",
+      "retained_path": "real/takes/near30_h1000_take03/manifest.json",
+      "bytes": 2133,
+      "sha256": "bbcc7055d0047a17e375aca4fbe60e221f3bda5122224e5f13ff4d4691658948"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h1000_take03/maps.npz",
+      "retained_path": "real/takes/near30_h1000_take03/maps.npz",
+      "bytes": 510420,
+      "sha256": "448534ae46efd7c0fd12df606316b25e434d94b24679bf2e1e4e2e9acb1fead5"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take01/alignment.npz",
+      "retained_path": "real/takes/near30_h500_take01/alignment.npz",
+      "bytes": 29162,
+      "sha256": "523bece30058dfa9f2bdc422b954e4184364c72b227fe5bd92191fd5ee222e30"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take01/frames.csv",
+      "retained_path": "real/takes/near30_h500_take01/frames.csv",
+      "bytes": 35025,
+      "sha256": "d4bffd591d1993cbbf4b3ef7b0cf5a446da70c82a52952c297bd996b2eedeee7"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take01/manifest.json",
+      "retained_path": "real/takes/near30_h500_take01/manifest.json",
+      "bytes": 2067,
+      "sha256": "fce4391d7d7bbb2ec77cb2d9374664600be564565ba4967978701b2cdb158a4a"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take01/maps.npz",
+      "retained_path": "real/takes/near30_h500_take01/maps.npz",
+      "bytes": 511643,
+      "sha256": "a90eb2e7c110f87151d309ee2afe0e97587761b483544a09ca138d590e7e00c5"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take02/alignment.npz",
+      "retained_path": "real/takes/near30_h500_take02/alignment.npz",
+      "bytes": 29143,
+      "sha256": "2af824a7acb5ada7ab63ffd7e7187c2ef477dda14cac8eb170662d5ed60c060f"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take02/frames.csv",
+      "retained_path": "real/takes/near30_h500_take02/frames.csv",
+      "bytes": 35001,
+      "sha256": "b5a8b40e9eb663c71e8a0e4c91a7339d4e1c588191a2c0c916a3207ff2d8bf43"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take02/manifest.json",
+      "retained_path": "real/takes/near30_h500_take02/manifest.json",
+      "bytes": 2069,
+      "sha256": "5a9a0900a6aef7ea311755d74129339edd00d00de3ecb9ad73dbf73715f7315b"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take02/maps.npz",
+      "retained_path": "real/takes/near30_h500_take02/maps.npz",
+      "bytes": 511749,
+      "sha256": "c67f33f0673c55d5f80c21ec46075cc3747c6e49655f907a7226b641726b575b"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take03/alignment.npz",
+      "retained_path": "real/takes/near30_h500_take03/alignment.npz",
+      "bytes": 29191,
+      "sha256": "5f30d3429258884bdebda34d2e79044ca76af796bad1a001845ea14cec567ea2"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take03/frames.csv",
+      "retained_path": "real/takes/near30_h500_take03/frames.csv",
+      "bytes": 35037,
+      "sha256": "42b3f306b7375de3080bd8e320993c953992f748ad84770bddf806d19f36c395"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take03/manifest.json",
+      "retained_path": "real/takes/near30_h500_take03/manifest.json",
+      "bytes": 2082,
+      "sha256": "ac0244d1cc94c6b01b1915a93eabd23ebe37ef76afdb6b2b174571fe3ddbc10a"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/numerical/takes/near30_h500_take03/maps.npz",
+      "retained_path": "real/takes/near30_h500_take03/maps.npz",
+      "bytes": 511952,
+      "sha256": "d5f21e9ef80a9239b2cd608be297a2457b7e2110dd849b841bcca6368c0e2501"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/figures-v2/height_take_comparison.png",
+      "retained_path": "figures/height_take_comparison.png",
+      "bytes": 291612,
+      "sha256": "fa7736b0bf3894c59a14e17dfc6f2190d27d6e9e239aad1f29e54c16c118754f"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/figures-v2/manifest.json",
+      "retained_path": "figures/manifest.json",
+      "bytes": 461,
+      "sha256": "b12d27d33e9eaa67e6b0684d7057605ee7e0fe4ab1ab54f141b63b73fc1e274f"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/figures-v2/plot.py",
+      "retained_path": "figures/plot.py",
+      "bytes": 6097,
+      "sha256": "f3e93aab4a6bb501f96d082107ca0b27c53e3b229d60c94d8b90ea5e242f7a33"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/figures-v2/run.json",
+      "retained_path": "figures/run.json",
+      "bytes": 9001,
+      "sha256": "36e7b7d348ab7c6e626ec7d6b0a09d43ae4ab058a1dbdca3cae7f6e329c4786f"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/figures-v2/source_aligned_bearings.png",
+      "retained_path": "figures/source_aligned_bearings.png",
+      "bytes": 189762,
+      "sha256": "a8058806ca4c962d162a55c7e3930df1b71b09bdfd5b98247a4e1973f4b5217f"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0000_direct_clean_clean/frames.csv",
+      "retained_path": "simulation/cases/p0000_direct_clean_clean/frames.csv",
+      "bytes": 20204,
+      "sha256": "cb19ca45907bf2dfb1acd8c58839265d0ccc5e3ce1c6b4560497d9b312cdc162"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0000_direct_clean_clean/manifest.json",
+      "retained_path": "simulation/cases/p0000_direct_clean_clean/manifest.json",
+      "bytes": 3477,
+      "sha256": "cfff4fb86bd35bb4f5e229367cedcc9a1c1f1ff0b370ae563a0562636d28fab7"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0000_direct_clean_clean/maps.npz",
+      "retained_path": "simulation/cases/p0000_direct_clean_clean/maps.npz",
+      "bytes": 296353,
+      "sha256": "93b1be872c928391a1820a98438e535d3b1b6401afb948c3a906c0c4d3d98107"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0000_room_clean_clean/frames.csv",
+      "retained_path": "simulation/cases/p0000_room_clean_clean/frames.csv",
+      "bytes": 20147,
+      "sha256": "0e4d67dc3bcfcae4185e0f988953544e34d64d2e7338df7497be6cefd145be52"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0000_room_clean_clean/manifest.json",
+      "retained_path": "simulation/cases/p0000_room_clean_clean/manifest.json",
+      "bytes": 3520,
+      "sha256": "0d46c47cf10f5561da792a36e2f736e25d3e1c068c723a62579de0558aabc064"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0000_room_clean_clean/maps.npz",
+      "retained_path": "simulation/cases/p0000_room_clean_clean/maps.npz",
+      "bytes": 296341,
+      "sha256": "568d94014e3c629eea779eecf123a45f6598440c62c02a48e04dacd336cdb0a2"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0001_direct_clean_clean/frames.csv",
+      "retained_path": "simulation/cases/p0001_direct_clean_clean/frames.csv",
+      "bytes": 20217,
+      "sha256": "6b7f187be63be8101dfe0f4c5944716024aea0979c125fb3e88016353660f616"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0001_direct_clean_clean/manifest.json",
+      "retained_path": "simulation/cases/p0001_direct_clean_clean/manifest.json",
+      "bytes": 3505,
+      "sha256": "fb56cc754da3f8d737a8dad3f256af45e94814b692cfb70e71541795ff9c3bc5"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0001_direct_clean_clean/maps.npz",
+      "retained_path": "simulation/cases/p0001_direct_clean_clean/maps.npz",
+      "bytes": 295399,
+      "sha256": "f6db586abaa1d4c72d843c06ff136ebd54ef1fcdec86810b489fdaf82a5a9db0"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0001_room_clean_clean/frames.csv",
+      "retained_path": "simulation/cases/p0001_room_clean_clean/frames.csv",
+      "bytes": 20227,
+      "sha256": "7be39b117c955cbd664b7ac1b05cf4cd5b74ef6bb38e2599267a893b7fdeb61b"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0001_room_clean_clean/manifest.json",
+      "retained_path": "simulation/cases/p0001_room_clean_clean/manifest.json",
+      "bytes": 3545,
+      "sha256": "254767a3b64447c369f1b7cbfd391cb206764c40eb6dc19826484ed952002f84"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0001_room_clean_clean/maps.npz",
+      "retained_path": "simulation/cases/p0001_room_clean_clean/maps.npz",
+      "bytes": 295691,
+      "sha256": "f968f766640026084c60e5ecad5c1aceaa7787c01fa4ab84333ed045986fe568"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0002_direct_clean_clean/frames.csv",
+      "retained_path": "simulation/cases/p0002_direct_clean_clean/frames.csv",
+      "bytes": 20228,
+      "sha256": "8ae6b4192c8cf72c3fcaf880d2785fdd8dce8ecfbc354fa4a7a36710e7ee94a6"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0002_direct_clean_clean/manifest.json",
+      "retained_path": "simulation/cases/p0002_direct_clean_clean/manifest.json",
+      "bytes": 3535,
+      "sha256": "c71c5e08b93e50791f3556b36c4036898bda2a79ef03aad22d9604609670f7b0"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0002_direct_clean_clean/maps.npz",
+      "retained_path": "simulation/cases/p0002_direct_clean_clean/maps.npz",
+      "bytes": 294250,
+      "sha256": "d0c71979c8ecf96285a060c948c2d220be9879acea7663817f3485180c93b0c0"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0002_room_clean_clean/frames.csv",
+      "retained_path": "simulation/cases/p0002_room_clean_clean/frames.csv",
+      "bytes": 20312,
+      "sha256": "b006958f3e011dbee635179d82b32552e50ef780acfb115f99cb2ee5d80e066c"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0002_room_clean_clean/manifest.json",
+      "retained_path": "simulation/cases/p0002_room_clean_clean/manifest.json",
+      "bytes": 3586,
+      "sha256": "2d94d51332084ad6f4b453fc859be374c2ba3890ff6a15b230f0d0d3ccc29d54"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/cases/p0002_room_clean_clean/maps.npz",
+      "retained_path": "simulation/cases/p0002_room_clean_clean/maps.npz",
+      "bytes": 294040,
+      "sha256": "b2b05ff2fe2edeea6efd9330b4d3a1f8d3b9d98b7cb150a3a195f1c99307d165"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/manifest.json",
+      "retained_path": "simulation/manifest.json",
+      "bytes": 31720,
+      "sha256": "c482150cb86e1e80fb595cc045a4068a4465b7e76851c95c10c3ce847c56beea"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/run.json",
+      "retained_path": "simulation/run.json",
+      "bytes": 11247,
+      "sha256": "0ecc56d52ac379633edf35c3fe90f2fbe7e67e46ea927eace997f95fcb8367bd"
+    },
+    {
+      "original_path": "outputs/height-sensitivity/matched-realworld-2026-11-03-001/summary.csv",
+      "retained_path": "simulation/summary.csv",
+      "bytes": 1666,
+      "sha256": "0c1ae3c62944da3eab76b0a2a6b5111faaf7c4d63f147b9eec95db2ddbbf27b4"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h000_take01/alignment.npz",
+      "retained_path": "quality/near30_h000_take01/alignment.npz",
+      "bytes": 29170,
+      "sha256": "9168facec904ee5c7e510687b3597af5251c8601f134a8243d628c99a1dae6a1"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h000_take01/report.json",
+      "retained_path": "quality/near30_h000_take01/report.json",
+      "bytes": 814,
+      "sha256": "554d1e0615f8a0514165e26c5974aaacbfe7ba95eede517ecebe27855b5370be"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h000_take02/alignment.npz",
+      "retained_path": "quality/near30_h000_take02/alignment.npz",
+      "bytes": 29169,
+      "sha256": "1e175fe82f0f28fd91eecb089d49ac87dbc0a8d69c0cdaef44a13f4fcf334ef2"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h000_take02/report.json",
+      "retained_path": "quality/near30_h000_take02/report.json",
+      "bytes": 840,
+      "sha256": "19c53ddc3844dac3b975f8258a3f7d0679b3e2cacd23e957b10102756a5ba2a7"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h000_take03/alignment.npz",
+      "retained_path": "quality/near30_h000_take03/alignment.npz",
+      "bytes": 29136,
+      "sha256": "c815b48576aca9dd467d33db7c912acd2fdc2e6fe2c7e773bc712941ff7cd32b"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h000_take03/report.json",
+      "retained_path": "quality/near30_h000_take03/report.json",
+      "bytes": 840,
+      "sha256": "21a360bb3c7245852726f17d2ea95dffd400812d28da63ce0d0821fc4cefc5d1"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h1000_take01/alignment.npz",
+      "retained_path": "quality/near30_h1000_take01/alignment.npz",
+      "bytes": 29147,
+      "sha256": "e6ffb99d458275187646cf98d0a191ec193a347591f79a09f2a282fcb4c437de"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h1000_take01/report.json",
+      "retained_path": "quality/near30_h1000_take01/report.json",
+      "bytes": 955,
+      "sha256": "c7b574b6a221496950d4f2f708cba501d043dcba500f3a8e06570bb84fbab556"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h1000_take02/alignment.npz",
+      "retained_path": "quality/near30_h1000_take02/alignment.npz",
+      "bytes": 29171,
+      "sha256": "22d3b1c40c1fffe8ed72d845408f6696d20e6fe2b0e6f70010bcb1e548294178"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h1000_take02/report.json",
+      "retained_path": "quality/near30_h1000_take02/report.json",
+      "bytes": 841,
+      "sha256": "fd3bdfe4615d0793b947dd8169aaaf68d94c64be3823a192c5756bb4380ffce0"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h1000_take03/alignment.npz",
+      "retained_path": "quality/near30_h1000_take03/alignment.npz",
+      "bytes": 29111,
+      "sha256": "9fe873720e33067401a2c203a1424443b63b3fbcad60be68e48841ce2b7ac003"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h1000_take03/report.json",
+      "retained_path": "quality/near30_h1000_take03/report.json",
+      "bytes": 842,
+      "sha256": "a77b3bf59686c4b799075914429cbf3e98cc996c1426d4c41f26c11b38fa552b"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h500_take01/alignment.npz",
+      "retained_path": "quality/near30_h500_take01/alignment.npz",
+      "bytes": 29162,
+      "sha256": "523bece30058dfa9f2bdc422b954e4184364c72b227fe5bd92191fd5ee222e30"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h500_take01/report.json",
+      "retained_path": "quality/near30_h500_take01/report.json",
+      "bytes": 840,
+      "sha256": "eee0b79f33ad4c197bce30822b4dc7fbd521d70d0ae157f82b17ac414d1471fb"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h500_take02/alignment.npz",
+      "retained_path": "quality/near30_h500_take02/alignment.npz",
+      "bytes": 29143,
+      "sha256": "2af824a7acb5ada7ab63ffd7e7187c2ef477dda14cac8eb170662d5ed60c060f"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h500_take02/report.json",
+      "retained_path": "quality/near30_h500_take02/report.json",
+      "bytes": 839,
+      "sha256": "fc052932a899951063352a37a0dacc6b1c1d3a71a8918b313f5994602db1590e"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h500_take03/alignment.npz",
+      "retained_path": "quality/near30_h500_take03/alignment.npz",
+      "bytes": 29191,
+      "sha256": "5f30d3429258884bdebda34d2e79044ca76af796bad1a001845ea14cec567ea2"
+    },
+    {
+      "original_path": "outputs/height-realworld/2026-11-03-session-001/quality/near30_h500_take03/report.json",
+      "retained_path": "quality/near30_h500_take03/report.json",
+      "bytes": 839,
+      "sha256": "d70a12a816ecfc3c47068ed17a90d1b661a6252b67248b5177812ba177525d00"
+    },
+    {
+      "original_path": "outputs/height-realworld/analysis-2026-11-03-001/README.md",
+      "retained_path": "provenance/original_first_analysis_report.md",
+      "bytes": 5148,
+      "sha256": "7db5c227cf91dbfc93f5b53070935d541fab260e6efa596391fe5b6a2a8331f2"
+    },
+    {
+      "original_path": "outputs/height-realworld/comparison-html-2026-11-03-002/run.json",
+      "retained_path": "provenance/original_html_run.json",
+      "bytes": 9664,
+      "sha256": "192b3954f71af6dc05d1b83e6083e9157e32e6ec7dff64c5f2221102797d8269"
+    },
+    {
+      "original_path": "outputs/height-realworld/comparison-html-2026-11-03-002/manifest.json",
+      "retained_path": "provenance/original_html_manifest.json",
+      "bytes": 1285,
+      "sha256": "06fe7be645f4acd7ef036f5567a01e65fa829f12157b7387088edeb99f1ace57"
+    },
+    {
+      "original_path": "outputs/height-realworld/comparison-html-2026-11-03-002/index.html",
+      "retained_path": "comparison/index.html",
+      "bytes": 11411640,
+      "sha256": "ff5f7a70c1dc665339a77a5cdb7b40079f4e23d24811c7eb95cc175f60d51824"
+    },
+    {
+      "original_path": "outputs/height-realworld/comparison-html-2026-11-03-002/series_summary.csv",
+      "retained_path": "comparison/series_summary.csv",
+      "bytes": 1784,
+      "sha256": "e765ebb44cf45ae690cad7bba67277b00758445f4dedc8537e79e6df82644721"
+    },
+    {
+      "original_path": "outputs/height-realworld/comparison-html-2026-11-03-002/paired_comparison.csv",
+      "retained_path": "comparison/paired_comparison.csv",
+      "bytes": 1599,
+      "sha256": "4bd3108253c4018a9448ca4ea8e9f904c46d74c19c9215e9ff16814470fa5574"
+    }
+  ],
+  "dataset_root": "data/realworld/kaist-e3-cs-2nd-room0/2026-11-03_uma16-iphone16-height",
+  "dataset_manifest_sha256": "737470e8ff192ebb4647d1ceee2ec6246cdf575c14b972c0a6a97304b2e378e8",
+  "html_reproduction_bitwise_equal": true
+}

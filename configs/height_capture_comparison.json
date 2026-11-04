@@ -1,0 +1,57 @@
+{
+  "sample_rate_hz": 48000,
+  "frame_samples": 1920,
+  "hop_samples": 960,
+  "grid_deg": 2,
+  "active_frames_per_case": 0,
+  "band_hz": [
+    300,
+    4000
+  ],
+  "height_offsets_m": [
+    0,
+    0.5,
+    1
+  ],
+  "noise_seeds": [
+    1729,
+    1730,
+    1731
+  ],
+  "models": [
+    {
+      "name": "direct_clean",
+      "absorption": 1,
+      "max_order": 0,
+      "snr_db": null
+    },
+    {
+      "name": "room_clean",
+      "absorption": 0.4,
+      "max_order": 8,
+      "snr_db": null
+    }
+  ],
+  "scenes": [
+    {
+      "name": "site_center",
+      "room_m": [
+        3.35,
+        7,
+        2.5
+      ],
+      "array_center_m": [
+        1.675,
+        3.5,
+        0.45
+      ],
+      "array_yaw_deg": 90,
+      "horizontal_distances_m": [
+        0.5
+      ],
+      "azimuths_deg": [
+        30.0
+      ]
+    }
+  ]
+}

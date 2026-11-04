@@ -171,8 +171,8 @@ rare-jump counts, spread and complete-frame checks alongside summary curves.
 
 Begin with the [first capture protocol](height_capture.md): no obstacle, horizontal
 range 0.5 m, local azimuth 30°, height offsets 0/0.5/1 m, three separately
-repositioned takes at each height. Nine playback takes and one background take
-are sufficient for the first comparison. Use the same UMA16v2, iPhone 16 and
+repositioned takes at each height. Nine playback takes form the first comparison;
+no separate background recording is required. Use the same UMA16v2, iPhone 16 and
 canonical waveform in the existing room. Record actual positions and keep the
 array, playback volume and phone orientation fixed.
 

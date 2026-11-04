@@ -1,0 +1,17 @@
+{
+  "kind": "height_real_sim_html_comparison",
+  "schema_version": 1,
+  "real_run": "results/realworld/kaist-e3-cs-2nd-room0/2026-11-03_srp-phat_source-height-sensitivity/real",
+  "simulation_run": "results/realworld/kaist-e3-cs-2nd-room0/2026-11-03_srp-phat_source-height-sensitivity/simulation",
+  "real_manifest_sha256": "0b099875812b1add1a36976c9132a511eab425dbd23919bdad9a619bcc4f58d4",
+  "simulation_manifest_sha256": "c482150cb86e1e80fb595cc045a4068a4465b7e76851c95c10c3ce847c56beea",
+  "paired_active_frames": 218,
+  "series_count": 15,
+  "nominal_azimuth_deg": 30.0,
+  "horizontal_distance_m": 0.5,
+  "time_policy": "Exact shared canonical source frame centres; inactive gaps are not interpolated.",
+  "score_policy": "Raw scores embedded; display normalization is independently per frame to [0,1], not probability or calibrated confidence.",
+  "geometry_policy": "Same nominal room/array/source poses; real per-take exact coordinates and device responses are not known.",
+  "model_policy": "Ideal omnidirectional source/mics, fixed horizontal array, deterministic shoebox RIRs. Assumed absorption, not measured RT60. No phone/board response, scattering or diffraction. A site-pose baseline match cannot validate height transfer to real recordings",
+  "publication": "Self-contained local HTML, no external scripts, requests or audio upload."
+}

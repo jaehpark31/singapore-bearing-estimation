@@ -1,0 +1,10 @@
+take_id,planned_height_offset_m,array_plane_height_m,speaker_outlet_height_m,measured_source_local_x_m,measured_source_local_y_m,position_uncertainty_m,angle_uncertainty_deg,phone_orientation,playback_volume,operator_note,recording_status
+near30_h000_take01,0.0,0.45,,,,,,,,,recorded
+near30_h500_take01,0.5,0.45,,,,,,,,,recorded
+near30_h1000_take01,1.0,0.45,,,,,,,,User reports slightly delayed manual playback; complete content reportedly fits recording.,recorded
+near30_h1000_take02,1.0,0.45,,,,,,,,,recorded
+near30_h000_take02,0.0,0.45,,,,,,,,,recorded
+near30_h500_take02,0.5,0.45,,,,,,,,,recorded
+near30_h500_take03,0.5,0.45,,,,,,,,,recorded
+near30_h1000_take03,1.0,0.45,,,,,,,,,recorded
+near30_h000_take03,0.0,0.45,,,,,,,,,recorded

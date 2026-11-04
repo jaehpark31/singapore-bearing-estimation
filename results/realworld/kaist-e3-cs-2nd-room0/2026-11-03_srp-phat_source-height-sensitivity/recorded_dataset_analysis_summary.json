@@ -1,0 +1,16 @@
+{
+  "analysis_date": "2026-11-03",
+  "analysis_task": "srp-phat-source-height-sensitivity",
+  "analysis_purpose": "Repeatable bearing changes across nominal source heights at fixed horizontal pose, with paired full-active real/simulation maps",
+  "real_takes": 9,
+  "real_frame_records": 3420,
+  "simulation_cases": 6,
+  "simulation_frame_records": 1308,
+  "active_frames_per_series": 218,
+  "dataset_id": "uma16_height_20261103",
+  "numerical_directory": "real",
+  "simulation_directory": "simulation",
+  "figures_directory": "figures",
+  "comparison_html": "comparison/index.html",
+  "truth_policy": "nominal direction, not calibrated accuracy"
+}

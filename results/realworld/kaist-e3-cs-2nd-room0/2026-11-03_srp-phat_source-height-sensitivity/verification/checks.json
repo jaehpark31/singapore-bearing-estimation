@@ -1,0 +1,16 @@
+{
+  "python_tests": 58,
+  "ruff_check": "passed",
+  "ruff_format": "passed",
+  "documentation_links": "passed",
+  "numerical_reproduction_frame_records": 4728,
+  "raw_maps_bitwise_equal": 15,
+  "html_byte_identical": true,
+  "original_recordings_unchanged": 9,
+  "real_reproduction_note": "The plotting command was registered during this independent run. Only cli/main.py differs from its start identity; numerical kernels and analysis orchestration did not change. Original run record is retained verbatim.",
+  "real_reproduction_existing_code_differences": [
+    "cli/main.py"
+  ],
+  "browser_visual_qa": "not verified: browser automation host unavailable; original script QA retained",
+  "regenerated_static_figures_visually_inspected": true
+}

@@ -54,3 +54,17 @@ Use `--allow-subset` only for an intentionally reduced example.
 
 If a comparison fails, check versions, input hashes, settings, seed and frame selection first.
 The motion study requires the documented RIR interval override. See [troubleshooting](troubleshooting.md).
+
+## First source-height real/simulation comparison
+
+The [height comparison guide](guides/height_comparison.md) reproduces the retained
+2026-11-03 real captures and matched full-active simulations from the registered data.
+
+```sh
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python scripts/reproduce_height.py --output outputs/reproduction/height-001
+```
+
+Expect 4,728 frame records (3,420 real + 1,308 simulated), 15 bitwise-identical raw
+map/grid arrays, and matching take/height summaries. Compute times and figure styling
+are excluded. Redraw commands read retained evidence without requiring deleted outputs folders.
+Use `--compare-only` to check an existing completed reproduction without running estimators again.
