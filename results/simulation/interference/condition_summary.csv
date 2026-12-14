@@ -1,9 +1,0 @@
-room,requested_tir_db,geometry,n_distinct_utterance_pairs,mean_achieved_tir_db,mean_scene_clean_mae_deg,mean_scene_mixed_mae_deg,median_scene_mixed_mae_deg,mean_scene_mae_increase_deg,mean_scene_closer_to_target_fraction
-dry_6x5x3,-5,uma16_v2_42mm_grid,8,-5.0,0.025,81.225,72.5,81.2,0.325
-dry_6x5x3,-5,uma8_proxy_r36mm_rot0deg_jit0deg_s2309,8,-5.03921,0.375,77.2,72.7,76.825,0.3625
-dry_6x5x3,5,uma16_v2_42mm_grid,8,5.0,0.025,54.35,49.0,54.325,0.55
-dry_6x5x3,5,uma8_proxy_r36mm_rot0deg_jit0deg_s2309,8,4.96079,0.375,53.075,48.6,52.7,0.5625
-reverberant_8x7x3p5,-5,uma16_v2_42mm_grid,8,-5.0,3.6,84.2,74.9,80.6,0.3125
-reverberant_8x7x3p5,-5,uma8_proxy_r36mm_rot0deg_jit0deg_s2309,8,-5.02783,4.9,83.7,84.8,78.8,0.3125
-reverberant_8x7x3p5,5,uma16_v2_42mm_grid,8,5.0,3.6,53.05,49.5,49.45,0.575
-reverberant_8x7x3p5,5,uma8_proxy_r36mm_rot0deg_jit0deg_s2309,8,4.97217,4.9,50.675,45.4,45.775,0.6

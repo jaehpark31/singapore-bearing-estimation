@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "singapore-bearing-estimation"
 version = "0.1.0"
-description = "Reproducible pyroomacoustics microphone-array bearing estimation research"
+description = "PhaseNet microphone-array bearing estimation on PFFDTD-simulated and recorded clips"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "numpy==2.5.3", "scipy==1.18.1", "pyroomacoustics==0.10.1",
@@ -15,6 +15,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["ruff==0.17.0"]
 video = ["imageio-ffmpeg==0.6.0"]
+ml = ["torch==2.11.0"]
 
 [project.scripts]
 bearing = "bearing_estimation.cli.main:main"
@@ -22,8 +23,6 @@ bearing = "bearing_estimation.cli.main:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
-[tool.setuptools.package-data]
-"bearing_estimation.visualization" = ["hardware_replay.html"]
 
 [tool.ruff]
 line-length = 100

@@ -1,7 +1,0 @@
-geometry,snr_db,n_speakers,mean_paired_gain_deg,bootstrap_95_low_deg,bootstrap_95_high_deg
-uma16_v2_42mm_grid,5,8,0.7734375,0.34375,1.3203125
-uma16_v2_42mm_grid,20,8,1.0703125,0.109375,2.312695312499997
-uma16_v2_42mm_grid,30,8,0.59375,-0.0390625,1.6564453124999972
-uma8_proxy_r36mm_rot0deg_jit0deg_s17,5,8,0.484375,-1.2109375,1.9140625
-uma8_proxy_r36mm_rot0deg_jit0deg_s17,20,8,1.234375,0.4296875,2.3828125
-uma8_proxy_r36mm_rot0deg_jit0deg_s17,30,8,0.25,-0.0078125,0.5078125

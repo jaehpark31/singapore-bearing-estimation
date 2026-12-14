@@ -8,6 +8,30 @@ __pycache__/
 .DS_Store
 .env
 outputs/
-data/raw/
 build/
 dist/
+.tools/
+
+# Not needed to run the README pipeline (kept locally; earlier versions are in git history)
+results/
+assets/
+tests/
+docs/
+scripts/check_docs.py
+AGENTS.md
+data/raw/
+data/simulation/
+.github/
+.vscode/
+.serena/
+.groupedtimelineinclude
+NOTICE.md
+uv.lock
+
+# Recorded dataset: only the manifest, array geometry, stimulus and background recording are read
+data/realworld/**
+!data/realworld/**/
+!data/realworld/*/*/dataset.json
+!data/realworld/*/*/calibration/geometry.json
+!data/realworld/*/*/raw/stimuli/custom/playback_48k_mono_pad2s.wav
+!data/realworld/*/*/raw/background/center_take01/recording.wav
