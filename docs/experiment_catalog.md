@@ -20,6 +20,7 @@ Each guide lists inputs/settings, commands, output files and how to view or comp
 | Estimator compute time | Seeded frames, 6 stages, 2 arrays | 12 timing rows | [Latency](guides/temporal_latency.md#estimator-compute-time) |
 | Source height sensitivity | Canonical iPhone playback, UMA16, 80 fixed-horizontal poses | 640 cases / 10,240 selected-frame records | [Height sensitivity](guides/height_sensitivity.md) |
 | Source-height real/sim comparison | 9 height takes, same nominal 0.5 m/+30° poses, full source-active matching | 4,728 frames / 15 score-map sets / offline HTML | [Height comparison](guides/height_comparison.md) |
+| PhaseNet, trained on simulation | PFFDTD rooms and open scenes, 1,768 poses; needs PyTorch and a GPU | 56,576 clips; predictions per network | [PhaseNet](guides/phasenet.md) |
 
 Rows count frame/method records. Shared or overlapping frames are correlated.
 The [reproduction guide](reproduction.md) runs the full set; the

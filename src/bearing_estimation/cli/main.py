@@ -31,6 +31,10 @@ def parser():
         height_comparison,
         height_capture,
         height_capture_figures,
+        rir_dataset,
+        rir_render,
+        heatmap_dataset,
+        phase_training,
     )
 
     for name, module in [
@@ -53,6 +57,10 @@ def parser():
         ("compare-height-recordings", height_comparison),
         ("analyze-height-recordings", height_capture),
         ("plot-height-recordings", height_capture_figures),
+        ("rir-dataset", rir_dataset),
+        ("render-rir", rir_render),
+        ("build-heatmaps", heatmap_dataset),
+        ("train-phase-net", phase_training),
     ]:
         command = sub.add_parser(name, help=(module.__doc__ or "").splitlines()[0])
         module.configure_parser(command)

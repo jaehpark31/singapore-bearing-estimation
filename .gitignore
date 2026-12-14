@@ -11,3 +11,4 @@ outputs/
 data/raw/
 build/
 dist/
+.tools/

@@ -53,5 +53,6 @@ bearing plot --run outputs/quickstart/run-001 --kind summary --output outputs/qu
 - [실험 목록](docs/experiment_catalog.md) · [결과 재현](docs/reproduction.md) · [시각화](docs/visualization.md)
 - [실물 마이크 녹음·분석](docs/hardware.md) · [UMA 매뉴얼](docs/hardware/README.md)
 - [음원 높이 민감도: 첫 실측 절차](docs/guides/height_capture.md) · [실측–시뮬레이션 비교·재현](docs/guides/height_comparison.md)
+- [PhaseNet: 시뮬레이션 학습 방위각 추정](docs/guides/phasenet.md)
 - [아키텍처](docs/architecture.md) · [설정](docs/configuration.md) · [한계](docs/limitations.md)
 - [진행 상황과 실험 기록](progress.md)

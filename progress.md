@@ -5,6 +5,14 @@
 프로젝트 개요는 [README](README.md), 수집 사양과 분석 해석은 아래의 데이터·결과 문서를 기준으로 합니다.
 이 문서에는 완료한 작업과 남은 검증 범위를 기록합니다.
 
+## PhaseNet v1 baseline 가져오기 (2026-12-15, 브랜치 `study/phasenet`)
+
+- `study/source-height-sensitivity`에서 갈라져 andrewwwj의 `v1`(d7d08bb)이 추가한 파일 21개를 그대로 얹었습니다.
+  명령 4개와 PyTorch 의존성을 연결했고, 절차는 [PhaseNet 가이드](docs/guides/phasenet.md)에 있습니다.
+- 간이 자유음장 응답으로 장면 생성 → 클립 제작 → 세 구조의 1 epoch 학습이 끝까지 도는 것만 확인했습니다.
+  PFFDTD 계산, 전체 학습, v1 성능 재현은 아직 하지 않았습니다.
+- 실측 녹음에 대한 모델 평가는 다음 단계입니다.
+
 ## 음원 상대 높이에 따른 방위각 민감도: 첫 취득·분석 완료
 
 - 전용 브랜치는 `study/source-height-sensitivity`입니다. 결과 검토에 따라 다음 단계를 정합니다.
