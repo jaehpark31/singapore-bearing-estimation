@@ -12,6 +12,7 @@ def parser():
     sub = root.add_subparsers(dest="command", required=True)
     from bearing_estimation.experiments import (
         heatmap_dataset,
+        live_bearing,
         phase_training,
         rir_dataset,
         rir_render,
@@ -22,6 +23,7 @@ def parser():
         ("render-rir", rir_render),
         ("build-heatmaps", heatmap_dataset),
         ("train-phase-net", phase_training),
+        ("live-bearing", live_bearing),
     ]:
         command = sub.add_parser(name, help=(module.__doc__ or "").splitlines()[0])
         module.configure_parser(command)

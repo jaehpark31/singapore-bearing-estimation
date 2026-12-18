@@ -88,3 +88,45 @@ los/grazing/shadow, 열린 공간; 짝지은 bootstrap 95 % 구간).
 python scripts/compare_runs.py outputs/<비교>/comparison.json "LSTM=outputs/phase-net/<lstm-run>" \
   "Mamba=outputs/phase-net/<mamba-run>"
 ```
+
+## 4. 실시간 방위 추정 (UMA-16)
+
+연결된 UMA-16에서 받은 소리를 학습과 같은 특징으로 바꿔 체크포인트로 방위를 냅니다. 녹음 파일(`--wav`)도 같은 블록
+단위로 재생해 실시간과 같은 코드로 검증합니다.
+
+```text
+io/audio_stream.py      UMA-16 (48 kHz × 16, sounddevice) 또는 WAV → 20 ms 블록
+estimators/streaming.py BearingStream.push(block) → 추정 0–1개
+  StreamingFeatures     프레임이 들어올 때 한 번: 40 ms Hann rfft(300–4000 Hz) → 마이크별 단위 위상·빈 파워 → 링 버퍼(GPU)
+                        창마다: 레벨 정규화 + 시간순 정렬만 (phase_features와 float16 반올림 이내로 같음, D4 TTA는 순열)
+  ActivityGate          잡음 바닥(최근 10 s의 10 백분위) + 6 dB, 0.52 s 창의 ≥ 60 % 활성일 때만 추정
+  PhaseNetEstimator     네트워크 → 평면파 템플릿 정합 방위 곡선 (estimators/phase_inference.py)
+  Tracker               곡선의 지수 감쇠 누적(반감기 0.5 s) → 추적 방위
+experiments/live_bearing.py  CLI: estimates.csv · summary.json · recording.wav(--save-audio)
+```
+
+```sh
+python -m pip install -c requirements.lock -e '.[ml,live]'     # Ubuntu: sudo apt install libportaudio2
+python scripts/smoke_phase_net.py <run>/model.pt --array-geometry <geometry.json>   # 체크포인트·스트리밍 특징 점검
+bearing live-bearing --checkpoint <run>/model.pt --array-geometry <geometry.json> \
+  --save-audio --output outputs/live-bearing/<run-id>                # Ctrl-C로 종료
+bearing live-bearing ... --wav outputs/live-bearing/<run-id>/recording.wav --output outputs/live-bearing/<새 run-id>
+python scripts/direction_check.py --checkpoint <run>/model.pt --array-geometry <geometry.json> \
+  --background <배경 run> 0=<run> 90=<run> 180=<run> 270=<run>      # 알려진 방향으로 채널·축 확인
+```
+
+기본은 20 ms마다 추정합니다(`--update-s`). 추정 1회는 RTX 3070 Laptop에서 mamba 약 9–11 ms, lstm 약 3–5 ms이고,
+`--tta`는 약 8배여서 20 ms 안에 들지 않습니다(그때는 늦은 창을 건너뜁니다). 방위는 배열 좌표계입니다: +x 정면(USB
+반대쪽), +y 왼쪽, 반시계 방향. `estimates.csv`는 추정마다 원시 방위(`azimuth_deg`), 추적 방위(`tracked_deg`), 정합
+점수, 활성 비율, 창의 활성 프레임 평균 레벨(`level_db`)과 잡음 바닥, 경로 클래스 확률, 지연을 적습니다.
+
+다른 프로그램(예: 로봇 노드)에서는 `BearingStream`을 직접 씁니다:
+
+```python
+estimator = PhaseNetEstimator(checkpoint, geometry.xyz_m, "cuda")
+stream = BearingStream(estimator, channels)        # channels: geometry의 0 기준 USB 채널
+stream.warm_up()
+for block in LiveSource("UMA16", 48000, 960).blocks():
+    if (estimate := stream.push(block)) is not None:
+        print(estimate.tracked_deg, estimate.score, estimate.path_class)
+```
