@@ -1,0 +1,78 @@
+{
+  "layout": "random",
+  "seed": 2026,
+  "rooms": 8,
+  "sources_per_room": 2,
+  "arrays_per_source": 6,
+  "max_tries_per_case": 300,
+  "source": {
+    "dataset": "data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/dataset.json",
+    "height_m": [0.3, 1.7]
+  },
+  "array": {
+    "geometry": "data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/calibration/geometry.json",
+    "height_m": [0.3, 1.2],
+    "distance_m": [0.7, 4.0]
+  },
+  "room": {
+    "length_m": [3.0, 10.0],
+    "aspect_ratio": [1.0, 3.0],
+    "min_width_m": 2.5,
+    "height_m": [2.4, 3.2]
+  },
+  "materials": {
+    "walls": ["plasterboard", "hard_surface", "rough_concrete", "wooden_lining", "glass_window"],
+    "floor": ["linoleum_on_concrete", "carpet_tufted_9.5mm", "wood_16mm", "concrete_floor"],
+    "ceiling": ["ceiling_plasterboard", "ceiling_fissured_tile", "hard_surface"],
+    "obstacles": ["wood_16mm", "plywood_thin", "glass_3mm", "chairs_medium_upholstered"]
+  },
+  "obstacles": {
+    "count": [1, 3],
+    "kinds": {
+      "low": {
+        "width_m": [0.6, 2.0],
+        "depth_m": [0.4, 1.0],
+        "height_m": [0.4, 0.9]
+      },
+      "tall": {
+        "width_m": [0.4, 1.5],
+        "depth_m": [0.3, 0.8],
+        "height_m": [1.2, 2.0]
+      },
+      "panel": {
+        "width_m": [0.8, 2.0],
+        "depth_m": [0.01, 0.03],
+        "height_m": [0.8, 1.6]
+      }
+    }
+  },
+  "clearance": {
+    "wall_m": 0.3,
+    "box_m": 0.3,
+    "ceiling_m": 0.3,
+    "source_box_m": 0.1
+  },
+  "min_aperture_m": 0.2,
+  "class_quota": {
+    "los": 0.3,
+    "grazing": 0.2,
+    "shadow": 0.4,
+    "reflection_only": 0.1
+  },
+  "reverberation": {
+    "t10_s": [0.3, 0.9],
+    "adjust": ["walls", "floor"],
+    "corrections": {
+      "500": 1.402,
+      "1000": 1.293,
+      "2000": 0.983
+    },
+    "evidence": "corrections: PFFDTD/image-source T10 at the final iteration of the recorded-room calibration (outputs/room-calibration/realworld-002); approximate for other rooms"
+  },
+  "fdtd": {
+    "fmax_hz": 4000,
+    "ppw": 10.5,
+    "duration_s": 0.6,
+    "fcc": false
+  }
+}

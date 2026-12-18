@@ -77,7 +77,3 @@ def finalize_run(output: Path, root: Path, options: dict, identity=None) -> None
         "timing_note": "Estimator/setup times are host-specific; excluded from equality checks.",
     }
     (output / "run.json").write_text(json.dumps(run, indent=2) + "\n")
-    if options.get("command") == "analyze-recorded-dataset":
-        from .integrity import index_analysis
-
-        index_analysis(output, options["dataset"])

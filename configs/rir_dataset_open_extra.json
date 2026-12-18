@@ -1,0 +1,41 @@
+{
+  "layout": "open",
+  "seed": 2042,
+  "scenes": 32,
+  "max_tries_per_case": 300,
+  "source": {
+    "dataset": "data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/dataset.json"
+  },
+  "array": {
+    "geometry": "data/realworld/kaist-e3-cs-2nd-room0/2026-10-20_uma16-iphone16/calibration/geometry.json"
+  },
+  "open": {
+    "source": {"distance_m": [6.0, 12.0], "height_m": [0.8, 1.8]},
+    "array": {"height_m": [0.5, 1.5]},
+    "position_fraction": [0.15, 0.6],
+    "lateral_offset_m": [-1.2, 1.2],
+    "yaw_jitter_deg": [-20.0, 20.0],
+    "obstacles": {
+      "wall": {"width_m": [3.0, 6.0], "depth_m": [0.15, 0.3], "height_m": [1.8, 2.8]},
+      "vehicle": {"width_m": [4.2, 4.8], "depth_m": [1.7, 1.9], "height_m": [1.4, 1.6]},
+      "panel": {"width_m": [1.5, 3.0], "depth_m": [0.02, 0.05], "height_m": [1.5, 2.5]},
+      "kiosk": {"width_m": [1.5, 3.0], "depth_m": [1.5, 3.0], "height_m": [2.2, 3.0]}
+    },
+    "window_s": 0.010,
+    "max_cells": 4.0e8
+  },
+  "materials": {
+    "ground": ["concrete_floor", "rough_concrete"],
+    "obstacles": ["brickwork", "hard_surface", "glass_window", "wood_16mm"]
+  },
+  "normal_admittance": {"open": 1.0},
+  "clearance": {"source_box_m": 0.3},
+  "min_aperture_m": 0.2,
+  "class_quota": {"shadow": 0.6, "grazing": 0.2, "los": 0.2},
+  "fdtd": {
+    "fmax_hz": 2000,
+    "ppw": 10.5,
+    "duration_s": 0.06,
+    "fcc": false
+  }
+}
