@@ -127,6 +127,9 @@ python scripts/direction_check.py --checkpoint <run>/model.pt --array-geometry <
 평균을 −1 dBFS로 맞춘 `audio_mono.wav`, 둘을 벽시계로 맞춰 합친 `screen_with_audio.mp4`(ffmpeg), 시각과 오프셋을
 담은 `take.json`을 씁니다. 녹화 중에는 창을 가리지 마세요. `--wav`와 함께 쓰면 녹음을 실시간 속도로 재생합니다.
 화면 글자·범례는 기본 2배이고, 주소 뒤에 `?scale=1`을 붙이면 예전 크기입니다.
+`scripts/enhance_take_audio.py takes/take-NNN ...`은 원본을 건드리지 않고 더 깨끗한 소리를 만듭니다: 추적 방위로
+조향한 delay-and-sum, 약한 스펙트럼 차감, 250 Hz 고역 통과, 레벨 맞춤 → `audio_v2.wav`,
+`screen_with_audio_v2.mp4`(영상은 그대로 복사), `audio_v2.json`.
 
 ```sh
 bearing live-bearing --checkpoint <run>/model.pt --array-geometry <geometry.json> --min-active 0 --viz \
