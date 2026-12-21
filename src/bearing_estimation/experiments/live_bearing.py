@@ -15,6 +15,11 @@ counter-clockwise from +x). Writes ``estimates.csv`` (every estimate, flushed pe
 ``summary.json`` and, with ``--save-audio``, ``recording.wav`` (PCM_24, every device channel),
 which ``--wav`` replays. Prints the latest estimate every ``--print-s``. Stops after
 ``--seconds``, at the end of ``--wav`` or on Ctrl-C.
+
+``--viz`` opens a browser window (``visualization/live_view``): the estimates drawn over the array
+in a 3D open space. Takes of audio and screen start and stop on demand (the window's button or
+``R``, or Enter in the terminal; ``q`` quits) into ``takes/take-NNN/``; a ``--wav`` replay is then
+paced to real time.
 """
 
 from __future__ import annotations
@@ -55,6 +60,13 @@ def configure_parser(parser):
     parser.add_argument("--save-audio", action="store_true", help="keep the raw capture")
     parser.add_argument("--print-s", type=float, default=0.2, help="time between printed lines")
     parser.add_argument("--quiet", action="store_true", help="do not print estimates")
+    parser.add_argument(
+        "--viz", action="store_true", help="3D browser view with on-demand audio+screen takes"
+    )
+    parser.add_argument("--viz-port", type=int, default=8765, help="first port to try for --viz")
+    parser.add_argument(
+        "--no-browser", action="store_true", help="with --viz, print the URL instead of opening it"
+    )
     parser.add_argument("--output", type=Path, required=True)
 
 
@@ -92,6 +104,29 @@ def run(args):
     )
     stream.warm_up()
     args.output.mkdir(parents=True, exist_ok=True)
+    view = None
+    if args.viz:
+        from bearing_estimation.estimators.phase_net import PATH_CLASSES
+        from bearing_estimation.visualization.live_view import LiveView
+
+        view = LiveView(
+            mics_xyz=geometry.xyz_m,
+            mic_labels=(channels + 1).tolist(),
+            azimuth_deg=estimator.azimuth_deg,
+            path_classes=PATH_CLASSES,
+            takes_dir=args.output / "takes",
+            rate_hz=RATE_HZ,
+            row_fields=ROW_FIELDS,
+            info=dict(
+                source=source.name,
+                arch=estimator.arch,
+                checkpoint=args.checkpoint.parent.name,
+                update_ms=stream.every * stream.hop_s * 1000,
+            ),
+            port=args.viz_port,
+            open_browser=not args.no_browser,
+        )
+        view.start()
     recording = None
     if args.save_audio:
         recording = sf.SoundFile(
@@ -115,10 +150,27 @@ def run(args):
         for block in source.blocks():
             if limit is not None:
                 block = block[: limit - samples]
+            if view is not None:
+                if args.wav:  # replay at the speed it was recorded
+                    time.sleep(
+                        max(0.0, began + (samples + len(block)) / RATE_HZ - time.perf_counter())
+                    )
+                # capture time of the block's first sample: arrival − block − input buffering
+                first = time.time() - len(block) / RATE_HZ - (source.input_latency_s or 0.0)
+                view.on_block(block, samples / RATE_HZ, first)
             samples += len(block)
             if recording is not None:
                 recording.write(block)
             estimate = stream.push(block)
+            if view is not None:
+                view.on_estimate(estimate)
+                view.on_status(
+                    samples / RATE_HZ,
+                    stream.levels[-1] if stream.levels else float("nan"),
+                    stream.gate.floor_db,
+                )
+                if view.quit_requested:
+                    break
             if estimate is not None:
                 writer.writerow(estimate.row())
                 table.flush()
@@ -139,6 +191,8 @@ def run(args):
         table.close()
         if recording is not None:
             recording.close()
+        if view is not None:
+            view.close()
     latencies = stream.latencies_ms
     summary = dict(
         source=source.name,
@@ -161,6 +215,8 @@ def run(args):
         latency_ms_p95=float(np.percentile(latencies, 95)) if latencies else None,
         final_floor_db=stream.gate.floor_db,
     )
+    if view is not None:
+        summary["takes"] = view.summary()
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     if not args.quiet:
         print(json.dumps(summary, indent=2))

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>UMA-16 실시간 방위</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0f14; overflow: hidden; color: #dfe6ee;
+    font-family: "Noto Sans CJK KR", "Noto Sans KR", system-ui, sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; cursor: grab; touch-action: none; }
+  canvas.dragging { cursor: grabbing; }
+  #controls { position: fixed; right: 12px; bottom: 12px; display: flex; gap: 6px; flex-wrap: wrap;
+    justify-content: flex-end; max-width: 70vw; }
+  button { font: inherit; font-size: 13px; color: #dfe6ee; background: #1c2633; border: 1px solid #33445a;
+    border-radius: 6px; padding: 6px 10px; cursor: pointer; }
+  button:hover { background: #26344a; }
+  button.on { border-color: #6fb3ff; }
+  #rec { font-weight: 600; }
+  #rec.recording { background: #b3261e; border-color: #ff6b5e; }
+  #hint { position: fixed; right: 12px; bottom: 52px; font-size: 12px; color: #8696a8; max-width: 28vw;
+    text-align: right; }
+  #toast { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); background: #1c2633e8;
+    border: 1px solid #33445a; border-radius: 6px; padding: 6px 12px; font-size: 13px; display: none; }
+</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="controls">
+  <button id="rec" title="R">● 녹화 시작</button>
+  <button data-view="iso" title="1">3D</button>
+  <button data-view="top" title="2">위에서</button>
+  <button data-view="behind" title="3">뒤에서</button>
+  <button id="toggle-trail" class="on" title="H">시간 기록</button>
+  <button id="toggle-curve" class="on" title="C">방위 가능도</button>
+</div>
+<div id="hint">드래그: 회전 · 휠: 확대 · 우클릭/Shift 드래그: 이동 · 더블클릭: 초기화 · R: 녹화 · 1/2/3: 시점 ·
+  H/C: 표시 전환. 버튼과 이 안내는 녹화되지 않습니다. 녹화 중에는 이 창을 가리지 마세요.</div>
+<div id="toast"></div>
+<script>
+'use strict';
+const D = Math.PI / 180;
+const ARRAY_H = 1.0;      // array above the ground (m), as on a tripod
+const RING_R = 1.0;       // bearing ring around the array (m)
+const BEAM_L = 7.0;       // tracked-bearing beam length (m)
+const GROUND = 12;        // open ground drawn to this distance (m)
+const HIST_S = 10;        // seconds of trail on the time cylinder
+const HIST_RISE = 0.15;   // m per second of age
+const NEAR = 0.05;
+// Text and legend scale (HUD, REC badge, legend, labels in the scene); ?scale=1 for the old size.
+const UI = +(new URLSearchParams(location.search).get('scale') || 2);
+const ORANGE = '#ffad33';
+const CYAN = '64,200,230';
+const FONT = '"Noto Sans CJK KR", "Noto Sans KR", system-ui, sans-serif';
+
+const cv = document.getElementById('view');
+const ctx = cv.getContext('2d');
+let W = 0, H = 0, DPR = 1, sizeLocked = false;
+function resize() {
+  if (sizeLocked) return;
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(2, Math.round(cv.clientWidth * DPR / 2) * 2);
+  H = Math.max(2, Math.round(cv.clientHeight * DPR / 2) * 2);
+  cv.width = W; cv.height = H;
+}
+window.addEventListener('resize', resize);
+resize();
+
+// ---------------------------------------------------------------- vectors and camera
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = a => { const n = Math.hypot(...a) || 1; return [a[0] / n, a[1] / n, a[2] / n]; };
+const lerp3 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const wrap180 = a => ((a + 180) % 360 + 360) % 360 - 180;
+const polar = (deg, r, z) => [r * Math.cos(deg * D), r * Math.sin(deg * D), z];
+
+const VIEWS = {
+  iso: { yaw: 205, pitch: 30, dist: 4.6, target: [0.6, 0, -0.25] },
+  top: { yaw: 180, pitch: 89.4, dist: 7.0, target: [0, 0, -0.2] },
+  behind: { yaw: 180, pitch: 9, dist: 3.4, target: [1.0, 0, -0.15] },
+};
+const cam = JSON.parse(JSON.stringify(VIEWS.iso));
+let camGoal = null;
+let B = null, focal = 1, CX = 0, CY = 0;
+
+function basis() {
+  const cy = Math.cos(cam.yaw * D), sy = Math.sin(cam.yaw * D);
+  const cp = Math.cos(cam.pitch * D), sp = Math.sin(cam.pitch * D);
+  const eye = [cam.target[0] + cam.dist * cp * cy, cam.target[1] + cam.dist * cp * sy,
+               cam.target[2] + cam.dist * sp];
+  const f = norm(sub(cam.target, eye));
+  const r = norm(cross(f, [0, 0, 1]));
+  return { eye, f, r, u: cross(r, f) };
+}
+const toCam = p => { const d = sub(p, B.eye); return [dot(d, B.r), dot(d, B.u), dot(d, B.f)]; };
+const scr = c => [CX + focal * c[0] / c[2], CY - focal * c[1] / c[2]];
+
+function animateCamera(dt) {
+  if (!camGoal) return;
+  const k = 1 - Math.exp(-dt / 0.12);
+  cam.yaw += wrap180(camGoal.yaw - cam.yaw) * k;
+  cam.pitch += (camGoal.pitch - cam.pitch) * k;
+  cam.dist *= Math.exp(Math.log(camGoal.dist / cam.dist) * k);
+  cam.target = lerp3(cam.target, camGoal.target, k);
+  if (Math.abs(wrap180(camGoal.yaw - cam.yaw)) < 0.05 && Math.abs(camGoal.pitch - cam.pitch) < 0.05 &&
+      Math.abs(Math.log(camGoal.dist / cam.dist)) < 1e-3) camGoal = null;
+}
+function setView(name) { camGoal = JSON.parse(JSON.stringify(VIEWS[name])); }
+
+// ---------------------------------------------------------------- painter's list
+let P = [], G = new Map();
+function clipSegment(a, b) {
+  let ca = toCam(a), cb = toCam(b);
+  if (ca[2] < NEAR && cb[2] < NEAR) return null;
+  if (ca[2] < NEAR) ca = lerp3(ca, cb, (NEAR - ca[2]) / (cb[2] - ca[2]));
+  else if (cb[2] < NEAR) cb = lerp3(cb, ca, (NEAR - cb[2]) / (ca[2] - cb[2]));
+  return [ca, cb];
+}
+// Ground lines lie under everything: no depth sort, one stroke per colour/width/alpha bucket.
+function groundLine(a, b, color, width, alpha) {
+  const q = Math.round(alpha * 20) / 20, seg = q > 0 ? clipSegment(a, b) : null;
+  if (!seg) return;
+  const sa = scr(seg[0]), sb = scr(seg[1]), key = `${color}|${width}|${q}`;
+  if (!G.has(key)) G.set(key, []);
+  G.get(key).push(sa[0], sa[1], sb[0], sb[1]);
+}
+function drawGround() {
+  ctx.setLineDash([]);
+  for (const [key, s] of G) {
+    const [color, width, alpha] = key.split('|');
+    ctx.globalAlpha = +alpha; ctx.strokeStyle = color; ctx.lineWidth = +width * DPR;
+    ctx.beginPath();
+    for (let i = 0; i < s.length; i += 4) { ctx.moveTo(s[i], s[i + 1]); ctx.lineTo(s[i + 2], s[i + 3]); }
+    ctx.stroke();
+  }
+}
+function line(a, b, color, width, alpha, bias = 0, dash = null) {
+  const seg = clipSegment(a, b);
+  if (!seg) return;
+  const [ca, cb] = seg, sa = scr(ca), sb = scr(cb);
+  P.push({ z: (ca[2] + cb[2]) / 2 + bias, draw() {
+    ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width * DPR;
+    ctx.setLineDash(dash ? dash.map(v => v * DPR) : []);
+    ctx.beginPath(); ctx.moveTo(sa[0], sa[1]); ctx.lineTo(sb[0], sb[1]); ctx.stroke();
+  } });
+}
+function polyline(points, color, width, alpha, bias = 0, closed = false) {
+  const n = points.length;
+  for (let i = 0; i < (closed ? n : n - 1); i++) line(points[i], points[(i + 1) % n], color, width, alpha, bias);
+}
+function poly(points, fill, stroke, alpha, bias = 0, strokeWidth = 1) {
+  const cs = points.map(toCam), out = [];
+  for (let i = 0; i < cs.length; i++) {
+    const a = cs[i], b = cs[(i + 1) % cs.length];
+    if (a[2] >= NEAR) out.push(a);
+    if ((a[2] >= NEAR) !== (b[2] >= NEAR)) out.push(lerp3(a, b, (NEAR - a[2]) / (b[2] - a[2])));
+  }
+  if (out.length < 3) return;
+  const z = out.reduce((s, c) => s + c[2], 0) / out.length;
+  const ss = out.map(scr);
+  P.push({ z: z + bias, draw() {
+    ctx.globalAlpha = alpha; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(ss[0][0], ss[0][1]);
+    for (const s of ss.slice(1)) ctx.lineTo(s[0], s[1]);
+    ctx.closePath();
+    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = strokeWidth * DPR; ctx.stroke(); }
+  } });
+}
+function ball(p, radiusM, color, alpha, bias = 0, minPx = 1.5, ring = null) {
+  const c = toCam(p);
+  if (c[2] < NEAR) return;
+  const s = scr(c), r = Math.max(minPx * DPR, focal * radiusM / c[2]);
+  P.push({ z: c[2] + bias, draw() {
+    ctx.globalAlpha = alpha; ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(s[0], s[1], r, 0, 2 * Math.PI); ctx.fill();
+    if (ring) { ctx.setLineDash([]); ctx.strokeStyle = ring; ctx.lineWidth = 1.5 * DPR; ctx.stroke(); }
+  } });
+}
+function label(p, text, size, color, alpha, bias = -0.05, weight = 400) {
+  const c = toCam(p);
+  if (c[2] < NEAR) return;
+  const s = scr(c), px = size * clamp(3.0 / c[2], 0.65, 1.35) * DPR * UI;
+  P.push({ z: c[2] + bias, draw() {
+    ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.font = `${weight} ${px}px ${FONT}`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, s[0], s[1]);
+  } });
+}
+const projectedSize = (p, meters) => { const c = toCam(p); return c[2] < NEAR ? 0 : focal * meters / c[2] / DPR; };
+
+// ---------------------------------------------------------------- live state
+let groundFill = [];
+let info = null, connected = false, ended = false;
+let latest = null, latestPerf = 0, streamT = 0, streamPerf = 0, stat = null;
+let recState = { recording: false, take: null };
+const trail = [];
+let shownTracked = null, showHistory = true, showCurve = true;
+
+function nowT() { return streamT + Math.min(0.5, (performance.now() - streamPerf) / 1000); }
+function onEstimate(e) {
+  latest = e; latestPerf = performance.now();
+  streamT = e.t; streamPerf = latestPerf;
+  trail.push({ t: e.t, az: e.az, tr: e.tr, sc: e.sc });
+  while (trail.length && trail[0].t < e.t - HIST_S) trail.shift();
+  if (shownTracked === null) shownTracked = e.tr;
+}
+
+// ---------------------------------------------------------------- scene
+function sceneGround() {
+  const z = -ARRAY_H, fade = d => Math.pow(clamp(1 - d / GROUND, 0, 1), 1.4);
+  const disk = [];
+  for (let i = 0; i < 96; i++) disk.push(polar(i * 3.75, GROUND, z));
+  const before = P.length;
+  poly(disk, '#10171f', null, 1, 1000);
+  groundFill = P.splice(before);
+  for (let i = -GROUND; i <= GROUND; i++) {
+    for (let j = -GROUND; j < GROUND; j += 2) {
+      for (const [a, b] of [[[i, j, z], [i, j + 2, z]], [[j, i, z], [j + 2, i, z]]]) {
+        const mid = lerp3(a, b, 0.5), w = fade(Math.hypot(mid[0], mid[1]));
+        if (w > 0.01) groundLine(a, b, '#4d5f73', 1, 0.35 * w);
+      }
+    }
+  }
+  for (const r of [2, 4, 6, 8, 10]) {
+    for (let i = 0; i < 90; i++) groundLine(polar(i * 4, r, z), polar(i * 4 + 4, r, z), '#6e8399', 1, 0.45 * fade(r) + 0.08);
+    label(polar(-28, r + 0.12, z), `${r} m`, 11, '#8ea2b8', 0.75 * fade(r) + 0.2, 700);
+  }
+}
+
+function sceneArray() {
+  // tripod
+  line([0, 0, -0.03], [0, 0, -0.55], '#7d8894', 3, 0.9, 0.05);
+  for (const a of [60, 180, 300]) line([0, 0, -0.55], polar(a, 0.38, -ARRAY_H), '#7d8894', 2, 0.85, 0.05);
+  // board (USB extension on −x, microphones up)
+  const h = 0.1;
+  poly([[-h, -h, 0], [h, -h, 0], [h, h, 0], [-h, h, 0]], '#16463a', '#3aa37f', 0.96, 0.3, 1.2);
+  poly([[-h - 0.03, -0.02, 0], [-h, -0.02, 0], [-h, 0.02, 0], [-h - 0.03, 0.02, 0]], '#9aa4ae', null, 0.95, 0.25);
+  if (!info) return;
+  const spacing = projectedSize([0, 0, 0], 0.042);
+  info.mics_xyz.forEach((m, i) => {
+    ball([m[0], m[1], 0.002], 0.0065, '#f0c75e', 1, 0.0, 1.5);
+    if (spacing > 26 * UI) label([m[0] + 0.012, m[1] + 0.012, 0.004], String(info.mic_labels[i]), 8, '#e9eef3', 0.9, -0.1);
+  });
+  if (spacing > 26 * UI) label([-h - 0.05, 0, 0.004], 'USB', 8, '#c9d1d9', 0.9, -0.1);
+  // axes: +x front, +y left
+  line([0, 0, 0.004], [0.24, 0, 0.004], '#ff5a52', 2.5, 0.95, -0.02);
+  line([0, 0, 0.004], [0, 0.24, 0.004], '#5fd068', 2.5, 0.95, -0.02);
+  line([0, 0, 0.004], [0, 0, 0.2], '#5b8cff', 2.5, 0.9, -0.02);
+  label([0.29, 0, 0.01], '+x', 10, '#ff8a84', 0.95);
+  label([0, 0.29, 0.01], '+y', 10, '#8be394', 0.95);
+}
+
+function sceneRing() {
+  const pts = [];
+  for (let i = 0; i < 120; i++) pts.push(polar(i * 3, RING_R, 0));
+  polyline(pts, '#a9bccf', 1.4, 0.6, 0, true);
+  for (let a = 0; a < 360; a += 10) {
+    const major = a % 30 === 0;
+    line(polar(a, RING_R, 0), polar(a, RING_R + (major ? 0.08 : 0.04), 0), '#a9bccf', major ? 1.6 : 1, 0.7);
+    if (major) label(polar(a, RING_R + 0.2, 0), `${a}°`, 11, '#c5d3e0', 0.85);
+  }
+  const names = { 0: '정면', 90: '왼쪽', 180: '뒤', 270: '오른쪽' };
+  for (const [a, n] of Object.entries(names)) label(polar(+a, RING_R + 0.42, 0), n, 14, '#eef3f8', 0.95, -0.05, 600);
+}
+
+function sceneCurve(fresh) {
+  if (!showCurve || !latest || !latest.curve || !info) return;
+  const c = latest.curve, az = info.azimuth_deg;
+  let lo = Infinity, hi = -Infinity;
+  for (const v of c) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  const span = Math.max(hi - lo, 1e-6), inner = 0.13, pts = [];
+  for (let i = 0; i < c.length; i++) {
+    const n = (c[i] - lo) / span;
+    pts.push(polar(az[i], inner + (RING_R - inner) * n * n, 0.001));
+  }
+  poly(pts, `rgba(${CYAN},0.20)`, `rgba(${CYAN},0.85)`, 0.35 + 0.65 * fresh, 0.6, 1.3);
+}
+
+function sceneHistory(now) {
+  if (!showHistory) return;
+  const top = HIST_S * HIST_RISE;
+  const ring = [];
+  for (let i = 0; i < 72; i++) ring.push(polar(i * 5, RING_R, top));
+  polyline(ring, '#6e8399', 1, 0.25, 0, true);
+  for (const a of [0, 90, 180, 270]) line(polar(a, RING_R, 0), polar(a, RING_R, top), '#6e8399', 1, 0.2);
+  label(polar(135, RING_R + 0.1, top), `${HIST_S} s 전`, 10, '#8ea2b8', 0.8);
+  let prev = null, lastT = -Infinity;
+  for (const h of trail) {
+    const age = now - h.t;
+    if (age < 0 || age > HIST_S) { prev = null; continue; }
+    if (h.t - lastT < 0.05) continue;
+    lastT = h.t;
+    const z = age * HIST_RISE, a = 1 - age / HIST_S;
+    ball(polar(h.az, RING_R, z), 0.011, '#e6edf5', 0.15 + 0.6 * a * clamp((h.sc - 0.6) / 0.4, 0.2, 1), 0, 1);
+    const p = polar(h.tr, RING_R, z);
+    if (prev && Math.abs(wrap180(h.tr - prev.tr)) < 25) line(prev.p, p, ORANGE, 2, 0.2 + 0.7 * a);
+    prev = { p, tr: h.tr };
+  }
+}
+
+function sceneBearing(fresh) {
+  if (!latest || shownTracked === null) return;
+  const a = shownTracked, w = 2.5, step = 0.5;
+  for (let r = 0.12; r < BEAM_L; r += step) {
+    const r2 = Math.min(BEAM_L, r + step), k = 1 - r / BEAM_L;
+    poly([polar(a - w, r, 0), polar(a - w, r2, 0), polar(a + w, r2, 0), polar(a + w, r, 0)],
+         ORANGE, null, (0.08 + 0.22 * k) * fresh, 0.1);
+    line(polar(a, r, 0), polar(a, r2, 0), ORANGE, 3, (0.35 + 0.6 * k) * fresh, -0.01);
+    line(polar(a, r, -ARRAY_H), polar(a, r2, -ARRAY_H), ORANGE, 2, 0.35 * k * fresh, 700, [6, 6]);
+  }
+  ball(polar(a, RING_R, 0), 0.04, ORANGE, fresh, -0.03, 4, '#ffffff');
+  const raw = latest.az;
+  line(polar(raw, 0.12, 0.003), polar(raw, RING_R + 0.28, 0.003), '#ffffff', 1.5, 0.8 * fresh, -0.02);
+  ball(polar(raw, RING_R, 0.003), 0.018, '#ffffff', 0.9 * fresh, -0.04, 2.5);
+}
+
+// ---------------------------------------------------------------- HUD (recorded with the scene)
+const SECTORS = ['정면', '왼쪽 앞', '왼쪽', '왼쪽 뒤', '뒤', '오른쪽 뒤', '오른쪽', '오른쪽 앞'];
+const sectorOf = a => SECTORS[Math.round((((a % 360) + 360) % 360) / 45) % 8];
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color, weight = 400, align = 'left') {
+  ctx.font = `${weight} ${size * DPR * UI}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align;
+  ctx.textBaseline = 'alphabetic'; ctx.fillText(s, x, y);
+}
+const fmt = (v, d = 1) => (v === null || v === undefined || Number.isNaN(v)) ? '–' : v.toFixed(d);
+function clock(s) { const m = Math.floor(s / 60); return `${String(m).padStart(2, '0')}:${(s - 60 * m).toFixed(1).padStart(4, '0')}`; }
+
+function hud(now, fresh) {
+  ctx.globalAlpha = 1; ctx.setLineDash([]);
+  const u = DPR * UI, x0 = 16 * u, y0 = 16 * u, pw = 300 * u, ph = 238 * u;
+  ctx.fillStyle = 'rgba(10,14,20,0.78)'; roundRect(x0, y0, pw, ph, 10 * u); ctx.fill();
+  let y = y0 + 26 * u;
+  text('추적 방위', x0 + 16 * u, y, 13, '#9fb0c2');
+  if (latest) {
+    y += 54 * u;
+    ctx.globalAlpha = 0.45 + 0.55 * fresh;
+    text(`${Math.round(((latest.tr % 360) + 360) % 360)}°`, x0 + 14 * u, y, 54, ORANGE, 700);
+    text(sectorOf(latest.tr), x0 + 150 * u, y - 6 * u, 18, '#ffd59a', 600);
+    ctx.globalAlpha = 1;
+    y += 26 * u;
+    text(`프레임 추정 ${Math.round(latest.az)}° · 점수 ${fmt(latest.sc, 2)} · 활성 ${Math.round(100 * latest.af)}%`,
+         x0 + 16 * u, y, 13, '#dfe6ee');
+    y += 22 * u;
+    const names = { los: '직접', grazing: '스침', shadow: '그늘', reflection_only: '반사만' };
+    (info ? info.path_classes : []).forEach((c, i) => {
+      const bx = x0 + 16 * u + i * 68 * u, p = latest.pp ? latest.pp[i] : 0;
+      ctx.fillStyle = '#2a3646'; ctx.fillRect(bx, y, 60 * u, 6 * u);
+      ctx.fillStyle = '#9ecbff'; ctx.fillRect(bx, y, 60 * u * clamp(p, 0, 1), 6 * u);
+      text(`${names[c] || c} ${Math.round(100 * p)}%`, bx, y + 20 * u, 11, '#b6c4d3');
+    });
+    y += 30 * u;
+  } else {
+    y += 54 * u; text('추정 대기 중…', x0 + 16 * u, y, 22, '#8ea2b8', 600); y += 78 * u;
+  }
+  const level = stat ? stat.level_db : null, floor = stat ? stat.floor_db : null;
+  y += 14 * u;
+  text(`신호 ${fmt(level)} dB · 바닥 ${fmt(floor)} dB`, x0 + 16 * u, y, 12, '#b6c4d3');
+  y += 10 * u;
+  const snr = (level !== null && floor !== null) ? level - floor : 0, mw = pw - 32 * u;
+  ctx.fillStyle = '#2a3646'; ctx.fillRect(x0 + 16 * u, y, mw, 7 * u);
+  ctx.fillStyle = snr >= 6 ? '#5fd068' : '#6e8399'; ctx.fillRect(x0 + 16 * u, y, mw * clamp(snr / 40, 0, 1), 7 * u);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(x0 + 16 * u + mw * 6 / 40, y - 2 * u, 1.5 * u, 11 * u);
+  y += 24 * u;
+  text(`지연 ${latest ? fmt(latest.lat) : '–'} ms · 스트림 ${fmt(now, 1)} s`, x0 + 16 * u, y, 12, '#8ea2b8');
+
+  // recording state, top right
+  const rw = 250 * u, rx = W - rw - 16 * u;
+  ctx.fillStyle = 'rgba(10,14,20,0.78)'; roundRect(rx, y0, rw, 44 * u, 10 * u); ctx.fill();
+  if (recState.recording) {
+    const blink = (performance.now() % 1000) < 600;
+    ctx.fillStyle = blink ? '#ff3b30' : '#7a1f1a';
+    ctx.beginPath(); ctx.arc(rx + 22 * u, y0 + 22 * u, 7 * u, 0, 2 * Math.PI); ctx.fill();
+    const secs = stat && stat.take_s !== null && stat.take_s !== undefined ? stat.take_s : 0;
+    text(`REC  ${recState.take}  ${clock(secs)}`, rx + 38 * u, y0 + 28 * u, 15, '#ffd2cf', 700);
+  } else {
+    ctx.fillStyle = '#5d6b7a'; ctx.beginPath(); ctx.arc(rx + 22 * u, y0 + 22 * u, 6 * u, 0, 2 * Math.PI); ctx.fill();
+    text('LIVE · 녹음 안 함', rx + 38 * u, y0 + 28 * u, 14, '#b6c4d3', 600);
+  }
+
+  // caption and legend, bottom left
+  const cy = H - 64 * u;
+  ctx.fillStyle = 'rgba(10,14,20,0.6)'; roundRect(x0, cy - 22 * u, 560 * u, 70 * u, 8 * u); ctx.fill();
+  const src = info ? `${info.source} · ${info.arch} · ${Math.round(info.update_ms)} ms마다 추정 · 열린 공간(장애물 없음)` : '';
+  text(src, x0 + 12 * u, cy - 2 * u, 12, '#b6c4d3');
+  const items = [[ORANGE, '추적 방위'], ['#ffffff', '프레임 추정'], [`rgb(${CYAN})`, '방위 가능도'],
+                 ['#e6edf5', `시간 기록 (위로 ${HIST_S} s)`]];
+  let lx = x0 + 12 * u;
+  for (const [c, name] of items) {
+    ctx.fillStyle = c; ctx.fillRect(lx, cy + 12 * u, 14 * u, 4 * u);
+    text(name, lx + 20 * u, cy + 19 * u, 12, '#dfe6ee'); lx += 128 * u;
+  }
+  text('+x 정면(USB 반대) · +y 왼쪽 · 반시계 방향', x0 + 12 * u, cy + 40 * u, 11, '#8ea2b8');
+
+  if (!connected || ended) {
+    ctx.fillStyle = 'rgba(10,14,20,0.8)'; roundRect(W / 2 - 220 * u, H / 2 - 30 * u, 440 * u, 60 * u, 10 * u); ctx.fill();
+    text(ended ? 'live-bearing이 끝났습니다' : 'live-bearing에 연결 중…', W / 2, H / 2 + 7 * u, 18, '#eef3f8', 600, 'center');
+  }
+}
+
+// ---------------------------------------------------------------- frame loop
+let lastPerf = performance.now();
+function frame() {
+  const perf = performance.now();
+  if (perf - lastPerf < 1000 / 31) { requestAnimationFrame(frame); return; }   // ≤ 30 fps
+  const dt = Math.min(0.1, (perf - lastPerf) / 1000);
+  lastPerf = perf;
+  animateCamera(dt);
+  B = basis(); focal = 0.5 * H / Math.tan(25 * D);
+  // centre the scene in the area the HUD panel (left, 316 units wide) and legend (bottom, 86) leave free
+  CX = (316 * DPR * UI + W) / 2; CY = (H - 86 * DPR * UI) / 2;
+  const now = nowT();
+  if (latest && shownTracked !== null) shownTracked += wrap180(latest.tr - shownTracked) * (1 - Math.exp(-dt / 0.06));
+  const age = latest ? now - latest.t : Infinity;
+  const fresh = age < 0.35 ? 1 : clamp(1 - (age - 0.35) / 1.5, 0.25, 1);
+
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  const sky = ctx.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#0d141c'); sky.addColorStop(1, '#070a0e');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H);
+
+  P = []; G = new Map();
+  sceneGround(); sceneArray(); sceneRing(); sceneCurve(fresh); sceneHistory(now); sceneBearing(fresh);
+  P.sort((a, b) => b.z - a.z);
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const p of groundFill) p.draw();
+  drawGround();
+  for (const p of P) p.draw();
+  hud(now, fresh);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+// ---------------------------------------------------------------- input
+let drag = null;
+cv.addEventListener('contextmenu', e => e.preventDefault());
+cv.addEventListener('pointerdown', e => {
+  drag = { x: e.clientX, y: e.clientY, pan: e.button === 2 || e.shiftKey };
+  cv.setPointerCapture(e.pointerId); cv.classList.add('dragging'); camGoal = null;
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  drag.x = e.clientX; drag.y = e.clientY;
+  if (drag.pan) {
+    const s = cam.dist * 0.0017, b = basis();
+    for (let k = 0; k < 3; k++) cam.target[k] += (-dx * b.r[k] + dy * b.u[k]) * s;
+    cam.target[2] = clamp(cam.target[2], -ARRAY_H + 0.05, 3);
+  } else {
+    cam.yaw -= dx * 0.3;
+    cam.pitch = clamp(cam.pitch + dy * 0.25, 2, 89.4);
+  }
+});
+const endDrag = () => { drag = null; cv.classList.remove('dragging'); };
+cv.addEventListener('pointerup', endDrag);
+cv.addEventListener('pointercancel', endDrag);
+cv.addEventListener('wheel', e => {
+  e.preventDefault(); camGoal = null;
+  cam.dist = clamp(cam.dist * Math.exp(e.deltaY * 0.0012), 0.3, 30);
+}, { passive: false });
+cv.addEventListener('dblclick', () => setView('iso'));
+
+const recButton = document.getElementById('rec');
+const command = action => fetch('/command', { method: 'POST', body: JSON.stringify({ action }) })
+  .catch(() => toast('명령을 보내지 못했습니다'));
+recButton.addEventListener('click', () => command('toggle'));
+document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+const historyButton = document.getElementById('toggle-trail'), curveButton = document.getElementById('toggle-curve');
+historyButton.addEventListener('click', () => { showHistory = !showHistory; historyButton.classList.toggle('on', showHistory); });
+curveButton.addEventListener('click', () => { showCurve = !showCurve; curveButton.classList.toggle('on', showCurve); });
+window.addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 'r') command('toggle');
+  else if (k === '1') setView('iso');
+  else if (k === '2') setView('top');
+  else if (k === '3') setView('behind');
+  else if (k === 'h') historyButton.click();
+  else if (k === 'c') curveButton.click();
+});
+
+let toastTimer = null;
+function toast(message) {
+  const el = document.getElementById('toast');
+  el.textContent = message; el.style.display = 'block';
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.style.display = 'none'; }, 5000);
+}
+function showRecState() {
+  recButton.textContent = recState.recording ? `■ 녹화 정지 (${recState.take})` : '● 녹화 시작';
+  recButton.classList.toggle('recording', recState.recording);
+}
+
+// ---------------------------------------------------------------- screen recording
+let rec = null;
+function startVideo(take) {
+  if (rec || !take || typeof MediaRecorder === 'undefined') return;
+  const mime = ['video/webm;codecs=vp8', 'video/webm;codecs=vp9', 'video/webm']   // VP8: cheaper to encode
+    .find(m => MediaRecorder.isTypeSupported(m)) || '';
+  sizeLocked = true;
+  const recorder = new MediaRecorder(cv.captureStream(30),
+    mime ? { mimeType: mime, videoBitsPerSecond: 8e6 } : { videoBitsPerSecond: 8e6 });
+  const r = { recorder, take, chunks: [], mime: recorder.mimeType || mime, started: 0, cancelled: false };
+  rec = r;
+  recorder.ondataavailable = e => { if (e.data.size) r.chunks.push(e.data); };
+  recorder.onstart = async () => {
+    r.started = Date.now();
+    const q = new URLSearchParams({ take, started_ms: r.started, mime: r.mime, width: cv.width, height: cv.height });
+    const answer = await fetch('/video-started?' + q, { method: 'POST' }).then(x => x.json()).catch(() => ({}));
+    if (!answer.accept) { r.cancelled = true; if (recorder.state !== 'inactive') recorder.stop(); }
+  };
+  recorder.onstop = async () => {
+    const stopped = Date.now();
+    if (rec === r) rec = null;
+    sizeLocked = false; resize();
+    if (r.cancelled) return;
+    const blob = new Blob(r.chunks, { type: r.mime });
+    toast(`${take}: 화면 녹화 업로드 중 (${(blob.size / 1e6).toFixed(1)} MB)…`);
+    const q = new URLSearchParams({ take, stopped_ms: stopped });
+    await fetch('/video?' + q, { method: 'POST', body: blob }).catch(() => toast(`${take}: 화면 녹화 업로드 실패`));
+  };
+  recorder.start(1000);
+}
+function stopVideo(take) {
+  if (rec && rec.take === take && rec.recorder.state !== 'inactive') rec.recorder.stop();
+}
+
+// ---------------------------------------------------------------- events from live-bearing
+const events = new EventSource('/events');
+events.addEventListener('init', e => {
+  info = JSON.parse(e.data); connected = true;
+  recState = { recording: info.recording, take: info.take }; showRecState();
+  if (info.recording) startVideo(info.take);
+});
+events.addEventListener('est', e => onEstimate(JSON.parse(e.data)));
+events.addEventListener('status', e => {
+  stat = JSON.parse(e.data);
+  if (stat.t > streamT) { streamT = stat.t; streamPerf = performance.now(); }
+});
+events.addEventListener('rec', e => {
+  const d = JSON.parse(e.data);
+  recState = { recording: d.on, take: d.take }; showRecState();
+  if (d.on) startVideo(d.take); else stopVideo(d.take);
+});
+events.addEventListener('note', e => toast(JSON.parse(e.data).text));
+events.addEventListener('bye', () => { ended = true; connected = false; events.close(); });
+events.onerror = () => { connected = false; };
+</script>
+</body>
+</html>

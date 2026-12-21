@@ -120,6 +120,19 @@ python scripts/direction_check.py --checkpoint <run>/model.pt --array-geometry <
 반대쪽), +y 왼쪽, 반시계 방향. `estimates.csv`는 추정마다 원시 방위(`azimuth_deg`), 추적 방위(`tracked_deg`), 정합
 점수, 활성 비율, 창의 활성 프레임 평균 레벨(`level_db`)과 잡음 바닥, 경로 클래스 확률, 지연을 적습니다.
 
+`--viz`는 브라우저 창(`visualization/live_view.html`, Chrome 앱 창)을 띄워 추정을 열린 공간 3D 장면의 배열 위에
+그립니다: 추적 방위 빔, 창 추정, 방위 가능도, 위로 쌓이는 10 s 기록. 드래그로 돌리고 휠로 확대합니다. 녹음은
+명령을 줄 때만 합니다. 창의 버튼이나 `R`, 또는 터미널 Enter로 테이크를 시작·정지하고, `q`로 끝냅니다. 테이크마다
+`takes/take-NNN/`에 16채널 `audio.wav`, 그동안의 `estimates.csv`, 브라우저가 녹화한 캔버스 `screen.webm`, 채널
+평균을 −1 dBFS로 맞춘 `audio_mono.wav`, 둘을 벽시계로 맞춰 합친 `screen_with_audio.mp4`(ffmpeg), 시각과 오프셋을
+담은 `take.json`을 씁니다. 녹화 중에는 창을 가리지 마세요. `--wav`와 함께 쓰면 녹음을 실시간 속도로 재생합니다.
+화면 글자·범례는 기본 2배이고, 주소 뒤에 `?scale=1`을 붙이면 예전 크기입니다.
+
+```sh
+bearing live-bearing --checkpoint <run>/model.pt --array-geometry <geometry.json> --min-active 0 --viz \
+  --output outputs/live-bearing/<run-id>
+```
+
 다른 프로그램(예: 로봇 노드)에서는 `BearingStream`을 직접 씁니다:
 
 ```python
